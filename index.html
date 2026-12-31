@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Flight 2027 — Seat 12B for Maku</title>
+  <title>Flight 2027 — Seat 12B for Mauli</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Luxury Aviation Typography -->
+  <!-- Luxury Editorial & Aviation Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -28,6 +28,7 @@
             navyDeep: '#0f172e',
             gold: '#e5c17b',
             goldRich: '#d4af37',
+            roseGold: '#e6b29a',
             ivory: '#f7f3eb',
             ink: '#171b24',
             inkMuted: '#68707d',
@@ -82,21 +83,29 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Tactile Ivory Linen Paper Texture */
+    /* Tactile Fine Cotton Cardstock Paper Texture */
     .linen-paper {
       background-color: #f7f3eb;
       background-image:
         radial-gradient(rgba(23, 27, 36, 0.032) 1px, transparent 0),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(235, 226, 210, 0.35) 100%);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(235, 226, 210, 0.36) 100%);
       background-size: 15px 15px, 100% 100%;
     }
 
-    /* Luxury Dark Linen Placeholder */
-    .dark-linen {
-      background-color: #0c1222;
+    /* Deckle-Edge Subtle Shadow for Stationery */
+    .deckle-stationery {
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.78),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.38),
+        inset 0 0 28px rgba(180, 148, 92, 0.14);
+    }
+
+    /* Luxury Dark Velvet Placeholder */
+    .dark-velvet {
+      background-color: #0b1020;
       background-image:
-        radial-gradient(rgba(229, 193, 123, 0.06) 1px, transparent 0),
-        linear-gradient(135deg, rgba(229, 193, 123, 0.05) 0%, rgba(5, 8, 20, 0.65) 100%);
+        radial-gradient(rgba(229, 193, 123, 0.07) 1px, transparent 0),
+        linear-gradient(135deg, rgba(229, 193, 123, 0.06) 0%, rgba(5, 8, 20, 0.72) 100%);
       background-size: 14px 14px, 100% 100%;
     }
 
@@ -137,7 +146,7 @@
 
     /* Perforated Edge & Die-Cut Notches */
     .perforation-line {
-      border-left: 2px dashed rgba(23, 27, 36, 0.24);
+      border-left: 2px dashed rgba(23, 27, 36, 0.26);
     }
     .notch-top, .notch-bottom {
       position: absolute;
@@ -158,7 +167,7 @@
       transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
     }
     .ticket-stub.is-torn {
-      transform: translate(42px, 74px) rotate(18deg);
+      transform: translate(44px, 78px) rotate(19deg);
       opacity: 0;
       pointer-events: none;
     }
@@ -175,11 +184,11 @@
       animation: gentleNudge 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
 
-    /* 3-2-1 Luxury Pulse */
+    /* 10-to-1 Luxury Pulse */
     @keyframes countPulse {
-      0% { transform: scale(0.68); opacity: 0; filter: blur(8px); }
-      28% { transform: scale(1.06); opacity: 1; filter: blur(0); }
-      80% { transform: scale(1); opacity: 1; }
+      0% { transform: scale(0.72); opacity: 0; filter: blur(6px); }
+      25% { transform: scale(1.05); opacity: 1; filter: blur(0); }
+      82% { transform: scale(1); opacity: 1; }
       100% { transform: scale(0.92); opacity: 0; }
     }
     .count-pulse {
@@ -195,18 +204,27 @@
     }
     .luxury-scroll::-webkit-scrollbar-thumb:hover { background: rgba(229, 193, 123, 0.65); }
 
+    /* Full-Page Journey Mode */
+    body.is-journey-fullpage {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .journey-fullpage-bg {
+      background: linear-gradient(180deg, rgba(5, 8, 20, 0.78) 0%, rgba(11, 18, 38, 0.88) 45%, rgba(5, 8, 20, 0.94) 100%);
+    }
+
     /* =========================================================
-       AIR-MAIL ENVELOPE & 3D OPENING ANIMATION (FOR MAKU)
+       AIR-MAIL ENVELOPE & 3D OPENING ANIMATION
        ========================================================= */
     .airmail-border {
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(229, 193, 123, 0.55) 0px,
-        rgba(229, 193, 123, 0.55) 10px,
+        rgba(229, 193, 123, 0.58) 0px,
+        rgba(229, 193, 123, 0.58) 10px,
         transparent 10px,
         transparent 18px,
-        rgba(212, 140, 122, 0.45) 18px,
-        rgba(212, 140, 122, 0.45) 28px,
+        rgba(230, 178, 154, 0.48) 18px,
+        rgba(230, 178, 154, 0.48) 28px,
         transparent 28px,
         transparent 36px
       );
@@ -238,7 +256,7 @@
       transform: scale(1.07);
     }
     .envelope-stage.is-open .wax-seal {
-      transform: scale(1.25);
+      transform: scale(1.3);
       opacity: 0;
       pointer-events: none;
     }
@@ -279,6 +297,13 @@
     }
     .copilot-back { transform: rotateY(180deg); }
 
+    /* Dotted Golden Flight Path */
+    .flight-route-line {
+      background-image: linear-gradient(to bottom, rgba(229, 193, 123, 0.65) 45%, transparent 45%);
+      background-size: 2px 12px;
+      background-repeat: repeat-y;
+    }
+
     /* Mobile Boarding Pass Stacking */
     @media (max-width: 640px) {
       .ticket-body-grid { flex-direction: column; }
@@ -290,47 +315,72 @@
         width: 100% !important;
         border-radius: 0 0 18px 18px !important;
         border-left: none !important;
-        border-top: 2px dashed rgba(23, 27, 36, 0.24);
+        border-top: 2px dashed rgba(23, 27, 36, 0.26);
       }
       .notch-top, .notch-bottom { display: none; }
     }
   </style>
 </head>
 <body>
+  <!-- Background Music Element (song.mp3, unmuted by default) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
   <!-- Full-Viewport Living 35,000ft Sky + Midnight Flight Animation Canvas -->
   <canvas id="sky-canvas"></canvas>
   <div class="film-grain"></div>
 
-  <!-- Top-Right Discreet Cabin Controls (Audio + Replay 12:00 Flight) -->
+  <!-- Discreet Autoplay Unlock Pill (Shown ONLY if browser blocks autoplay) -->
+  <button id="autoplay-unlock-pill" class="hidden fixed top-4 left-4 sm:top-6 sm:left-6 z-50 px-4 py-2 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-gold/45 backdrop-blur-xl text-[11px] font-mono tracking-wider text-gold shadow-2xl animate-pulse cursor-pointer">
+    🔊 Tap anywhere to enable sound
+  </button>
+
+  <!-- Top-Right Minimal Champagne-Gold Cabin Controls -->
   <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 flex items-center gap-2">
-    <button id="btn-replay-flight" class="hidden px-3.5 py-2 rounded-full bg-slate-950/50 hover:bg-slate-900/75 border border-gold/25 backdrop-blur-md text-[11px] font-mono tracking-wider text-gold/90 hover:text-gold transition-all shadow-lg cursor-pointer">
-      ✈ Replay 12:00 Flight
+    <button id="btn-replay-flight" class="hidden px-3.5 py-2 rounded-full bg-slate-950/55 hover:bg-slate-900/80 border border-gold/30 backdrop-blur-md text-[11px] font-mono tracking-wider text-gold/90 hover:text-gold transition-all shadow-lg cursor-pointer">
+      ✈ Replay 10s Flight
     </button>
-    <button id="btn-audio" title="Toggle Cabin Audio"
-      class="w-9 h-9 rounded-full bg-slate-950/50 hover:bg-slate-900/75 border border-white/15 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-gold transition-all shadow-lg cursor-pointer">
-      <svg id="icon-audio-off" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
-      </svg>
-      <svg id="icon-audio-on" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+
+    <!-- Sound Toggle (Defaults to Unmuted — controls song.mp3 + firecracker SFX) -->
+    <button id="btn-music-toggle" title="Toggle Sound"
+      class="px-3.5 py-2 rounded-full bg-slate-950/55 hover:bg-slate-900/80 border border-gold/35 backdrop-blur-md text-[11px] font-mono tracking-wider text-gold transition-all shadow-lg cursor-pointer flex items-center gap-1.5">
+      <span id="music-toggle-label">🔊 Sound</span>
+    </button>
+
+    <!-- Discreet Personalize Drawer Gear Icon -->
+    <button id="btn-open-settings" title="Personalize Keepsake"
+      class="w-9 h-9 rounded-full bg-slate-950/55 hover:bg-slate-900/80 border border-white/15 hover:border-gold/40 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-gold transition-all shadow-lg cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 14K3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     </button>
   </div>
 
-  <!-- Dramatic Center 3-2-1 Overlay (During 12:00 AM Sequence) -->
+  <!-- Dramatic Center 10-Second Countdown Overlay with Circular Gold Progress Ring -->
   <div id="dramatic-overlay" class="hidden fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-center">
-    <div id="dramatic-num" class="font-serif text-8xl sm:text-9xl font-semibold text-gold drop-shadow-[0_0_35px_rgba(229,193,123,0.65)]">3</div>
+    <div class="relative flex items-center justify-center w-52 h-52 sm:w-64 sm:h-64">
+      <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_24px_rgba(229,193,123,0.45)]" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(229,193,123,0.16)" stroke-width="2" />
+        <circle id="countdown-ring" cx="80" cy="80" r="70" fill="none" stroke="#e5c17b" stroke-width="2.5"
+          stroke-linecap="round" stroke-dasharray="439.82" stroke-dashoffset="0"
+          style="transition: stroke-dashoffset 0.95s linear;" />
+      </svg>
+      <div id="dramatic-num" class="absolute font-serif text-8xl sm:text-9xl font-semibold text-gold drop-shadow-[0_0_35px_rgba(229,193,123,0.65)]">10</div>
+    </div>
+    <div class="mt-4 font-mono text-[11px] uppercase tracking-[0.28em] text-gold/80">
+      BOARDING FLIGHT 2027 · SEAT 12B
+    </div>
   </div>
 
-  <!-- Toast Notification (for Hug Received, etc.) -->
-  <div id="cabin-toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-950/85 border border-gold/40 backdrop-blur-xl text-xs sm:text-sm font-medium text-gold shadow-2xl opacity-0 pointer-events-none transition-all duration-500 translate-y-[-10px]">
-    Hug received at Seat 12A 🤍
+  <!-- Toast Notification -->
+  <div id="cabin-toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-950/88 border border-gold/40 backdrop-blur-xl text-xs sm:text-sm font-medium text-gold shadow-2xl opacity-0 pointer-events-none transition-all duration-500 translate-y-[-10px]">
+    Hug received at Seat 14K 🤍
   </div>
 
   <!-- ========================================================= -->
   <!-- MAIN CONTENT STAGE                                        -->
   <!-- ========================================================= -->
-  <main class="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pt-10 pb-24 overflow-hidden">
+  <main id="main-stage" class="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pt-12 pb-24 overflow-hidden">
 
     <!-- ========================================================= -->
     <!-- TAB 1: BOARDING PASS (HOME & LIVE 2027 GATE)              -->
@@ -338,13 +388,13 @@
     <section id="view-pass" class="w-full max-w-[780px] flex flex-col items-center justify-center transition-all duration-700">
 
       <!-- Live New Year 2027 Timer Header -->
-      <div id="timer-header" class="mb-5 sm:mb-7 text-center min-h-[82px] flex flex-col items-center justify-end cursor-pointer">
+      <div id="timer-header" class="mb-5 sm:mb-7 text-center min-h-[84px] flex flex-col items-center justify-end">
         <div id="live-timer-block" class="transition-opacity duration-500">
           <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-gold/80 mb-1.5">
-            FLIGHT 2026 → 2027 · BOARDING FOR MAKU (SEAT 12B)
+            ONE-WAY TICKET TO 2027 · BOARDING FOR <span data-bind="passengerNameUpper">MAULI</span> (<span data-bind="seatHer">SEAT 12B</span>)
           </div>
-          <div id="countdown-timer" class="font-mono text-3xl sm:text-5xl font-medium tracking-[0.08em] text-gold drop-shadow-[0_2px_20px_rgba(229,193,123,0.3)] tabular-nums">
-            00 : 00 : 00
+          <div id="countdown-timer" class="font-mono text-2xl sm:text-4xl font-medium tracking-[0.08em] text-gold drop-shadow-[0_2px_20px_rgba(229,193,123,0.3)] tabular-nums">
+            00D : 00H : 00M : 00S
           </div>
         </div>
 
@@ -354,12 +404,12 @@
             ARRIVED AT 35,000 FT · JAN 1, 2027
           </div>
           <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory tracking-wide drop-shadow-[0_2px_18px_rgba(229,193,123,0.35)]">
-            Happy New Year 2027, Maku
+            Happy New Year 2027, <span data-bind="passengerName">Mauli</span>
           </h1>
         </div>
       </div>
 
-      <!-- Iconic 3D Cream & Gold Boarding Pass -->
+      <!-- Iconic 3D Cream & Gold Boarding Pass (ONLY "Mauli" on Ticket) -->
       <div class="ticket-scene w-full max-w-[740px]">
         <div id="ticket-tilt" class="ticket-tilt w-full">
           <div id="ticket-flipper" class="ticket-flipper w-full">
@@ -369,9 +419,9 @@
               <!-- MAIN TICKET (~72%) -->
               <div id="ticket-main-click" class="ticket-main-half w-[72%] rounded-l-[18px] overflow-hidden linen-paper text-ink flex flex-col cursor-pointer">
                 <div class="ticket-banner-main px-5 sm:px-7 pt-4 pb-5 text-white">
-                  <div class="flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-gold/80 font-mono mb-2.5">
-                    <span>FIRST CLASS · SEAT 12B</span>
-                    <span>ONE WAY · NO REFUNDS</span>
+                  <div class="flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-gold/85 font-mono mb-2.5">
+                    <span>ONE-WAY TICKET TO 2027</span>
+                    <span>FIRST CLASS · NO REFUNDS</span>
                   </div>
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-serif text-4xl sm:text-[46px] font-bold tracking-tight leading-none text-ivory">2026</span>
@@ -388,18 +438,44 @@
 
                 <!-- Paper Body -->
                 <div class="px-5 sm:px-7 py-5 sm:py-6 flex flex-col justify-between gap-5 flex-1">
-                  <div class="grid grid-cols-3 gap-3 items-start">
-                    <div>
-                      <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-inkMuted">PASSENGER</div>
-                      <div class="mt-0.5 text-base sm:text-[20px] font-bold text-ink leading-tight">Maku (Puchuu)</div>
+                  <div class="grid grid-cols-3 gap-3 items-center">
+                    <!-- Passenger Name + Small Circular Gold-Rimmed Portrait (12.jpeg) -->
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                      <div id="ticket-avatar-slot" title="View or upload 12.jpeg"
+                        class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-br from-[#f3d999] via-[#d4af37] to-[#8c6920] shadow-[0_4px_14px_rgba(212,175,55,0.45)] shrink-0 cursor-pointer group">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-[#0f172e] flex items-center justify-center relative">
+                          <img id="ticket-avatar-img" src="12.jpeg" alt="Mauli"
+                            class="w-full h-full object-cover"
+                            onload="this.dataset.loaded='1'; this.nextElementSibling.style.display='none';"
+                            onerror="this.style.display='none'; this.dataset.loaded='0'; this.nextElementSibling.style.display='flex';" />
+                          <span class="hidden w-full h-full items-center justify-center font-serif font-bold text-lg text-gold">M</span>
+                        </div>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-inkMuted">PASSENGER</div>
+                        <div data-bind="passengerName" class="mt-0.5 text-lg sm:text-[22px] font-bold text-ink leading-tight truncate">Mauli</div>
+                      </div>
                     </div>
-                    <div>
-                      <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-inkMuted">FLYING WITH</div>
-                      <div class="mt-0.5 text-base sm:text-[20px] font-bold text-ink leading-tight">Yours · 12A</div>
+                    <!-- Flying With + Small Circular Gold-Rimmed Portrait (14.jpeg) -->
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                      <div id="companion-avatar-slot" title="View or upload 14.jpeg"
+                        class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-br from-[#f3d999] via-[#d4af37] to-[#8c6920] shadow-[0_4px_14px_rgba(212,175,55,0.45)] shrink-0 cursor-pointer group">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-[#0f172e] flex items-center justify-center relative">
+                          <img id="companion-avatar-img" src="14.jpeg" alt="Flying With"
+                            class="w-full h-full object-cover"
+                            onload="this.dataset.loaded='1'; this.nextElementSibling.style.display='none';"
+                            onerror="this.style.display='none'; this.dataset.loaded='0'; this.nextElementSibling.style.display='flex';" />
+                          <span class="hidden w-full h-full items-center justify-center font-serif font-bold text-base text-gold">♥</span>
+                        </div>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-inkMuted">FLYING WITH</div>
+                        <div data-bind="companionName" class="mt-0.5 text-sm sm:text-[17px] font-bold text-ink leading-tight truncate">Yours Forever</div>
+                      </div>
                     </div>
                     <div class="text-right">
                       <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-inkMuted">YOUR SEAT</div>
-                      <div class="mt-0.5 text-xl sm:text-[24px] font-bold text-[#b8892c] font-mono leading-none">12B</div>
+                      <div data-bind="seatHerShort" class="mt-0.5 text-xl sm:text-[24px] font-bold text-[#b8892c] font-mono leading-none">12B</div>
                     </div>
                   </div>
 
@@ -410,8 +486,8 @@
                     </div>
                     <div class="col-span-5 sm:col-span-6">
                       <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-inkMuted">LEAVING IN 2026</div>
-                      <div class="mt-0.5 text-[11px] sm:text-[13px] font-semibold text-ink leading-snug">
-                        Every fight, every late reply &amp; every tear
+                      <div data-bind="leavingIn2026" class="mt-0.5 text-[11px] sm:text-[13px] font-semibold text-ink leading-snug">
+                        Every moment I made you wait or feel alone
                       </div>
                     </div>
                     <div class="col-span-3 flex flex-col items-end">
@@ -420,7 +496,7 @@
                         <span class="w-3.5 h-4 rounded-[4px] bg-[#d4af37] inline-block shadow-[0_0_8px_rgba(212,175,55,0.5)]"></span>
                         <span class="w-3.5 h-4 rounded-[4px] bg-ink/15 inline-block"></span>
                       </div>
-                      <div class="font-mono text-[9px] text-inkMuted whitespace-nowrap">next to 12A</div>
+                      <div class="font-mono text-[9px] text-inkMuted whitespace-nowrap">next to 14K</div>
                     </div>
                   </div>
                 </div>
@@ -432,18 +508,18 @@
                 <div class="notch-bottom"></div>
 
                 <div class="ticket-banner-stub px-4 pt-3.5 pb-3.5 rounded-tr-[18px] text-ink">
-                  <div class="font-mono text-xs font-bold tracking-tight">2026 → 2027</div>
+                  <div class="font-mono text-xs font-bold tracking-tight">2026 ✈ 2027</div>
                 </div>
 
                 <div class="px-4 py-4 flex flex-col justify-between flex-1 gap-3">
                   <div class="flex flex-col gap-2">
                     <div>
                       <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-inkMuted">PASSENGER</div>
-                      <div class="text-sm sm:text-base font-bold text-ink leading-tight">Maku</div>
+                      <div data-bind="passengerName" class="text-sm sm:text-base font-bold text-ink leading-tight">Mauli</div>
                     </div>
                     <div>
                       <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-inkMuted">SEAT</div>
-                      <div class="text-base sm:text-lg font-bold text-[#b8892c] font-mono leading-none">12B</div>
+                      <div data-bind="seatHerShort" class="text-base sm:text-lg font-bold text-[#b8892c] font-mono leading-none">12B</div>
                     </div>
                   </div>
 
@@ -467,20 +543,19 @@
               </div>
             </div>
 
-            <!-- BACK FACE: Handwritten Boarding Note -->
+            <!-- BACK FACE: Short Keepsake Note for Mauli -->
             <div id="ticket-back-click" class="ticket-face ticket-face-back w-full max-w-[560px] mx-auto rounded-[18px] linen-paper text-ink p-7 sm:p-10 shadow-[0_28px_65px_rgba(0,0,0,0.68)] flex flex-col justify-between min-h-[255px] sm:min-h-[285px] cursor-pointer border border-gold/40">
               <div>
                 <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#b8892c] font-semibold mb-4">
-                  WELCOME TO 2027 · MAKU (PUCHUU)
+                  WELCOME TO 2027 · <span data-bind="passengerNameUpper">MAULI</span>
                 </div>
-                <p class="font-hand text-3xl sm:text-[36px] leading-[1.25] text-[#1e232c]">
-                  Wherever 2027 takes us, meri Puchuu,<br/>
-                  I'm right here in Seat 12A — holding your hand through every single mile. 🤍
+                <p data-bind="ticketBackNote" class="font-hand text-3xl sm:text-[35px] leading-[1.25] text-[#1e232c]">
+                  Wherever 2027 takes us, Mauli, I am right here in Seat 14K — holding your hand through every single mile. 🤍
                 </p>
               </div>
               <div class="mt-6 flex items-end justify-between border-t border-ink/10 pt-3">
                 <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkMuted">TAP TICKET TO FLIP</span>
-                <span class="font-hand text-2xl sm:text-3xl text-[#1e232c]">Hamesha tumhara · 12A</span>
+                <span class="font-hand text-2xl sm:text-3xl text-[#1e232c]">Always yours · <span data-bind="seatMine">Seat 14K</span></span>
               </div>
             </div>
 
@@ -489,18 +564,15 @@
       </div>
 
       <!-- Early Nudge & Opening Gate Controls -->
-      <div class="mt-6 min-h-[60px] flex flex-col items-center justify-center gap-2.5 text-center">
+      <div class="mt-6 min-h-[64px] flex flex-col items-center justify-center gap-2.5 text-center">
         <p id="early-nudge-msg" class="text-xs sm:text-sm text-gold font-medium opacity-0 transition-opacity duration-300 pointer-events-none">
-          It's still 2026, Puchuu... sit down &amp; hold my hand
+          It's still 2026, sit down.
         </p>
 
-        <!-- Pre-Midnight Controls -->
+        <!-- Pre-Midnight Controls (Auto-opens at 11:59:50 PM; subtle preview button for testing) -->
         <div id="pre-midnight-controls" class="flex flex-wrap items-center justify-center gap-3">
-          <button id="btn-preview-flight" class="px-5 py-2.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/45 text-gold font-mono text-xs tracking-wider transition-all shadow-lg cursor-pointer">
-            ✈ Preview 12:00 AM Flight
-          </button>
-          <button id="btn-open-now" class="px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/55 hover:text-white/90 font-mono text-[11px] tracking-wider transition-all cursor-pointer">
-            Open Pages Now
+          <button id="btn-start-10s" class="px-5 py-2 rounded-full bg-slate-950/60 hover:bg-gold hover:text-obsidian border border-gold/40 text-gold font-mono text-[11px] sm:text-xs tracking-wider shadow-lg transition-all cursor-pointer">
+            ✈ Preview 10s Flight
           </button>
         </div>
 
@@ -510,7 +582,7 @@
             Flip Ticket
           </button>
           <button data-jump="letter" class="px-5 py-2 rounded-full bg-gold hover:bg-[#efd092] text-obsidian font-semibold text-xs shadow-[0_6px_22px_rgba(229,193,123,0.38)] transition-all cursor-pointer">
-            Read Letter for Maku ✉
+            Open For Maku Letter ✉
           </button>
           <button data-jump="journey" class="px-5 py-2 rounded-full bg-slate-950/60 hover:bg-slate-900/80 border border-white/15 text-ivory/85 font-medium text-xs transition-all cursor-pointer">
             Our Journey →
@@ -520,99 +592,116 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: REDESIGNED "OUR JOURNEY" FLIGHT-PATH JOURNAL       -->
+    <!-- TAB 2: FULL-PAGE "OUR JOURNEY" EDITORIAL FOLIO (1–13.jpeg)-->
     <!-- ========================================================= -->
-    <section id="view-journey" class="hidden w-full max-w-5xl h-[calc(100vh-132px)] flex flex-col">
-      <div class="w-full h-full rounded-3xl bg-slate-950/60 border border-gold/20 backdrop-blur-xl shadow-[0_24px_75px_rgba(0,0,0,0.72)] flex flex-col overflow-hidden">
+    <section id="view-journey" class="hidden w-full min-h-screen journey-fullpage-bg backdrop-blur-md">
+      <!-- Top Full-Width Editorial Bar -->
+      <div class="sticky top-0 z-30 w-full px-5 sm:px-10 lg:px-16 py-4 border-b border-gold/15 bg-slate-950/75 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3">
+        <div class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.24em] text-gold/90">
+          OUR FLIGHT LOG · 2026 → 2027 · ARCHIVAL TRAVEL FOLIO
+        </div>
+        <div class="flex items-center gap-2.5 pr-24 sm:pr-36">
+          <button id="btn-reset-photos" class="px-3.5 py-1.5 rounded-full bg-white/6 hover:bg-white/15 border border-white/15 text-[11px] font-mono text-white/75 transition-all cursor-pointer">
+            ↺ Reset Photos
+          </button>
+          <button id="btn-toggle-edit-log" class="px-3.5 py-1.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/35 text-[11px] font-mono text-gold transition-all cursor-pointer">
+            ✎ Edit Log
+          </button>
+        </div>
+      </div>
 
-        <!-- Scrollable First-Class Flight Log -->
-        <div id="journey-scroll" class="flex-1 overflow-y-auto luxury-scroll px-5 sm:px-10 py-8 sm:py-10 space-y-12">
+      <!-- Full-Width Editorial Content Container -->
+      <div class="w-full max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 pt-10 pb-36 space-y-20">
 
-          <!-- Editorial Hero Couple Portrait & Journey Stats -->
-          <div class="flex flex-col items-center text-center max-w-2xl mx-auto">
-            <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-gold/85 mb-2">
-              OUR FLIGHT LOG · 2026 → 2027
+        <!-- Full-Width Editorial Hero Banner (1.jpeg) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-5 space-y-5 text-center lg:text-left">
+            <div class="font-mono text-[11px] uppercase tracking-[0.26em] text-gold/85">
+              PASSENGERS · <span data-bind="passengerNameUpper">MAULI</span> &amp; <span data-bind="companionNameUpper">YOU</span>
             </div>
-            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory tracking-wide">
-              Maku &amp; Me — Every Mile Together
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.08] tracking-wide">
+              <span data-bind="passengerName">Mauli</span> &amp; Me —<br/>Every Mile Together
             </h2>
-
-            <!-- Journey Stats Bar -->
-            <div class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/60 border-y border-gold/20 py-2.5 px-4">
-              <span>MILES TOGETHER: <strong class="text-gold">∞</strong></span>
-              <span class="hidden sm:inline text-gold/35">·</span>
-              <span>SEATS: <strong class="text-gold">12A &amp; 12B</strong></span>
-              <span class="hidden sm:inline text-gold/35">·</span>
-              <span>DESTINATION: <strong class="text-gold">FOREVER</strong></span>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed max-w-md mx-auto lg:mx-0">
+              365 days of laughter, quiet comfort, and growing closer — every memory boarded together on Seat 14K &amp; Seat 12B.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/70 border-y border-gold/25 py-3">
+              <span><strong class="text-gold">365</strong> DAYS</span>
+              <span class="text-gold/35">·</span>
+              <span>SEATS <strong class="text-gold">14K &amp; 12B</strong></span>
+              <span class="text-gold/35">·</span>
+              <span><strong class="text-gold">INFINITE</strong> MEMORIES</span>
             </div>
+          </div>
 
-            <!-- Centered Hero Couple Frame with Gold Corner Brackets -->
-            <div class="relative mt-7 w-full max-w-xl p-3 sm:p-4 linen-paper rounded-2xl shadow-2xl">
-              <div class="absolute -top-1.5 -left-1.5 w-6 h-6 border-t-2 border-l-2 border-gold pointer-events-none"></div>
-              <div class="absolute -top-1.5 -right-1.5 w-6 h-6 border-t-2 border-r-2 border-gold pointer-events-none"></div>
-              <div class="absolute -bottom-1.5 -left-1.5 w-6 h-6 border-b-2 border-l-2 border-gold pointer-events-none"></div>
-              <div class="absolute -bottom-1.5 -right-1.5 w-6 h-6 border-b-2 border-r-2 border-gold pointer-events-none"></div>
+          <!-- Oversized Gold-Bracketed Cinema Frame (1.jpeg) -->
+          <div class="lg:col-span-7">
+            <div class="relative p-3 sm:p-4 linen-paper rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
+              <div class="absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-gold pointer-events-none"></div>
+              <div class="absolute -top-2 -right-2 w-7 h-7 border-t-2 border-r-2 border-gold pointer-events-none"></div>
+              <div class="absolute -bottom-2 -left-2 w-7 h-7 border-b-2 border-l-2 border-gold pointer-events-none"></div>
+              <div class="absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-gold pointer-events-none"></div>
 
-              <div id="hero-photo-slot" class="relative w-full h-56 sm:h-72 rounded-xl overflow-hidden dark-linen group cursor-pointer flex items-center justify-center">
+              <div id="hero-photo-slot" class="relative w-full h-64 sm:h-80 lg:h-[420px] rounded-xl overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
                 <!-- Populated by JS -->
               </div>
-              <div class="mt-2.5 flex items-center justify-between px-1">
-                <span class="font-hand text-xl text-ink">Captain &amp; Co-Pilot · 2026</span>
-                <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-inkMuted">HERO FRAME · 35MM</span>
+              <div class="mt-3 flex items-center justify-between px-1">
+                <span class="font-hand text-2xl text-ink">Captain &amp; Co-Pilot · 2026 → 2027</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkMuted">HERO · 1.JPEG</span>
               </div>
             </div>
           </div>
-
-          <!-- Interactive Vertical Golden Flight Route Timeline -->
-          <div id="timeline-wrapper" class="relative pt-4 pb-6">
-            <!-- Vertical Golden Flight Line (Left on mobile, Center on desktop) -->
-            <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 sm:-translate-x-1/2 w-[2px] bg-gradient-to-b from-gold/10 via-gold/55 to-gold/10 pointer-events-none"></div>
-
-            <!-- Scroll-Linked Gliding Miniature Airplane Marker -->
-            <div id="timeline-plane" class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-4 z-20 w-8 h-8 rounded-full bg-obsidian border border-gold/70 shadow-[0_0_18px_rgba(229,193,123,0.6)] flex items-center justify-center text-gold pointer-events-none transition-transform duration-100">
-              <svg class="w-4 h-4 rotate-180" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-              </svg>
-            </div>
-
-            <!-- 6 Alternating Editorial Memory Cards -->
-            <div id="journey-stops-container" class="space-y-12 sm:space-y-16 pl-10 sm:pl-0">
-              <!-- Populated dynamically by JS -->
-            </div>
-          </div>
-
-          <!-- Bottom "Window Seat Snapshots" 3-Polaroid Strip -->
-          <div class="pt-6 border-t border-gold/20">
-            <div class="text-center mb-6">
-              <div class="font-mono text-[10px] uppercase tracking-[0.24em] text-gold/80">WINDOW SEAT SNAPSHOTS</div>
-              <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Little Candid Moments</h3>
-            </div>
-            <div id="polaroid-strip-container" class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto pb-4">
-              <!-- Populated dynamically by JS -->
-            </div>
-          </div>
-
         </div>
+
+        <!-- Full-Width Scroll-Linked Golden Flight Path (8 Stops: 2.jpeg – 9.jpeg) -->
+        <div id="timeline-wrapper" class="relative pt-6 pb-8">
+          <!-- Vertical Golden Dotted Line -->
+          <div class="flight-route-line absolute left-4 md:left-1/2 top-0 bottom-0 md:-translate-x-1/2 w-[2px] pointer-events-none"></div>
+
+          <!-- Scroll-Linked Gliding Miniature Golden Airplane Marker -->
+          <div id="timeline-plane" class="absolute left-4 md:left-1/2 -translate-x-1/2 top-4 z-20 w-9 h-9 rounded-full bg-obsidian border border-gold/80 shadow-[0_0_22px_rgba(229,193,123,0.75)] flex items-center justify-center text-gold pointer-events-none transition-transform duration-100">
+            <svg class="w-4 h-4 rotate-180" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </div>
+
+          <!-- 8 Alternating Editorial Memory Cards (2.jpeg to 9.jpeg) -->
+          <div id="journey-stops-container" class="space-y-16 sm:space-y-24 pl-10 md:pl-0">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Full-Width "Cabin Snapshots" 3-Polaroid Strip (10.jpeg, 11.jpeg, 13.jpeg) -->
+        <div class="pt-10 border-t border-gold/20">
+          <div class="text-center mb-10">
+            <div class="font-mono text-[11px] uppercase tracking-[0.26em] text-gold/85">CABIN SNAPSHOTS</div>
+            <h3 class="font-serif text-3xl sm:text-4xl text-ivory mt-1">Keepsake Prints from Seat 12B</h3>
+          </div>
+          <div id="polaroid-strip-container" class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: ANIMATED "FOR MAKU" AIR-MAIL LETTER                -->
+    <!-- TAB 3: ANIMATED AIR-MAIL LETTER (RESPECTFUL "AAP" ONLY)   -->
     <!-- ========================================================= -->
     <section id="view-letter" class="hidden w-full max-w-3xl h-[calc(100vh-132px)] flex flex-col items-center justify-center">
 
-      <!-- STAGE A: SEALED PRIORITY AIR-MAIL ENVELOPE -->
+      <!-- STAGE A: SEALED MIDNIGHT-NAVY AIR-MAIL ENVELOPE -->
       <div id="envelope-wrapper" class="w-full flex flex-col items-center justify-center transition-all duration-700">
         <div id="envelope-stage" class="envelope-stage relative w-full max-w-[460px] h-[290px] sm:h-[310px] cursor-pointer">
 
-          <!-- Envelope Body (Midnight Navy Cardstock + Gold Foil Airmail Border) -->
+          <!-- Envelope Body -->
           <div class="absolute inset-0 rounded-2xl p-[6px] airmail-border shadow-[0_28px_70px_rgba(0,0,0,0.75)]">
             <div class="relative w-full h-full rounded-[12px] bg-gradient-to-br from-[#0e172c] via-[#0a1122] to-[#060a16] overflow-hidden flex flex-col justify-between p-6 border border-gold/25">
-              <!-- Top Airmail Stamp -->
+              <!-- Top Airmail Engraving -->
               <div class="flex items-start justify-between">
                 <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-gold/85 leading-relaxed">
-                  PRIORITY AIR MAIL<br/>
-                  SEAT 12B · FOR MAKU (PUCHUU)
+                  AIR MAIL · SEAT 14K → 12B<br/>
+                  FIRST CLASS KEEPSAKE
                 </div>
                 <div class="w-11 h-12 rounded border border-gold/40 bg-gold/5 flex flex-col items-center justify-center font-mono text-[8px] text-gold/80">
                   <span>✈</span>
@@ -629,8 +718,8 @@
 
               <!-- Bottom Address -->
               <div class="relative z-10 text-center pb-1">
-                <div class="font-serif italic text-xl sm:text-2xl text-ivory/90">For My Dearest Maku</div>
-                <div class="font-mono text-[9px] uppercase tracking-[0.22em] text-gold/60 mt-0.5">FROM SEAT 12A · WITH ALL MY HEART</div>
+                <div class="font-serif italic text-xl sm:text-2xl text-ivory/95">For My Dearest Maku</div>
+                <div class="font-mono text-[9px] uppercase tracking-[0.22em] text-gold/65 mt-0.5">FROM SEAT 14K · WITH ALL MY HEART</div>
               </div>
             </div>
           </div>
@@ -642,7 +731,7 @@
             </svg>
           </div>
 
-          <!-- Metallic 3D Champagne Gold Wax Seal (M ♥ P) -->
+          <!-- Embossed 3D Champagne-Gold Wax Seal (M ♥ P) -->
           <button id="btn-open-seal" aria-label="Open Letter"
             class="wax-seal absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-30 w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full flex flex-col items-center justify-center text-[#3a2807] cursor-pointer">
             <span class="text-[10px] leading-none mb-0.5">✈</span>
@@ -651,22 +740,22 @@
         </div>
 
         <p class="mt-6 font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold/80 animate-pulse">
-          Tap the gold seal to open your in-flight letter
+          Tap the gold wax seal to open your letter
         </p>
       </div>
 
-      <!-- STAGE B: OPENED FIRST-CLASS CABIN STATIONERY LETTER -->
-      <div id="letter-paper-wrapper" class="hidden w-full h-full rounded-3xl linen-paper text-ink shadow-[0_30px_80px_rgba(0,0,0,0.75)] border border-gold/40 flex flex-col overflow-hidden transition-all duration-700 opacity-0 translate-y-6">
+      <!-- STAGE B: OPENED DECKLE-EDGED COTTON STATIONERY LETTER -->
+      <div id="letter-paper-wrapper" class="hidden w-full h-full rounded-3xl linen-paper deckle-stationery text-ink flex flex-col overflow-hidden transition-all duration-700 opacity-0 translate-y-6">
         <div id="letter-scroll" class="flex-1 overflow-y-auto luxury-scroll px-6 sm:px-12 py-8 sm:py-10 relative">
 
-          <!-- Faint Gold Aviation Postmark (Top-Right) -->
+          <!-- Header & Aviation Postmark -->
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-ink/12 pb-5 mb-7">
             <div>
               <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#a87c24] font-semibold">
-                FIRST-CLASS CABIN STATIONERY
+                AIR MAIL · SEAT 14K → 12B
               </div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1">
-                My dearest Maku, meri cute Puchuu,
+              <h2 id="letter-salutation" class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1">
+                My Dearest Maku, my sweet Puchuu,
               </h2>
             </div>
             <div class="aviation-stamp px-3 py-1.5 rounded-lg font-mono text-[9px] uppercase tracking-[0.16em] text-[#9b7220] border-[#b8892c]/50">
@@ -674,39 +763,18 @@
             </div>
           </div>
 
-          <!-- Heartfelt Simple-English + Hinglish Letter Paragraphs -->
-          <div class="space-y-5 text-[15px] sm:text-[16.5px] leading-[1.82] text-[#222834] font-normal">
-            <p class="letter-para">
-              Sabse pehle, dil se ek bohot bada sorry yaar. Mujhe pata hai iss poore saal mein bohot baar meri wajah se tum sad hui ho, gussa hui ho, ya tumhe bohot bura laga hai. Kayi baar jab tumhe meri zaroorat thi, jab tum baat karna chahti thi aur main available nahi tha ya sahi se time nahi de paya — uss har ek moment ke liye I am really sorry Maku. Mera intention kabhi tumhe hurt karne ka nahi hota, par phir bhi meri galtiyon se tumhe takleef hui, aur mujhe uss baat ka sach mein bohot bura lagta hai.
-            </p>
+          <!-- Heartfelt Simple-English + Respectful "Aap" Hinglish Letter -->
+          <div id="letter-body-container" class="space-y-5 text-[15px] sm:text-[16.5px] leading-[1.82] text-[#222834] font-normal">
+            <!-- Rendered dynamically so Personalize Drawer edits stay in sync -->
+          </div>
 
-            <p class="letter-para">
-              Par sach bolun Puchuu, tum meri life ka sabse best part ho. Tumhari woh choti-choti baatein, tumhara bina baat ke gussa ho jana aur phir thodi der mein cute sa muh banana, tumhari smile — yeh sab mera poora din bana deta hai. Chahe mera din kitna bhi ganda gaya ho, tumse baat karke sab theek lagne lagta hai. You are honestly the cutest, purest person ever, aur main bohot lucky hoon ki tum mere sath ho.
-            </p>
-
-            <!-- Delicate Airplane-Trail Divider -->
-            <div class="letter-para flex items-center gap-3 py-1 text-[#b8892c]/70">
-              <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b8892c]/40 to-transparent"></div>
-              <span class="text-xs">✈</span>
-              <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b8892c]/40 to-transparent"></div>
+          <!-- Sign-off -->
+          <div class="letter-para pt-6">
+            <div class="font-hand text-3xl sm:text-[34px] text-ink leading-snug">
+              Happy New Year 2027, my Puchuu. I love you so much.
             </div>
-
-            <p class="letter-para">
-              Ab yeh naya saal 2027 aa gaya hai, toh main koi bade-bade fake promises nahi karunga, bas itna dil se bolunga ki iss saal main definitely khud pe work karunga. Main zyada patient banunga, jab tumhe meri zaroorat hogi tab available rahunga, tumhari har choti baat dhyan se sununga, aur poori koshish karunga ki meri wajah se tumhe kam se kam bura lage aur tum zyada se zyada khush raho.
-            </p>
-
-            <p class="letter-para">
-              Thank you Maku, mujhe samajhne ke liye, mujhe itna pyaar dene ke liye, aur har baar mere sath khade rehne ke liye. Meri life ki har flight mein, mere bilkul paas wali Seat 12B hamesha sirf tumhari hai.
-            </p>
-
-            <!-- Sign-off -->
-            <div class="letter-para pt-4">
-              <div class="font-hand text-3xl sm:text-[34px] text-ink leading-snug">
-                Happy New Year 2027, meri Puchuu 🤍
-              </div>
-              <div class="font-mono text-xs uppercase tracking-[0.18em] text-[#9b7220] mt-1">
-                Hamesha tumhara, Seat 12A
-              </div>
+            <div class="font-mono text-xs uppercase tracking-[0.18em] text-[#9b7220] mt-1">
+              Always yours, <span data-bind="seatMine">Seat 14K</span> 🤍
             </div>
           </div>
 
@@ -725,7 +793,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: IN-FLIGHT (FLIGHT TO 2027 GAME + CO-PILOT CARDS)   -->
+    <!-- TAB 4: IN-FLIGHT (FLIGHT TO 2027 GAME + 8 CO-PILOT CARDS) -->
     <!-- ========================================================= -->
     <section id="view-game" class="hidden w-full max-w-4xl h-[calc(100vh-132px)] flex flex-col">
       <div class="w-full h-full rounded-3xl bg-slate-950/60 border border-gold/20 backdrop-blur-xl shadow-[0_24px_75px_rgba(0,0,0,0.72)] flex flex-col overflow-hidden">
@@ -737,7 +805,7 @@
               Flight to 2027
             </button>
             <button id="tab-copilot-cards" class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-white/70 hover:text-white cursor-pointer">
-              Seat 12A &amp; 12B Cards
+              Seat 14K &amp; 12B Cards
             </button>
           </div>
 
@@ -759,22 +827,20 @@
           <div id="game-start-overlay" class="absolute inset-0 bg-slate-950/65 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-10">
             <div class="font-mono text-[10px] uppercase tracking-[0.24em] text-gold mb-2">IN-FLIGHT MINI-GAME</div>
             <h3 class="font-serif text-3xl sm:text-4xl text-ivory font-semibold mb-3">Pilot Our 2027 Flight</h3>
-            <p class="max-w-md text-xs sm:text-sm text-white/70 leading-relaxed mb-6">
-              Guide our golden plane with your mouse, touch, or arrow keys. Collect all 12 glowing stars of 2027 while weaving past storm clouds to unlock a secret Hinglish note for Puchuu.
+            <p class="max-w-md text-xs sm:text-sm text-white/75 leading-relaxed mb-6">
+              Guide our golden silhouette plane with your mouse, touch, or arrow keys. Collect all 12 glowing golden month stars (Jan–Dec) to unlock a secret note for <span data-bind="passengerName">Mauli</span>.
             </p>
             <button id="btn-start-game" class="px-7 py-3 rounded-full bg-gold hover:bg-[#efd092] text-obsidian font-bold text-sm shadow-[0_8px_24px_rgba(229,193,123,0.4)] transition-all cursor-pointer">
               Take Off ✈
             </button>
           </div>
 
-          <!-- Victory Secret Hinglish Note -->
+          <!-- Victory Secret Note -->
           <div id="game-win-overlay" class="hidden absolute inset-0 bg-slate-950/78 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20">
             <div class="max-w-md w-full rounded-2xl linen-paper text-ink p-7 shadow-2xl border border-gold/45">
               <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#a87c24] font-semibold">ALL 12 MONTHS UNLOCKED</div>
-              <h4 class="font-serif text-2xl font-semibold text-ink mt-1 mb-4">Secret Note for Puchuu 🤍</h4>
-              <p class="font-hand text-2xl sm:text-[28px] text-[#1e232c] leading-snug mb-6">
-                "Maku, chahe 2027 mein koi bhi storm aaye, hum dono hamesha sath milke paar kar lenge. Tum bas mera haath pakde rakhna, meri Puchuu!"
-              </p>
+              <h4 class="font-serif text-2xl font-semibold text-ink mt-1 mb-4">Secret Note for <span data-bind="passengerName">Mauli</span> 🤍</h4>
+              <p id="secret-game-note-display" class="font-hand text-2xl sm:text-[27px] text-[#1e232c] leading-snug mb-6"></p>
               <button id="btn-play-again-win" class="px-6 py-2.5 rounded-full bg-ink text-gold text-xs font-semibold hover:bg-navyDeep transition-colors cursor-pointer">
                 Fly Again
               </button>
@@ -792,7 +858,7 @@
           </div>
         </div>
 
-        <!-- MODE 2: SEAT 12A & 12B CO-PILOT CARDS -->
+        <!-- MODE 2: 8 SEAT 14K & 12B CO-PILOT CARDS -->
         <div id="mode-copilot-cards" class="hidden flex-1 w-full flex flex-col items-center justify-center p-5 sm:p-8 overflow-y-auto luxury-scroll">
           <div id="deck-pips" class="flex items-center gap-2 mb-5"></div>
 
@@ -801,8 +867,8 @@
               <!-- Front -->
               <div class="copilot-face rounded-2xl bg-gradient-to-br from-[#101a30] to-[#080e1c] border border-gold/35 p-7 shadow-2xl flex flex-col justify-between">
                 <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
-                  <span id="deck-num" class="text-gold">CARD 01 / 06</span>
-                  <span class="text-white/45">SEAT 12A &amp; 12B</span>
+                  <span id="deck-num" class="text-gold">CARD 01 / 08</span>
+                  <span class="text-white/45">SEAT 14K &amp; 12B</span>
                 </div>
                 <p id="deck-q" class="font-serif text-2xl sm:text-[26px] font-semibold text-ivory leading-snug text-center my-auto px-2"></p>
                 <div class="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70">
@@ -812,10 +878,10 @@
               <!-- Back -->
               <div class="copilot-face copilot-back rounded-2xl linen-paper text-ink border-2 border-gold/50 p-7 shadow-2xl flex flex-col justify-between">
                 <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
-                  <span class="text-[#a87c24] font-semibold">FOR MAKU</span>
+                  <span class="text-[#a87c24] font-semibold">FOR <span data-bind="passengerNameUpper">MAULI</span></span>
                   <span class="text-inkMuted">✈ 2027</span>
                 </div>
-                <p id="deck-a" class="font-hand text-3xl sm:text-[33px] text-[#1e232c] leading-snug text-center my-auto px-2"></p>
+                <p id="deck-a" class="font-hand text-3xl sm:text-[32px] text-[#1e232c] leading-snug text-center my-auto px-2"></p>
                 <div class="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[#a87c24]">
                   Tap to flip back
                 </div>
@@ -858,6 +924,85 @@
     </div>
   </nav>
 
+  <!-- ========================================================= -->
+  <!-- PERSONALIZE SLIDE-OVER DRAWER (TOP-RIGHT GEAR ICON)       -->
+  <!-- ========================================================= -->
+  <div id="settings-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md h-full bg-[#090f20]/95 border-l border-gold/25 p-6 sm:p-7 flex flex-col shadow-2xl overflow-y-auto luxury-scroll">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">KEEPSAKE SETTINGS</div>
+          <h3 class="font-serif text-2xl text-ivory font-semibold">Personalize Flight 2027</h3>
+        </div>
+        <button id="btn-close-settings" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="mt-5 space-y-4 flex-1 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Passenger Name</label>
+            <input id="cfg-passenger" type="text" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Companion Name</label>
+            <input id="cfg-companion" type="text" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Her Seat</label>
+            <input id="cfg-seat-her" type="text" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Your Seat</label>
+            <input id="cfg-seat-mine" type="text" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Leaving in 2026 Line</label>
+          <input id="cfg-leaving" type="text" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Ticket Back Message</label>
+          <textarea id="cfg-ticket-back" rows="3" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory leading-relaxed focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Letter Body (Separate paragraphs with a blank line)</label>
+          <textarea id="cfg-letter" rows="6" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory leading-relaxed focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-gold/80 mb-1">Secret In-Flight Game Reward Note</label>
+          <textarea id="cfg-secret-note" rows="3" class="w-full rounded-xl bg-white/6 border border-white/15 px-3.5 py-2.5 text-ivory leading-relaxed focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <!-- Export / Import JSON Backup -->
+        <div class="pt-2 flex items-center gap-2">
+          <button id="btn-export-json" class="flex-1 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/15 text-gold font-mono text-[10px] uppercase tracking-wider cursor-pointer">
+            ↓ Export Backup
+          </button>
+          <label class="flex-1 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/15 text-ivory/80 font-mono text-[10px] uppercase tracking-wider text-center cursor-pointer">
+            ↑ Import Backup
+            <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <button id="btn-reset-settings" class="px-4 py-2 rounded-full bg-white/8 hover:bg-white/15 text-white/75 text-xs font-mono cursor-pointer">
+          Reset Defaults
+        </button>
+        <button id="btn-save-settings" class="px-6 py-2.5 rounded-full bg-gold hover:bg-[#efd092] text-obsidian font-bold text-xs shadow-lg cursor-pointer">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- FULLSCREEN DARKROOM PHOTO LIGHTBOX -->
   <div id="modal-lightbox" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-lg flex items-center justify-center p-4">
     <button id="btn-close-lightbox" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">✕</button>
@@ -867,230 +1012,335 @@
     </div>
   </div>
 
-  <!-- Hidden File Input for Optional Browser Photo Upload Fallback -->
+  <!-- Hidden File Input for Optional Click-to-Upload Photo Fallback -->
   <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
 
   <script>
     /* =========================================================================
-       ★ EASY CODE-EDITABLE PHOTOS CONFIGURATION ★
-       Paste your local photo paths (e.g. "photos/us-hero.jpg") or image URLs
-       below. If left empty "", you can also click any frame in the browser
-       to upload a photo directly!
+       ★ PHOTOS_CONFIG — EXACTLY 14 ".jpeg" IMAGES ("1.jpeg" THROUGH "14.jpeg") ★
+       Place 1.jpeg through 14.jpeg + song.mp3 in the same folder as index.html:
+       - Boarding Pass Mauli Portrait: "12.jpeg"
+       - Boarding Pass Flying With Portrait: "14.jpeg"
+       - Hero Couple Portrait (Our Journey): "1.jpeg"
+       - 8 Journey Memory Stops: "2.jpeg", "3.jpeg", "4.jpeg", "5.jpeg",
+                                 "6.jpeg", "7.jpeg", "8.jpeg", "9.jpeg"
+       - 3 Cabin Snapshot Polaroids: "10.jpeg", "11.jpeg", "13.jpeg"
        ========================================================================= */
     const PHOTOS_CONFIG = {
-      // Main Hero Couple Portrait on the "Our Journey" page
-      heroPhoto: "", // <-- PASTE YOUR HERO PHOTO PATH HERE e.g. "photos/us-hero.jpg"
-
-      // 6 Journey Milestone Stops along the Golden Flight Path
-      journeyStops: [
+      ticketAvatar: "12.jpeg",
+      companionAvatar: "14.jpeg",
+      hero: "1.jpeg",
+      stops: [
         {
           id: "stop-1",
+          photo: "2.jpeg",
           legCode: "LEG 01",
-          date: "THE BEGINNING",
-          place: "WHERE IT STARTED",
+          date: "BOARDING",
+          place: "FIRST SPARK",
           title: "The Day Everything Changed",
-          caption: "Woh pehla din jab hum mile the — mujhe tab nahi pata tha ki tum meri poori duniya ban jaogi, Maku.",
-          photo: "" // <-- PASTE YOUR PHOTO PATH HERE e.g. "photos/photo1.jpg"
+          caption: "Woh pehla din jab hum mile the — mujhe tab nahi pata tha ki aap meri poori duniya ban jayengi."
         },
         {
           id: "stop-2",
+          photo: "3.jpeg",
           legCode: "LEG 02",
-          date: "FIRST OUTING",
-          place: "OUR FAVORITE SPOT",
+          date: "FIRST LONG TALK",
+          place: "QUIET COMFORT",
           title: "Hours Felt Like Minutes",
-          caption: "Tumhare sath baatein karte-karte waqt kab nikal gaya pata hi nahi chala, Puchuu.",
-          photo: "" // <-- PASTE YOUR PHOTO PATH HERE e.g. "photos/photo2.jpg"
+          caption: "Aapke saath baatein karte-karte waqt kab nikal gaya pata hi nahi chala."
         },
         {
           id: "stop-3",
+          photo: "4.jpeg",
           legCode: "LEG 03",
-          date: "GOLDEN MEMORY",
+          date: "FAVORITE DAY OUT",
           place: "TOGETHER",
-          title: "My Favorite Smile",
-          caption: "Iss photo mein tumhari smile dekh ke aaj bhi mera poora din ban jata hai.",
-          photo: "" // <-- PASTE YOUR PHOTO PATH HERE e.g. "photos/photo3.jpg"
+          title: "Our Favorite Day Out",
+          caption: "Aapke saath bitaya hua har ek din mere liye sabse khaas memory ban jata hai."
         },
         {
           id: "stop-4",
+          photo: "5.jpeg",
           legCode: "LEG 04",
-          date: "CUTE MOMENTS",
+          date: "PURE JOY",
           place: "JUST US TWO",
-          title: "Bina Baat Ki Hansi",
-          caption: "Tumhara cute sa gussa aur phir achanak se hass dena — sabse best feeling hai yaar.",
-          photo: "" // <-- PASTE YOUR PHOTO PATH HERE e.g. "photos/photo4.jpg"
+          title: "The Laughs That Fixed Everything",
+          caption: "Aapka woh cute sa gussa aur phir achanak se hass dena — sabse best feeling hai."
         },
         {
           id: "stop-5",
+          photo: "6.jpeg",
           legCode: "LEG 05",
-          date: "QUIET DAYS",
-          place: "HOME IS YOU",
-          title: "Safe Place",
-          caption: "Chahe din kitna bhi thaka dene wala ho, tumhare paas aake sab sukoon lagta hai.",
-          photo: "" // <-- PASTE YOUR PHOTO PATH HERE e.g. "photos/photo5.jpg"
+          date: "ALWAYS SIDE BY SIDE",
+          place: "STRONGER TOGETHER",
+          title: "Through Every Small Storm",
+          caption: "Chahe din kitna bhi mushkil kyun na ho, aapke saath sab kuch aasaan lagta hai."
         },
         {
           id: "stop-6",
+          photo: "7.jpeg",
           legCode: "LEG 06",
+          date: "MY FAVORITE VIEW",
+          place: "HOME IS YOU",
+          title: "My Favorite Smile",
+          caption: "Iss photo mein aapki smile dekh kar aaj bhi mera poora din ban jata hai."
+        },
+        {
+          id: "stop-7",
+          photo: "8.jpeg",
+          legCode: "LEG 07",
+          date: "GOLDEN HOUR",
+          place: "WARM SKIES",
+          title: "Golden Hour Together",
+          caption: "Aapke saath har shaam itni sukoon bhari aur khubsurat lagti hai."
+        },
+        {
+          id: "stop-8",
+          photo: "9.jpeg",
+          legCode: "LEG 08",
           date: "JAN 1, 2027",
-          place: "SEAT 12A & 12B",
-          title: "Ready for 2027 Together",
-          caption: "Naya saal, wahi pyaar — aur iss baar pehle se bhi zyada khushiyan, meri Puchuu.",
-          photo: "" // <-- PASTE YOUR PHOTO PATH HERE e.g. "photos/photo6.jpg"
+          place: "SEAT 14K & 12B",
+          title: "Ready for 2027, Side by Side",
+          caption: "Naya saal, wahi pyaar — aur iss baar pehle se bhi zyada khushiyan aapke saath."
         }
       ],
-
-      // 3 Bonus Candid Polaroids at the bottom of "Our Journey"
-      polaroidStrip: [
-        {
-          id: "pol-1",
-          note: "My cute Puchuu 🤍",
-          photo: "" // <-- PASTE CANDID PHOTO 1 HERE e.g. "photos/candid1.jpg"
-        },
-        {
-          id: "pol-2",
-          note: "Best moments with Maku",
-          photo: "" // <-- PASTE CANDID PHOTO 2 HERE e.g. "photos/candid2.jpg"
-        },
-        {
-          id: "pol-3",
-          note: "Forever Seat 12B ✈",
-          photo: "" // <-- PASTE CANDID PHOTO 3 HERE e.g. "photos/candid3.jpg"
-        }
+      polaroids: [
+        { id: "pol-1", photo: "10.jpeg", note: "Always my favorite view 🤍" },
+        { id: "pol-2", photo: "11.jpeg", note: "Best moments together" },
+        { id: "pol-3", photo: "13.jpeg", note: "Forever Seat 12B ✈" }
       ]
     };
 
     /* =========================================================================
-       CO-PILOT CARDS DATA (SEAT 12A & 12B)
+       DEFAULT PERSONALIZABLE STATE (LOVE LETTER FIRST, STRICTLY "AAP" ONLY)
        ========================================================================= */
+    const DEFAULT_LETTER_PARAS = [
+      "Sabse pehle toh Happy New Year 2027, Maku. Aap mere liye kitni special hain, ye words mein batana bahut mushkil hai. Aapki ek pyaari si smile mera poora din bana deti hai, aur jab aap saath hoti hain toh har cheez bilkul perfect lagti hai.",
+      "Meri Puchuu, 2026 ka sabse best part sirf aap thi. Aapke saath bitaya hua har chhota sa moment, aapki sweet baatein, aur aapki care mere dil ke bahut kareeb hai. Main khud ko sach mein bahut lucky maanta hoon ki aap meri life mein hain, aur is naye saal 2027 mein Seat 14K par aapke bilkul paas baith kar aage badhne se zyada acchi feeling koi nahi ho sakti.",
+      "Aur aaj is naye saal ki shuruwat mein, main dil se aapse ek baat kehna chahta hoon... I am really, truly sorry, Maku. Har us baar ke liye jab meri wajah se aapko bura laga, aap sad hui, ya meri kisi baat par aapko gussa aaya.",
+      "Sorry us har time ke liye jab aapko meri zaroorat thi aur main available nahi tha, ya jab main aapko woh time aur understanding nahi de paya jo aap deserve karti hain. Meri Puchuu, aapko hurt karna mera intention kabhi nahi hota, aur jab aap udaas hoti hain toh mujhe khud bilkul accha nahi lagta.",
+      "Is naye saal 2027 mein main aapse ek chhota sa cute promise karta hoon — main apni galtiyon par definitely work karunga. Main aapke liye aur zyada patient aur present rahunga, aapki har chhoti badi baat dhyan se sununga, aur poori koshish karunga ki meri Maku ki aankhon mein kabhi aansu na aaye, sirf cute si smile rahe. Aap bas aise hi mera haath pakde rakhna, kyunki Seat 14K hamesha sirf aapke Seat 12B ke paas hi rahegi."
+    ];
+
+    const DEFAULT_SETTINGS = {
+      passengerName: "Mauli",
+      companionName: "Yours Forever",
+      seatHer: "12B",
+      seatMine: "Seat 14K",
+      leavingIn2026: "Every moment I made you wait or feel alone",
+      ticketBackNote: "Wherever 2027 takes us, Mauli, I am right here in Seat 14K — holding your hand through every single mile. 🤍",
+      letterParagraphs: DEFAULT_LETTER_PARAS,
+      secretGameNote: "You collected all 12 months of 2027, Mauli! Har ek mahina aapke saath aur bhi khubsurat hoga. Seat 14K hamesha aapke paas hai. 🤍"
+    };
+
+    const SETTINGS_KEY = 'flight_2027_mauli_settings_v4';
+    const JOURNEY_TEXT_KEY = 'flight_2027_mauli_journey_text_v3';
+    const PHOTO_STORAGE_KEY = 'flight_2027_mauli_uploads_v3';
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let appSettings = { ...DEFAULT_SETTINGS, ...loadJSON(SETTINGS_KEY, {}) };
+    let savedJourneyEdits = loadJSON(JOURNEY_TEXT_KEY, {});
+    let savedUploads = loadJSON(PHOTO_STORAGE_KEY, {});
+
     const COPILOT_CARDS = [
       {
-        q: "2026 ki kaunsi cheez hum yahin chhod kar ja rahe hain?",
-        a: "Har woh fight, har late reply, aur har woh pal jab meri wajah se meri Maku sad hui."
+        q: "2026 ka mera sabse favorite moment kaunsa tha?",
+        a: "Har woh moment jab aap mere saath khul kar hasi thi — aapki smile mere liye sabse best memory hai."
       },
       {
-        q: "Mera favorite sound iss poori duniya mein kya hai?",
-        a: "Tumhari hansi, Puchuu — especially jab tum gussa hone ki acting karte-karte hass deti ho."
+        q: "Aapke baare mein kaunsi baat mujhe sabse zyada pasand hai?",
+        a: "Aapka clean aur caring dil, aur jis pyaar se aap sabka khayal rakhti hain."
       },
       {
-        q: "2027 ke liye mera sabse real promise kya hai?",
-        a: "Main zyada patient banunga, tumhe dhyan se sununga, aur jab tumhe zaroorat hogi tab hamesha available rahunga."
+        q: "2027 ke liye mera sabse pakka promise kya hai?",
+        a: "Main zyada patient rahunga, aapki har baat dhyaan se sununga, aur hamesha aapke saath khada rahunga."
       },
       {
         q: "Mera sabse favorite place kahan hai?",
-        a: "Koi bhi jagah — bas mere bilkul paas wali Seat 12B mein tum honi chahiye."
+        a: "Koi bhi jagah — bas mere bilkul paas wali Seat 12B mein aap honi chahiye."
       },
       {
-        q: "Tumhari sabse cute aadat kaunsi lagti hai mujhe?",
-        a: "Tumhari woh choti-choti baatein aur har cheez itne pure dil se feel karna."
+        q: "Aapki sabse cute aadat kaunsi lagti hai mujhe?",
+        a: "Aapki chhoti-chhoti baatein aur har cheez itne pure dil se feel karna."
       },
       {
-        q: "Life ki har flight ki permanent Co-Pilot kaun hai?",
-        a: "Sirf tum, meri Maku. Always & forever Seat 12B 🤍"
+        q: "Jab mera din bahut tiring hota hai, toh kya cheez sab theek kar deti hai?",
+        a: "Aapse ek chhoti si baat aur aapki pyaari si smile — sab kuch instantly better lagta hai."
+      },
+      {
+        q: "2027 mein hum saath mein kya karne wale hain?",
+        a: "Aur zyada memories, aur zyada smiles, aur har ek mahine ko pehle se bhi zyada special banana."
+      },
+      {
+        q: "Life ki har flight ki permanent Co-Pilot kaun hain?",
+        a: "Sirf aap, Mauli. Always & forever Seat 12B 🤍"
       }
     ];
 
     /* =========================================================================
-       LOCALSTORAGE PHOTO FALLBACK HELPER
+       AUDIO CONTROLLER ("song.mp3" + REALISTIC WEB AUDIO FIRECRACKER SFX)
+       Unmuted by default; gracefully unlocks on first interaction if blocked
        ========================================================================= */
-    const PHOTO_STORAGE_KEY = 'flight_2027_maku_photos_v1';
-    let savedUploads = {};
-    try {
-      savedUploads = JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}');
-    } catch (e) {
-      savedUploads = {};
-    }
+    const AudioEngine = (() => {
+      const audio = document.getElementById('bgMusic');
+      const toggleBtn = document.getElementById('btn-music-toggle');
+      const toggleLabel = document.getElementById('music-toggle-label');
+      const unlockPill = document.getElementById('autoplay-unlock-pill');
 
-    function getResolvedPhoto(slotId, configPhoto) {
-      if (configPhoto && configPhoto.trim() !== '') return configPhoto.trim();
-      return savedUploads[slotId] || '';
-    }
+      let isMuted = false;
+      let shouldBePlaying = false;
+      let actx = null;
+      let noiseBuffer = null;
 
-    function saveUploadedPhoto(slotId, dataUrl) {
-      savedUploads[slotId] = dataUrl;
-      try {
-        localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(savedUploads));
-      } catch (e) {
-        // Ignore storage quota errors
-      }
-    }
+      audio.muted = false;
+      audio.volume = 0.82;
 
-    /* =========================================================================
-       SYNTHESIZED CABIN AUDIO (WEB AUDIO API)
-       ========================================================================= */
-    const SoundFX = (() => {
-      let ctx = null;
-      let enabled = false;
-
-      function ensureCtx() {
-        if (!ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) ctx = new AC();
+      function ensureContext() {
+        if (!actx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          actx = new AudioCtx();
+          // Pre-build 2-second white noise buffer for firecracker booms & crackles
+          const len = actx.sampleRate * 2;
+          noiseBuffer = actx.createBuffer(1, len, actx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
         }
-        if (ctx && ctx.state === 'suspended') ctx.resume();
+        if (actx.state === 'suspended') actx.resume().catch(() => {});
+        return actx;
       }
 
-      function toggle() {
-        enabled = !enabled;
-        if (enabled) {
-          ensureCtx();
-          playChime(523.25, 0.12);
+      function updateButtonUI() {
+        toggleLabel.textContent = isMuted ? '🔇 Muted' : '🔊 Sound';
+      }
+
+      function showUnlockPill() {
+        if (!isMuted) unlockPill.classList.remove('hidden');
+      }
+      function hideUnlockPill() {
+        unlockPill.classList.add('hidden');
+      }
+
+      function playSongNow() {
+        shouldBePlaying = true;
+        if (isMuted) return;
+        ensureContext();
+        audio.muted = false;
+        audio.volume = 0.82;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(hideUnlockPill).catch(() => {
+            showUnlockPill();
+          });
         }
-        document.getElementById('icon-audio-off').classList.toggle('hidden', enabled);
-        document.getElementById('icon-audio-on').classList.toggle('hidden', !enabled);
       }
 
-      function playChime(freq = 587.33, vol = 0.1) {
-        if (!enabled) return;
-        ensureCtx();
-        if (!ctx) return;
+      function unlockAudioOnce() {
+        if (isMuted) return;
+        ensureContext();
+        if (shouldBePlaying && audio.paused) {
+          audio.muted = false;
+          audio.play().then(hideUnlockPill).catch(() => {});
+        } else {
+          hideUnlockPill();
+        }
+      }
+
+      window.addEventListener('pointerdown', unlockAudioOnce);
+      window.addEventListener('keydown', unlockAudioOnce);
+      unlockPill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockAudioOnce();
+      });
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+        if (isMuted) {
+          hideUnlockPill();
+        } else if (shouldBePlaying) {
+          playSongNow();
+        }
+        updateButtonUI();
+      });
+
+      // Synthesize realistic launch whistle + deep boom + multi-stage crackle pops
+      function playFirecrackerLaunchAndBurst() {
+        if (isMuted) return;
+        const ctx = ensureContext();
+        if (!ctx || ctx.state !== 'running' || !noiseBuffer) return;
+
         const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.95);
-      }
 
-      function playPaperTear() {
-        if (!enabled) return;
-        ensureCtx();
-        if (!ctx) return;
-        const duration = 0.4;
-        const bufferSize = ctx.sampleRate * duration;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI) * 0.42;
+        // 1. Subtle Launch Whistle / Whoosh (0.0s -> 0.28s)
+        const whistleOsc = ctx.createOscillator();
+        const whistleGain = ctx.createGain();
+        whistleOsc.type = 'sine';
+        whistleOsc.frequency.setValueAtTime(620 + Math.random() * 240, now);
+        whistleOsc.frequency.exponentialRampToValueAtTime(1450 + Math.random() * 400, now + 0.24);
+        whistleGain.gain.setValueAtTime(0.001, now);
+        whistleGain.gain.linearRampToValueAtTime(0.035, now + 0.06);
+        whistleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        whistleOsc.connect(whistleGain).connect(ctx.destination);
+        whistleOsc.start(now);
+        whistleOsc.stop(now + 0.27);
+
+        const burstTime = now + 0.24;
+
+        // 2. Deep Explosive Boom / Thump (sub-bass pitch-drop + bandpassed noise)
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = 'triangle';
+        subOsc.frequency.setValueAtTime(135 + Math.random() * 35, burstTime);
+        subOsc.frequency.exponentialRampToValueAtTime(34, burstTime + 0.34);
+        subGain.gain.setValueAtTime(0.28, burstTime);
+        subGain.gain.exponentialRampToValueAtTime(0.001, burstTime + 0.38);
+        subOsc.connect(subGain).connect(ctx.destination);
+        subOsc.start(burstTime);
+        subOsc.stop(burstTime + 0.4);
+
+        const boomNoise = ctx.createBufferSource();
+        boomNoise.buffer = noiseBuffer;
+        const boomFilter = ctx.createBiquadFilter();
+        boomFilter.type = 'bandpass';
+        boomFilter.frequency.setValueAtTime(320, burstTime);
+        boomFilter.Q.value = 0.7;
+        const boomGain = ctx.createGain();
+        boomGain.gain.setValueAtTime(0.24, burstTime);
+        boomGain.gain.exponentialRampToValueAtTime(0.001, burstTime + 0.32);
+        boomNoise.connect(boomFilter).connect(boomGain).connect(ctx.destination);
+        boomNoise.start(burstTime, Math.random() * 0.5, 0.35);
+
+        // 3. Multi-Stage Crisp Firecracker Crackle & Sparkle Pops (400ms–900ms)
+        const crackleCount = 10 + Math.floor(Math.random() * 8);
+        for (let i = 0; i < crackleCount; i++) {
+          const offset = burstTime + 0.1 + Math.random() * 0.75;
+          const popSrc = ctx.createBufferSource();
+          popSrc.buffer = noiseBuffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(2200 + Math.random() * 2400, offset);
+          const popGain = ctx.createGain();
+          const peak = 0.045 + Math.random() * 0.075;
+          popGain.gain.setValueAtTime(peak, offset);
+          popGain.gain.exponentialRampToValueAtTime(0.001, offset + 0.028 + Math.random() * 0.03);
+          popSrc.connect(hp).connect(popGain).connect(ctx.destination);
+          popSrc.start(offset, Math.random() * 1.2, 0.07);
         }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1850;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.25, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        noise.start();
       }
 
-      function playCelebration() {
-        if (!enabled) return;
-        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => setTimeout(() => playChime(n, 0.07), i * 100));
-      }
-
-      return { toggle, playChime, playPaperTear, playCelebration };
+      updateButtonUI();
+      return { playSongNow, playFirecrackerLaunchAndBurst };
     })();
-
-    document.getElementById('btn-audio').addEventListener('click', SoundFX.toggle);
 
     /* =========================================================================
        LIVING 35,000FT SKY + MIDNIGHT FLIGHT-ACROSS-THE-SKY ENGINE
@@ -1110,12 +1360,12 @@
       const clouds = [];
       const fireworks = [];
       const hugHearts = [];
+      const sealParticles = [];
       let shootingStar = null;
 
-      // Midnight Flight Across the Sky State
       let flightAnim = {
         active: false,
-        t: 0, // 0 to 1
+        t: 0,
         trail: []
       };
 
@@ -1160,12 +1410,14 @@
       function spawnFirework(cx, cy) {
         const x = cx ?? W * (0.16 + Math.random() * 0.68);
         const y = cy ?? H * (0.14 + Math.random() * 0.32);
-        const count = 42 + Math.floor(Math.random() * 22);
-        const hue = 32 + Math.random() * 18;
+        const count = 48 + Math.floor(Math.random() * 22);
+        // Gold, rose-gold, ivory, and sapphire hues
+        const palette = [38, 16, 46, 215];
+        const hue = palette[Math.floor(Math.random() * palette.length)] + (Math.random() - 0.5) * 8;
         const pts = [];
         for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
-          const spd = 1.1 + Math.random() * 3.0;
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const spd = 1.1 + Math.random() * 3.1;
           pts.push({
             x, y,
             vx: Math.cos(ang) * spd,
@@ -1176,6 +1428,7 @@
           });
         }
         fireworks.push(pts);
+        AudioEngine.playFirecrackerLaunchAndBurst();
       }
 
       function spawnHugHearts() {
@@ -1185,9 +1438,25 @@
             y: H * (0.65 + Math.random() * 0.25),
             vy: -(1.2 + Math.random() * 1.8),
             vx: (Math.random() - 0.5) * 0.8,
-            size: 12 + Math.random() * 12,
+            size: 13 + Math.random() * 11,
             life: 1,
             decay: 0.007 + Math.random() * 0.006
+          });
+        }
+      }
+
+      function spawnSealShimmer() {
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        for (let i = 0; i < 36; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.2 + Math.random() * 3.5;
+          sealParticles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.5 + Math.random() * 2.5,
+            life: 1
           });
         }
       }
@@ -1195,10 +1464,9 @@
       function drawFlightAcrossSky(time) {
         if (!flightAnim.active) return;
 
-        flightAnim.t += 0.0062; // Smooth ~2.7s glide across sky
+        flightAnim.t += 0.0062;
         const t = flightAnim.t;
 
-        // Quadratic Bezier curved flight arc from bottom-left to upper-right
         const p0 = { x: -80, y: H * 0.72 };
         const p1 = { x: W * 0.48, y: H * 0.24 };
         const p2 = { x: W + 110, y: H * 0.14 };
@@ -1207,12 +1475,10 @@
         const x = inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x;
         const y = inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y;
 
-        // Tangent for plane rotation
         const dx = 2 * inv * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
         const dy = 2 * inv * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
         const angle = Math.atan2(dy, dx);
 
-        // Add shimmering golden-white stardust contrail
         for (let k = 0; k < 2; k++) {
           flightAnim.trail.push({
             x: x - Math.cos(angle) * 24 + (Math.random() - 0.5) * 4,
@@ -1222,7 +1488,6 @@
           });
         }
 
-        // Draw contrail
         for (let i = flightAnim.trail.length - 1; i >= 0; i--) {
           const pt = flightAnim.trail[i];
           pt.life -= 0.012;
@@ -1230,33 +1495,31 @@
             flightAnim.trail.splice(i, 1);
             continue;
           }
-          ctx.fillStyle = `rgba(255, 238, 198, ${(pt.life * 0.75).toFixed(3)})`;
+          ctx.fillStyle = `rgba(255, 238, 198, ${(pt.life * 0.78).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, pt.r * pt.life, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Draw Sleek Realistic Commercial Jet Silhouette
         if (t <= 1.05) {
           ctx.save();
           ctx.translate(x, y);
           ctx.rotate(angle);
 
-          // Soft ambient glow around plane
-          const pg = ctx.createRadialGradient(0, 0, 2, 0, 0, 46);
-          pg.addColorStop(0, 'rgba(229, 193, 123, 0.25)');
+          const pg = ctx.createRadialGradient(0, 0, 2, 0, 0, 48);
+          pg.addColorStop(0, 'rgba(229, 193, 123, 0.28)');
           pg.addColorStop(1, 'rgba(229, 193, 123, 0)');
           ctx.fillStyle = pg;
           ctx.beginPath();
-          ctx.arc(0, 0, 46, 0, Math.PI * 2);
+          ctx.arc(0, 0, 48, 0, Math.PI * 2);
           ctx.fill();
 
           // Fuselage
-          ctx.fillStyle = '#e8e2d5';
+          ctx.fillStyle = '#ece6d9';
           ctx.beginPath();
           ctx.moveTo(28, 0);
           ctx.quadraticCurveTo(18, -4.5, -24, -3.5);
-          ctx.lineTo(-30, -11); // Tail fin
+          ctx.lineTo(-30, -11);
           ctx.lineTo(-24, -11);
           ctx.lineTo(-17, -3.5);
           ctx.lineTo(-25, 3.5);
@@ -1267,39 +1530,27 @@
           // Swept Wings
           ctx.fillStyle = '#cfc6b4';
           ctx.beginPath();
-          ctx.moveTo(6, -1);
-          ctx.lineTo(-12, -22);
-          ctx.lineTo(-16, -21);
-          ctx.lineTo(-4, -1);
-          ctx.closePath();
-          ctx.fill();
-
+          ctx.moveTo(6, -1); ctx.lineTo(-12, -22); ctx.lineTo(-16, -21); ctx.lineTo(-4, -1);
+          ctx.closePath(); ctx.fill();
           ctx.beginPath();
-          ctx.moveTo(6, 1);
-          ctx.lineTo(-12, 22);
-          ctx.lineTo(-16, 21);
-          ctx.lineTo(-4, 1);
-          ctx.closePath();
-          ctx.fill();
+          ctx.moveTo(6, 1); ctx.lineTo(-12, 22); ctx.lineTo(-16, 21); ctx.lineTo(-4, 1);
+          ctx.closePath(); ctx.fill();
 
-          // Glowing Cabin Micro-Windows
+          // Warm Illuminated Cabin Windows
           ctx.fillStyle = '#ffdf9a';
           for (let wx = -12; wx <= 14; wx += 4.2) {
             ctx.fillRect(wx, -1.2, 2, 1.4);
           }
 
-          // Subtle Blinking Red/Green Wingtip Strobes
+          // Subtle Red / Green / White Wingtip Strobes
           const strobe = Math.sin(time * 0.025) > 0.35;
           if (strobe) {
             ctx.fillStyle = 'rgba(255, 95, 85, 0.95)';
-            ctx.beginPath();
-            ctx.arc(-14, -21.5, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.beginPath(); ctx.arc(-14, -21.5, 2.2, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = 'rgba(110, 255, 160, 0.95)';
-            ctx.beginPath();
-            ctx.arc(-14, 21.5, 2.2, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(-14, 21.5, 2.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.beginPath(); ctx.arc(-26, -10.5, 1.8, 0, Math.PI * 2); ctx.fill();
           }
 
           ctx.restore();
@@ -1337,9 +1588,7 @@
           shootingStar = {
             x: W * (0.25 + Math.random() * 0.6),
             y: H * (0.06 + Math.random() * 0.25),
-            vx: -7.5,
-            vy: 3.1,
-            life: 1
+            vx: -7.5, vy: 3.1, life: 1
           };
         }
         if (shootingStar) {
@@ -1355,75 +1604,63 @@
           if (shootingStar.life <= 0) shootingStar = null;
         }
 
-        // Soft Luminous Moon (upper-right)
+        // Soft Luminous Moon
         const moonAlpha = Math.max(0.12, 1 - dawn * 0.9);
-        const mx = W * 0.84;
-        const my = H * 0.16;
-        const mr = Math.min(W, H) * 0.032;
+        const mx = W * 0.84, my = H * 0.16, mr = Math.min(W, H) * 0.032;
         const mg = ctx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 4.2);
         mg.addColorStop(0, `rgba(255, 245, 220, ${0.3 * moonAlpha})`);
         mg.addColorStop(1, 'rgba(255, 245, 220, 0)');
         ctx.fillStyle = mg;
-        ctx.beginPath();
-        ctx.arc(mx, my, mr * 4.2, 0, Math.PI * 2);
-        ctx.fill();
-
+        ctx.beginPath(); ctx.arc(mx, my, mr * 4.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = `rgba(252, 246, 232, ${0.95 * moonAlpha})`;
-        ctx.beginPath();
-        ctx.arc(mx, my, mr, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
 
-        // Shimmering "2027" in the sky after midnight
+        // Luminous Glowing "2027" in Sky after Midnight
         if (showSky2027) {
           ctx.save();
           ctx.textAlign = 'center';
-          ctx.font = `600 ${Math.min(44, W * 0.06)}px "Cormorant Garamond", serif`;
-          ctx.fillStyle = `rgba(229, 193, 123, ${(Math.min(0.28, dawn * 0.35)).toFixed(3)})`;
+          ctx.font = `600 ${Math.min(48, W * 0.065)}px "Cormorant Garamond", serif`;
+          ctx.fillStyle = `rgba(229, 193, 123, ${(Math.min(0.32, dawn * 0.38)).toFixed(3)})`;
           ctx.fillText('2027', W * 0.5, H * 0.11);
           ctx.restore();
         }
 
-        // Champagne-Gold Fireworks
-        if (fireworksActive && Math.random() < 0.024) {
-          spawnFirework();
-        }
+        // Champagne-Gold, Rose-Gold, Ivory & Sapphire Fireworks
+        if (fireworksActive && Math.random() < 0.022) spawnFirework();
         for (let i = fireworks.length - 1; i >= 0; i--) {
           const pts = fireworks[i];
           let alive = false;
           for (const p of pts) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.03;
-            p.vx *= 0.985;
-            p.life -= p.decay;
+            p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.985; p.life -= p.decay;
             if (p.life > 0) {
               alive = true;
-              ctx.fillStyle = `hsla(${p.hue}, 88%, 76%, ${p.life.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, 1.7 * p.life + 0.5, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.fillStyle = `hsla(${p.hue}, 86%, 76%, ${p.life.toFixed(3)})`;
+              ctx.beginPath(); ctx.arc(p.x, p.y, 1.7 * p.life + 0.5, 0, Math.PI * 2); ctx.fill();
             }
           }
           if (!alive) fireworks.splice(i, 1);
         }
 
-        // Midnight Flight Moving Across the Sky
+        // Midnight Flight Across Sky
         drawFlightAcrossSky(time);
 
-        // Floating Golden Hearts (when "Send a Hug Back" is clicked)
+        // Wax Seal Shimmer Particles
+        for (let i = sealParticles.length - 1; i >= 0; i--) {
+          const sp = sealParticles[i];
+          sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.022;
+          if (sp.life <= 0) { sealParticles.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(229, 193, 123, ${sp.life.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Floating Golden/Pearl Hearts
         for (let i = hugHearts.length - 1; i >= 0; i--) {
           const h = hugHearts[i];
-          h.y += h.vy;
-          h.x += h.vx;
-          h.life -= h.decay;
-          if (h.life <= 0) {
-            hugHearts.splice(i, 1);
-            continue;
-          }
+          h.y += h.vy; h.x += h.vx; h.life -= h.decay;
+          if (h.life <= 0) { hugHearts.splice(i, 1); continue; }
           ctx.save();
           ctx.globalAlpha = h.life;
           ctx.font = `${h.size}px serif`;
-          ctx.fillStyle = '#e5c17b';
           ctx.fillText('🤍', h.x, h.y);
           ctx.restore();
         }
@@ -1439,12 +1676,10 @@
           cg.addColorStop(0, cRGB.replace('rgb', 'rgba').replace(')', `, ${c.alpha})`));
           cg.addColorStop(1, 'rgba(15, 23, 46, 0)');
           ctx.fillStyle = cg;
-          ctx.beginPath();
-          ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Sleek Silhouetted Airplane Wing (bottom-right)
+        // Silhouetted Airplane Wing (lower-right)
         ctx.save();
         ctx.fillStyle = '#060a14';
         ctx.beginPath();
@@ -1457,18 +1692,14 @@
         ctx.closePath();
         ctx.fill();
 
-        // Calm Pulsing Wingtip Navigation Light
         const beacon = Math.pow(Math.max(0, Math.sin(time * 0.004)), 14);
         if (beacon > 0.05) {
-          const bx = W * 0.702;
-          const by = H * 0.682;
+          const bx = W * 0.702, by = H * 0.682;
           const bg = ctx.createRadialGradient(bx, by, 1, bx, by, 18);
           bg.addColorStop(0, `rgba(255, 118, 92, ${beacon * 0.95})`);
           bg.addColorStop(1, 'rgba(255, 118, 92, 0)');
           ctx.fillStyle = bg;
-          ctx.beginPath();
-          ctx.arc(bx, by, 18, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(bx, by, 18, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
@@ -1494,9 +1725,62 @@
           setTimeout(() => spawnFirework(W * 0.68, H * 0.22), 1150);
           setTimeout(() => spawnFirework(W * 0.5, H * 0.18), 1650);
         },
-        spawnHugHearts
+        spawnHugHearts,
+        spawnSealShimmer
       };
     })();
+
+    /* =========================================================================
+       APPLY SETTINGS BINDINGS ACROSS THE APP
+       ========================================================================= */
+    function applySettingsToDOM() {
+      document.title = `Flight 2027 — Seat ${appSettings.seatHer} for ${appSettings.passengerName}`;
+      document.querySelectorAll('[data-bind="passengerName"]').forEach(el => el.textContent = appSettings.passengerName);
+      document.querySelectorAll('[data-bind="passengerNameUpper"]').forEach(el => el.textContent = appSettings.passengerName.toUpperCase());
+      document.querySelectorAll('[data-bind="companionName"]').forEach(el => el.textContent = appSettings.companionName || 'Yours Forever');
+      document.querySelectorAll('[data-bind="companionNameUpper"]').forEach(el => el.textContent = (appSettings.companionName || 'YOURS FOREVER').toUpperCase());
+      document.querySelectorAll('[data-bind="seatHerShort"]').forEach(el => el.textContent = appSettings.seatHer);
+      document.querySelectorAll('[data-bind="seatHer"]').forEach(el => el.textContent = `SEAT ${appSettings.seatHer}`);
+      document.querySelectorAll('[data-bind="seatMine"]').forEach(el => el.textContent = appSettings.seatMine);
+      document.querySelectorAll('[data-bind="leavingIn2026"]').forEach(el => el.textContent = appSettings.leavingIn2026);
+      document.querySelectorAll('[data-bind="ticketBackNote"]').forEach(el => el.textContent = appSettings.ticketBackNote);
+      document.getElementById('secret-game-note-display').textContent = `"${appSettings.secretGameNote}"`;
+
+      // Update boarding pass circular avatars (12.jpeg & 14.jpeg)
+      const avatarSrc = getResolvedPhoto('ticketAvatar', PHOTOS_CONFIG.ticketAvatar);
+      const avatarImg = document.getElementById('ticket-avatar-img');
+      if (avatarImg) {
+        avatarImg.style.display = 'block';
+        avatarImg.src = avatarSrc;
+      }
+
+      const compSrc = getResolvedPhoto('companionAvatar', PHOTOS_CONFIG.companionAvatar);
+      const compImg = document.getElementById('companion-avatar-img');
+      if (compImg) {
+        compImg.style.display = 'block';
+        compImg.src = compSrc;
+      }
+
+      // Render Letter Paragraphs
+      const container = document.getElementById('letter-body-container');
+      container.innerHTML = '';
+      appSettings.letterParagraphs.forEach((text, i) => {
+        const p = document.createElement('p');
+        p.className = 'letter-para';
+        p.textContent = text;
+        container.appendChild(p);
+        if (i === 2) {
+          const div = document.createElement('div');
+          div.className = 'letter-para flex items-center gap-3 py-1 text-[#b8892c]/70';
+          div.innerHTML = `
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b8892c]/40 to-transparent"></div>
+            <span class="text-xs">✈</span>
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b8892c]/40 to-transparent"></div>
+          `;
+          container.appendChild(div);
+        }
+      });
+    }
 
     /* =========================================================================
        NAVIGATION & VIEW SWITCHING
@@ -1517,6 +1801,17 @@
 
     function switchView(view) {
       currentView = view;
+      const isJourney = view === 'journey';
+      const mainStage = document.getElementById('main-stage');
+
+      document.body.classList.toggle('is-journey-fullpage', isJourney);
+      if (isJourney) {
+        mainStage.className = 'relative z-10 w-full min-h-screen block p-0 overflow-visible';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        mainStage.className = 'relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pt-12 pb-24 overflow-hidden';
+      }
+
       ['pass', 'journey', 'letter', 'game'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
@@ -1527,7 +1822,6 @@
         btn.classList.toggle('text-white/65', !active);
       });
       if (view === 'game') setTimeout(() => FlightGame.resize(), 40);
-      SoundFX.playChime(520, 0.05);
     }
 
     document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -1538,10 +1832,12 @@
     });
 
     /* =========================================================================
-       NEW YEAR 2027 LIVE TIMER & 12:00 AM FLIGHT SEQUENCE
+       LIVE 2027 TIMER (100ms TICKER), AUTO 10s COUNTDOWN & POST-MIDNIGHT OPEN
        ========================================================================= */
-    const TARGET_2027 = new Date('2027-01-01T00:00:00').getTime();
+    const TARGET_2027 = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
     let isRunningSequence = false;
+    let isLiveAutoCountdown = false;
+    let lastShownLiveSec = -1;
     let nudgeTimer = null;
 
     const ticketTilt = document.getElementById('ticket-tilt');
@@ -1549,7 +1845,6 @@
     const ticketStub = document.getElementById('ticket-stub');
     const earlyNudgeMsg = document.getElementById('early-nudge-msg');
 
-    // Subtle 3D Mouse Tilt on Boarding Pass
     window.addEventListener('mousemove', (e) => {
       if (currentView !== 'pass') return;
       const rx = ((e.clientY / window.innerHeight) - 0.5) * -6;
@@ -1561,100 +1856,163 @@
       ticketTilt.classList.remove('animate-nudge');
       void ticketTilt.offsetWidth;
       ticketTilt.classList.add('animate-nudge');
+      earlyNudgeMsg.textContent = "It's still 2026, sit down.";
       earlyNudgeMsg.style.opacity = '1';
-      SoundFX.playChime(310, 0.07);
       clearTimeout(nudgeTimer);
-      nudgeTimer = setTimeout(() => { earlyNudgeMsg.style.opacity = '0'; }, 2800);
+      nudgeTimer = setTimeout(() => { earlyNudgeMsg.style.opacity = '0'; }, 3000);
+    }
+
+    function triggerMidnightGrandReveal() {
+      isRunningSequence = true;
+      isLiveAutoCountdown = false;
+      document.getElementById('dramatic-overlay').classList.add('hidden');
+      AudioEngine.playSongNow();
+      SkyEngine.launchMidnightFlight();
+
+      setTimeout(() => {
+        document.getElementById('view-pass').style.opacity = '1';
+        ticketStub.classList.add('is-torn');
+        unlockExperienceUI();
+        setTimeout(() => {
+          ticketFlipper.classList.add('is-flipped');
+          isRunningSequence = false;
+        }, 650);
+      }, 1850);
     }
 
     function updateCountdown() {
-      if (isExperienceUnlocked || isRunningSequence) return;
-      const diff = TARGET_2027 - Date.now();
+      if (isExperienceUnlocked || (isRunningSequence && !isLiveAutoCountdown)) return;
+      const remainingMs = TARGET_2027 - Date.now();
       const timerEl = document.getElementById('countdown-timer');
-      if (diff <= 0) {
-        timerEl.textContent = '00 : 00 : 00';
-        runMidnightFlightSequence();
-        return;
-      }
-      const hrs = Math.floor(diff / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      timerEl.textContent = `${String(hrs).padStart(2, '0')} : ${String(mins).padStart(2, '0')} : ${String(secs).padStart(2, '0')}`;
-    }
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
 
-    function runMidnightFlightSequence() {
-      if (isRunningSequence) return;
-      isRunningSequence = true;
-      switchView('pass');
-
-      // Reset visual state for clean replay
-      ticketFlipper.classList.remove('is-flipped');
-      ticketStub.classList.remove('is-torn');
-      document.getElementById('view-pass').style.opacity = '0.25';
-
-      const overlay = document.getElementById('dramatic-overlay');
-      const numEl = document.getElementById('dramatic-num');
-      overlay.classList.remove('hidden');
-
-      ['3', '2', '1'].forEach((n, idx) => {
-        setTimeout(() => {
-          numEl.textContent = n;
+      // 1. Live 10-second pre-New-Year automatic countdown (0 < remainingMs <= 10000)
+      if (remainingMs > 0 && remainingMs <= 10000) {
+        if (!isLiveAutoCountdown) {
+          isLiveAutoCountdown = true;
+          isRunningSequence = true;
+          switchView('pass');
+          AudioEngine.playSongNow();
+          document.getElementById('view-pass').style.opacity = '0.2';
+          document.getElementById('dramatic-overlay').classList.remove('hidden');
+        }
+        const sec = Math.ceil(remainingMs / 1000);
+        timerEl.textContent = `00D : 00H : 00M : ${String(sec).padStart(2, '0')}S`;
+        if (sec !== lastShownLiveSec) {
+          lastShownLiveSec = sec;
+          const numEl = document.getElementById('dramatic-num');
+          const ringEl = document.getElementById('countdown-ring');
+          numEl.textContent = String(sec);
           numEl.classList.remove('count-pulse');
           void numEl.offsetWidth;
           numEl.classList.add('count-pulse');
-          SoundFX.playChime(440 + idx * 110, 0.12);
-        }, idx * 1000);
-      });
+          ringEl.style.strokeDashoffset = String(((11 - sec) / 10) * 439.82);
+        }
+        return;
+      }
 
-      // Launch Flight Across the Sky at 3.0s
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-        SkyEngine.launchMidnightFlight();
-        SoundFX.playCelebration();
-      }, 3050);
+      // 2. Midnight reached (remainingMs <= 0): auto-open gift!
+      if (remainingMs <= 0) {
+        timerEl.textContent = '00D : 00H : 00M : 00S';
+        triggerMidnightGrandReveal();
+        return;
+      }
 
-      // Tear stub & reveal full multi-section experience as plane finishes crossing
-      setTimeout(() => {
-        document.getElementById('view-pass').style.opacity = '1';
-        SoundFX.playPaperTear();
-        ticketStub.classList.add('is-torn');
-        unlockExperienceUI();
-        isRunningSequence = false;
-      }, 4900);
+      // 3. Normal live countdown (> 10s remaining)
+      const days = Math.floor(remainingMs / 86400000);
+      const hrs = Math.floor((remainingMs % 86400000) / 3600000);
+      const mins = Math.floor((remainingMs % 3600000) / 60000);
+      const secs = Math.floor((remainingMs % 60000) / 1000);
+      timerEl.textContent = `${String(days).padStart(2, '0')}D : ${String(hrs).padStart(2, '0')}H : ${String(mins).padStart(2, '0')}M : ${String(secs).padStart(2, '0')}S`;
     }
 
-    document.getElementById('btn-preview-flight').addEventListener('click', runMidnightFlightSequence);
-    document.getElementById('btn-replay-flight').addEventListener('click', runMidnightFlightSequence);
-    document.getElementById('btn-open-now').addEventListener('click', () => {
-      ticketStub.classList.add('is-torn');
-      unlockExperienceUI();
+    // Manual 10-second preview / replay sequence
+    function run10SecondFlightSequence() {
+      if (isRunningSequence) return;
+      isRunningSequence = true;
+      isLiveAutoCountdown = false;
+      switchView('pass');
+
+      AudioEngine.playSongNow();
+
+      ticketFlipper.classList.remove('is-flipped');
+      ticketStub.classList.remove('is-torn');
+      document.getElementById('view-pass').style.opacity = '0.2';
+
+      const overlay = document.getElementById('dramatic-overlay');
+      const numEl = document.getElementById('dramatic-num');
+      const ringEl = document.getElementById('countdown-ring');
+      const circumference = 439.82;
+
+      overlay.classList.remove('hidden');
+      ringEl.style.strokeDashoffset = '0';
+
+      for (let i = 0; i < 10; i++) {
+        const val = 10 - i;
+        setTimeout(() => {
+          numEl.textContent = String(val);
+          numEl.classList.remove('count-pulse');
+          void numEl.offsetWidth;
+          numEl.classList.add('count-pulse');
+          ringEl.style.strokeDashoffset = String(((i + 1) / 10) * circumference);
+        }, i * 1000);
+      }
+
+      setTimeout(() => {
+        triggerMidnightGrandReveal();
+      }, 10050);
+    }
+
+    document.getElementById('btn-start-10s').addEventListener('click', run10SecondFlightSequence);
+    document.getElementById('btn-replay-flight').addEventListener('click', run10SecondFlightSequence);
+
+    // Clicking the small circular 12.jpeg avatar on the boarding pass previews or uploads it
+    document.getElementById('ticket-avatar-slot').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const img = document.getElementById('ticket-avatar-img');
+      if (img && img.dataset.loaded === '1' && img.style.display !== 'none') {
+        openLightbox(img.src, `${appSettings.passengerName} · Seat ${appSettings.seatHer}`);
+      } else {
+        activeUploadSlotId = 'ticketAvatar';
+        photoUploadInput.click();
+      }
     });
 
-    // Boarding pass tap behavior
+    // Clicking the small circular 14.jpeg companion avatar on the boarding pass previews or uploads it
+    document.getElementById('companion-avatar-slot').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const img = document.getElementById('companion-avatar-img');
+      if (img && img.dataset.loaded === '1' && img.style.display !== 'none') {
+        openLightbox(img.src, `Flying With · ${appSettings.companionName}`);
+      } else {
+        activeUploadSlotId = 'companionAvatar';
+        photoUploadInput.click();
+      }
+    });
+
     document.getElementById('ticket-main-click').addEventListener('click', () => {
       if (!isExperienceUnlocked) return showEarlyNudge();
       ticketFlipper.classList.toggle('is-flipped');
-      SoundFX.playChime(540, 0.06);
     });
     document.getElementById('ticket-back-click').addEventListener('click', () => {
       ticketFlipper.classList.toggle('is-flipped');
-      SoundFX.playChime(540, 0.06);
     });
     ticketStub.addEventListener('click', () => {
       if (!isExperienceUnlocked) showEarlyNudge();
     });
     document.getElementById('btn-flip-ticket').addEventListener('click', () => {
       ticketFlipper.classList.toggle('is-flipped');
-      SoundFX.playChime(540, 0.06);
     });
 
     /* =========================================================================
-       TAB 2: REDESIGNED "OUR JOURNEY" FLIGHT-PATH JOURNAL & PHOTOS
+       TAB 2: "OUR JOURNEY" FLIGHT LOG (1.jpg - 10.jpg + EDIT LOG TOGGLE)
        ========================================================================= */
     const photoUploadInput = document.getElementById('photo-upload-input');
     let activeUploadSlotId = null;
+    let isEditingLog = false;
+
+    function getResolvedPhoto(slotId, configFilename) {
+      return savedUploads[slotId] || configFilename;
+    }
 
     function openLightbox(src, caption) {
       document.getElementById('lightbox-img').src = src;
@@ -1679,7 +2037,9 @@
           const c = document.createElement('canvas');
           c.width = w; c.height = h;
           c.getContext('2d').drawImage(img, 0, 0, w, h);
-          saveUploadedPhoto(slotId, c.toDataURL('image/jpeg', 0.82));
+          savedUploads[slotId] = c.toDataURL('image/jpeg', 0.82);
+          try { localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(savedUploads)); } catch (e) {}
+          applySettingsToDOM();
           renderJourney();
         };
         img.src = ev.target.result;
@@ -1689,147 +2049,184 @@
 
     photoUploadInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
-      if (file && activeUploadSlotId) {
-        compressAndSavePhoto(file, activeUploadSlotId);
-      }
+      if (file && activeUploadSlotId) compressAndSavePhoto(file, activeUploadSlotId);
       photoUploadInput.value = '';
     });
 
-    function buildPhotoFrameHTML(photoSrc, slotLabel, caption) {
-      if (photoSrc) {
-        return `
-          <img src="${photoSrc}" alt="${caption}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div style="display:none" class="absolute inset-0 flex-col items-center justify-center text-center p-4 dark-linen">
-            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">${slotLabel}</span>
-            <span class="mt-1 text-[11px] text-white/50">Paste in code or click to upload</span>
-          </div>
-          <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-            <button data-action="view" class="px-3 py-1.5 rounded-full bg-gold text-obsidian text-[11px] font-bold shadow cursor-pointer">Fullscreen</button>
-            <button data-action="upload" class="px-3 py-1.5 rounded-full bg-white/90 text-ink text-[11px] font-bold shadow cursor-pointer">Replace</button>
-          </div>
-        `;
-      }
+    function buildPhotoFrameHTML(photoSrc, expectedFilename, caption) {
       return `
-        <div class="absolute inset-3 border border-gold/25 rounded-lg pointer-events-none"></div>
-        <div class="flex flex-col items-center justify-center text-center px-4">
+        <img src="${photoSrc}" alt="${caption}" class="loaded-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          onload="this.dataset.loaded='1';"
+          onerror="this.style.display='none'; this.dataset.loaded='0'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none" class="absolute inset-0 flex-col items-center justify-center text-center p-4 dark-velvet">
+          <div class="absolute inset-3 border border-gold/25 rounded-lg pointer-events-none"></div>
           <svg class="w-6 h-6 text-gold/75 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
           </svg>
-          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-gold/90">${slotLabel}</span>
-          <span class="mt-1 text-[10px] text-white/45">Paste in code or click to upload</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Place "${expectedFilename}" in folder</span>
+          <span class="mt-1 text-[10px] text-white/50">or click to upload</span>
+        </div>
+        <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+          <button data-action="view" class="px-3 py-1.5 rounded-full bg-gold text-obsidian text-[11px] font-bold shadow cursor-pointer">Fullscreen</button>
+          <button data-action="upload" class="px-3 py-1.5 rounded-full bg-white/90 text-ink text-[11px] font-bold shadow cursor-pointer">Upload</button>
         </div>
       `;
     }
 
     function bindPhotoSlotClick(el, slotId, photoSrc, caption) {
       el.onclick = (e) => {
+        const img = el.querySelector('.loaded-photo');
+        const isLoaded = img && img.dataset.loaded === '1' && img.style.display !== 'none';
         const btn = e.target.closest('button');
-        if (btn && btn.dataset.action === 'view' && photoSrc) {
-          openLightbox(photoSrc, caption);
+        if (btn && btn.dataset.action === 'upload') {
+          activeUploadSlotId = slotId;
+          photoUploadInput.click();
           return;
         }
-        if (photoSrc && (!btn || btn.dataset.action !== 'upload')) {
+        if (isLoaded) {
           openLightbox(photoSrc, caption);
-          return;
+        } else {
+          activeUploadSlotId = slotId;
+          photoUploadInput.click();
         }
-        activeUploadSlotId = slotId;
-        photoUploadInput.click();
       };
     }
 
-    function renderJourney() {
-      // 1. Hero Portrait
-      const heroSrc = getResolvedPhoto('hero', PHOTOS_CONFIG.heroPhoto);
-      const heroEl = document.getElementById('hero-photo-slot');
-      heroEl.innerHTML = buildPhotoFrameHTML(heroSrc, 'HERO PHOTO · US', 'Maku & Me — 2026 → 2027');
-      bindPhotoSlotClick(heroEl, 'hero', heroSrc, 'Maku & Me — 2026 → 2027');
+    function saveJourneyEdit(id, field, value) {
+      if (!savedJourneyEdits[id]) savedJourneyEdits[id] = {};
+      savedJourneyEdits[id][field] = value;
+      try { localStorage.setItem(JOURNEY_TEXT_KEY, JSON.stringify(savedJourneyEdits)); } catch (e) {}
+    }
 
-      // 2. 6 Alternating Journey Stops
+    function renderJourney() {
+      // 1. Hero Portrait (1.jpg)
+      const heroSrc = getResolvedPhoto('hero', PHOTOS_CONFIG.hero);
+      const heroEl = document.getElementById('hero-photo-slot');
+      heroEl.innerHTML = buildPhotoFrameHTML(heroSrc, PHOTOS_CONFIG.hero, `${appSettings.passengerName} & Me — 2026 → 2027`);
+      bindPhotoSlotClick(heroEl, 'hero', heroSrc, `${appSettings.passengerName} & Me — 2026 → 2027`);
+
+      // 2. 6 Alternating Journey Stops (2.jpg to 7.jpg)
       const stopsContainer = document.getElementById('journey-stops-container');
       stopsContainer.innerHTML = '';
 
-      PHOTOS_CONFIG.journeyStops.forEach((stop, idx) => {
+      PHOTOS_CONFIG.stops.forEach((stop, idx) => {
+        const edits = savedJourneyEdits[stop.id] || {};
+        const dateVal = edits.date ?? stop.date;
+        const placeVal = edits.place ?? stop.place;
+        const titleVal = edits.title ?? stop.title;
+        const captionVal = edits.caption ?? stop.caption;
+
         const isEven = idx % 2 === 0;
         const src = getResolvedPhoto(stop.id, stop.photo);
-        const tiltClass = isEven ? 'sm:-rotate-1 hover:rotate-0' : 'sm:rotate-1 hover:rotate-0';
+        const tiltClass = isEven ? 'md:-rotate-1 hover:rotate-0' : 'md:rotate-1 hover:rotate-0';
 
         const row = document.createElement('div');
-        row.className = 'relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-12 items-center';
+        row.className = 'relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center';
         row.innerHTML = `
           <!-- Photo Card -->
-          <div class="${isEven ? 'sm:order-1' : 'sm:order-2'} transition-transform duration-500 ${tiltClass}">
-            <div class="rounded-2xl p-3 pb-4 linen-paper text-ink shadow-2xl border border-gold/25">
-              <div class="stop-photo-slot relative w-full h-56 sm:h-60 rounded-xl overflow-hidden dark-linen group cursor-pointer flex items-center justify-center">
-                ${buildPhotoFrameHTML(src, `PHOTO 0${idx + 1}`, `${stop.title} · ${stop.date}`)}
+          <div class="${isEven ? 'md:order-1' : 'md:order-2'} transition-transform duration-500 ${tiltClass}">
+            <div class="rounded-2xl p-3.5 pb-5 linen-paper text-ink shadow-2xl border border-gold/25">
+              <div class="stop-photo-slot relative w-full h-64 sm:h-72 lg:h-80 rounded-xl overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
+                ${buildPhotoFrameHTML(src, stop.photo, `${titleVal} · ${dateVal}`)}
               </div>
               <div class="mt-3 px-1 flex items-center justify-between">
-                <span class="font-hand text-xl text-ink truncate">${stop.title}</span>
-                <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-inkMuted ml-2 shrink-0">${stop.date}</span>
+                <span class="font-hand text-2xl text-ink truncate">${titleVal}</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkMuted ml-2 shrink-0">${stop.photo.toUpperCase()}</span>
               </div>
             </div>
           </div>
 
           <!-- Editorial Story Card -->
-          <div class="${isEven ? 'sm:order-2 sm:pl-4' : 'sm:order-1 sm:pr-4 sm:text-right'} space-y-2.5">
-            <div class="inline-flex items-center gap-2 ${isEven ? '' : 'sm:flex-row-reverse'}">
-              <span class="aviation-stamp px-2.5 py-0.5 rounded font-mono text-[9px] uppercase tracking-[0.18em]">${stop.legCode} · BOARDED</span>
-              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">${stop.place}</span>
+          <div class="${isEven ? 'md:order-2 md:pl-6' : 'md:order-1 md:pr-6 md:text-right'} space-y-3">
+            <div class="inline-flex items-center gap-2.5 ${isEven ? '' : 'md:flex-row-reverse'}">
+              <span class="aviation-stamp px-2.5 py-0.5 rounded font-mono text-[10px] uppercase tracking-[0.18em]">${stop.legCode} · BOARDED</span>
+              ${isEditingLog
+                ? `<input data-edit-id="${stop.id}" data-edit-field="date" value="${dateVal}" class="bg-white/10 border border-gold/30 rounded px-2 py-0.5 font-mono text-[10px] text-gold w-28" />`
+                : `<span class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">${dateVal} · ${placeVal}</span>`
+              }
             </div>
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ivory">${stop.title}</h3>
-            <p class="text-sm text-white/75 leading-relaxed">${stop.caption}</p>
+            ${isEditingLog
+              ? `<input data-edit-id="${stop.id}" data-edit-field="title" value="${titleVal}" class="w-full bg-white/10 border border-gold/30 rounded-lg px-3 py-2 font-serif text-2xl text-ivory" />
+                 <textarea data-edit-id="${stop.id}" data-edit-field="caption" rows="3" class="w-full bg-white/10 border border-gold/30 rounded-lg px-3 py-2 text-sm text-white/90">${captionVal}</textarea>`
+              : `<h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">${titleVal}</h3>
+                 <p class="text-sm sm:text-base text-white/75 leading-relaxed">${captionVal}</p>`
+            }
           </div>
         `;
 
         stopsContainer.appendChild(row);
-        bindPhotoSlotClick(row.querySelector('.stop-photo-slot'), stop.id, src, `${stop.title} — ${stop.caption}`);
+        bindPhotoSlotClick(row.querySelector('.stop-photo-slot'), stop.id, src, `${titleVal} — ${captionVal}`);
       });
 
-      // 3. Bottom 3-Polaroid Strip
+      // Bind inline edit listeners
+      if (isEditingLog) {
+        stopsContainer.querySelectorAll('[data-edit-id]').forEach(input => {
+          input.addEventListener('input', (e) => {
+            saveJourneyEdit(e.target.dataset.editId, e.target.dataset.editField, e.target.value);
+          });
+        });
+      }
+
+      // 3. Bottom 3-Polaroid Strip (10.jpeg, 11.jpeg, 13.jpeg)
       const strip = document.getElementById('polaroid-strip-container');
       strip.innerHTML = '';
-      const tilts = ['-rotate-2', 'rotate-1', '-rotate-1'];
+      const tilts = ['md:-rotate-2', 'md:rotate-1', 'md:-rotate-1'];
 
-      PHOTOS_CONFIG.polaroidStrip.forEach((pol, idx) => {
+      PHOTOS_CONFIG.polaroids.forEach((pol, idx) => {
         const src = getResolvedPhoto(pol.id, pol.photo);
         const card = document.createElement('div');
-        card.className = `rounded-xl p-3 pb-4 linen-paper text-ink shadow-xl transition-transform duration-300 ${tilts[idx]} hover:rotate-0`;
+        card.className = `rounded-xl p-3.5 pb-5 linen-paper text-ink shadow-2xl transition-transform duration-300 ${tilts[idx]} hover:rotate-0 hover:-translate-y-1`;
         card.innerHTML = `
-          <div class="pol-slot relative w-full h-44 rounded-lg overflow-hidden dark-linen group cursor-pointer flex items-center justify-center">
-            ${buildPhotoFrameHTML(src, `CANDID 0${idx + 1}`, pol.note)}
+          <div class="pol-slot relative w-full h-56 sm:h-64 rounded-lg overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
+            ${buildPhotoFrameHTML(src, pol.photo, pol.note)}
           </div>
-          <div class="mt-2.5 text-center font-hand text-xl text-ink">${pol.note}</div>
+          <div class="mt-3 flex items-center justify-between px-1">
+            <span class="font-hand text-2xl text-ink">${pol.note}</span>
+            <span class="font-mono text-[10px] text-inkMuted">${pol.photo.toUpperCase()}</span>
+          </div>
         `;
         strip.appendChild(card);
         bindPhotoSlotClick(card.querySelector('.pol-slot'), pol.id, src, pol.note);
       });
     }
 
-    // Scroll-Linked Gliding Airplane Marker along the Golden Flight Route
-    const journeyScroll = document.getElementById('journey-scroll');
-    journeyScroll.addEventListener('scroll', () => {
+    document.getElementById('btn-toggle-edit-log').addEventListener('click', (e) => {
+      isEditingLog = !isEditingLog;
+      e.target.textContent = isEditingLog ? '✓ Done Editing' : '✎ Edit Log';
+      renderJourney();
+    });
+
+    document.getElementById('btn-reset-photos').addEventListener('click', () => {
+      savedUploads = {};
+      try { localStorage.removeItem(PHOTO_STORAGE_KEY); } catch (e) {}
+      applySettingsToDOM();
+      renderJourney();
+    });
+
+    // Window Scroll-Linked Gliding Airplane Marker along the Full-Page Golden Flight Route
+    window.addEventListener('scroll', () => {
+      if (currentView !== 'journey') return;
       const wrapper = document.getElementById('timeline-wrapper');
       const planeMarker = document.getElementById('timeline-plane');
-      const maxScroll = Math.max(1, journeyScroll.scrollHeight - journeyScroll.clientHeight);
-      const progress = Math.min(1, Math.max(0, journeyScroll.scrollTop / maxScroll));
-      const travelHeight = Math.max(40, wrapper.offsetHeight - 48);
+      if (!wrapper || !planeMarker) return;
+      const rect = wrapper.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.45 - rect.top) / Math.max(1, rect.height)));
+      const travelHeight = Math.max(40, wrapper.offsetHeight - 52);
       planeMarker.style.transform = `translate(-50%, ${Math.round(progress * travelHeight)}px)`;
     });
 
     /* =========================================================================
-       TAB 3: ANIMATED "FOR MAKU" AIR-MAIL ENVELOPE & LETTER
+       TAB 3: ANIMATED AIR-MAIL ENVELOPE & LETTER
        ========================================================================= */
     const envelopeWrapper = document.getElementById('envelope-wrapper');
     const envelopeStage = document.getElementById('envelope-stage');
     const letterPaperWrapper = document.getElementById('letter-paper-wrapper');
-    const letterParas = document.querySelectorAll('.letter-para');
 
     function openAirMailLetter() {
       if (envelopeStage.classList.contains('is-open')) return;
       envelopeStage.classList.add('is-open');
-      SoundFX.playChime(587.33, 0.1);
-      SkyEngine.spawnHugHearts();
+      SkyEngine.spawnSealShimmer();
 
       setTimeout(() => {
         envelopeWrapper.classList.add('hidden');
@@ -1838,16 +2235,16 @@
           letterPaperWrapper.classList.remove('opacity-0', 'translate-y-6');
         });
 
-        // Sequential soft-ink reveal for each paragraph
-        letterParas.forEach((p, idx) => {
-          setTimeout(() => p.classList.add('is-visible'), 250 + idx * 320);
+        const paras = document.querySelectorAll('#view-letter .letter-para');
+        paras.forEach((p, idx) => {
+          setTimeout(() => p.classList.add('is-visible'), 250 + idx * 300);
         });
       }, 850);
     }
 
     function foldBackEnvelope() {
       letterPaperWrapper.classList.add('opacity-0', 'translate-y-6');
-      letterParas.forEach(p => p.classList.remove('is-visible'));
+      document.querySelectorAll('#view-letter .letter-para').forEach(p => p.classList.remove('is-visible'));
       setTimeout(() => {
         letterPaperWrapper.classList.add('hidden');
         envelopeWrapper.classList.remove('hidden');
@@ -1858,12 +2255,11 @@
     envelopeStage.addEventListener('click', openAirMailLetter);
     document.getElementById('btn-fold-envelope').addEventListener('click', foldBackEnvelope);
 
-    // Send a Hug Back 🤍
     let toastTimeout = null;
     document.getElementById('btn-send-hug').addEventListener('click', () => {
       SkyEngine.spawnHugHearts();
-      SoundFX.playCelebration();
       const toast = document.getElementById('cabin-toast');
+      toast.textContent = `Warm hug received at ${appSettings.seatMine} 🤍`;
       toast.style.opacity = '1';
       toast.style.transform = 'translate(-50%, 0)';
       clearTimeout(toastTimeout);
@@ -1882,7 +2278,7 @@
       let W = 600, H = 400, running = false, animId = null;
 
       const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      const STORMS = ['fights', 'late replies', 'distance', 'bad days'];
+      const STORMS = ['tears', 'distance', 'missed calls', 'bad days'];
 
       let plane = { x: 110, y: 200, targetY: 200, trail: [] };
       let stars = [], storms = [], collected = 0, hearts = 3, spawnTimer = 0, invuln = 0;
@@ -1958,7 +2354,7 @@
         ctx.save();
         ctx.translate(plane.x, plane.y);
         ctx.globalAlpha = invuln % 8 > 3 ? 0.4 : 1;
-        ctx.fillStyle = '#f7f3eb';
+        ctx.fillStyle = '#e5c17b';
         ctx.shadowColor = 'rgba(229, 193, 123, 0.75)';
         ctx.shadowBlur = 12;
         ctx.beginPath();
@@ -1985,10 +2381,8 @@
             stars.splice(i, 1);
             collected++;
             updateHUD();
-            SoundFX.playChime(523.25 + collected * 28, 0.1);
             if (collected >= 12) {
               running = false;
-              SoundFX.playCelebration();
               document.getElementById('game-win-overlay').classList.remove('hidden');
               return;
             }
@@ -2012,7 +2406,6 @@
             storms.splice(i, 1);
             hearts--; invuln = 55;
             updateHUD();
-            SoundFX.playChime(210, 0.1);
             if (hearts <= 0) {
               running = false;
               document.getElementById('game-over-stats').textContent = `Collected ${collected}/12 stars of 2027`;
@@ -2047,7 +2440,7 @@
     })();
 
     /* =========================================================================
-       TAB 4B: SEAT 12A & 12B CO-PILOT CARDS
+       TAB 4B: 8 SEAT 14K & 12B CO-PILOT CARDS
        ========================================================================= */
     let cardIdx = 0;
     function renderCard() {
@@ -2063,7 +2456,6 @@
 
     document.getElementById('copilot-card-trigger').addEventListener('click', () => {
       document.getElementById('copilot-inner').classList.toggle('is-flipped');
-      SoundFX.playChime(580, 0.06);
     });
     document.getElementById('btn-deck-prev').addEventListener('click', () => {
       cardIdx = (cardIdx - 1 + COPILOT_CARDS.length) % COPILOT_CARDS.length;
@@ -2074,7 +2466,6 @@
       renderCard();
     });
 
-    // Segmented Toggle inside In-Flight Tab
     document.getElementById('tab-flight-game').addEventListener('click', () => {
       document.getElementById('mode-flight-game').classList.remove('hidden');
       document.getElementById('mode-copilot-cards').classList.add('hidden');
@@ -2093,11 +2484,109 @@
     });
 
     /* =========================================================================
-       INITIALIZE ON LOAD
+       PERSONALIZE DRAWER LOGIC
+       ========================================================================= */
+    const settingsBackdrop = document.getElementById('settings-backdrop');
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      document.getElementById('cfg-passenger').value = appSettings.passengerName;
+      document.getElementById('cfg-companion').value = appSettings.companionName || 'You';
+      document.getElementById('cfg-seat-her').value = appSettings.seatHer;
+      document.getElementById('cfg-seat-mine').value = appSettings.seatMine;
+      document.getElementById('cfg-leaving').value = appSettings.leavingIn2026 || '';
+      document.getElementById('cfg-ticket-back').value = appSettings.ticketBackNote || '';
+      document.getElementById('cfg-letter').value = appSettings.letterParagraphs.join('\n\n');
+      document.getElementById('cfg-secret-note').value = appSettings.secretGameNote;
+      settingsBackdrop.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-settings').addEventListener('click', () => {
+      settingsBackdrop.classList.add('hidden');
+    });
+
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      appSettings.passengerName = document.getElementById('cfg-passenger').value.trim() || 'Mauli';
+      appSettings.companionName = document.getElementById('cfg-companion').value.trim() || 'You';
+      appSettings.seatHer = document.getElementById('cfg-seat-her').value.trim() || '12B';
+      appSettings.seatMine = document.getElementById('cfg-seat-mine').value.trim() || 'Seat 14K';
+      appSettings.leavingIn2026 = document.getElementById('cfg-leaving').value.trim() || DEFAULT_SETTINGS.leavingIn2026;
+      appSettings.ticketBackNote = document.getElementById('cfg-ticket-back').value.trim() || DEFAULT_SETTINGS.ticketBackNote;
+      const rawLetter = document.getElementById('cfg-letter').value.trim();
+      if (rawLetter) {
+        appSettings.letterParagraphs = rawLetter.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+      }
+      appSettings.secretGameNote = document.getElementById('cfg-secret-note').value.trim() || DEFAULT_SETTINGS.secretGameNote;
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings)); } catch (e) {}
+      applySettingsToDOM();
+      renderJourney();
+      settingsBackdrop.classList.add('hidden');
+    });
+
+    // Export / Import JSON Backup
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const payload = JSON.stringify({ appSettings, savedJourneyEdits }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'flight-2027-mauli-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.appSettings) {
+            appSettings = { ...DEFAULT_SETTINGS, ...parsed.appSettings };
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+          }
+          if (parsed.savedJourneyEdits) {
+            savedJourneyEdits = parsed.savedJourneyEdits;
+            localStorage.setItem(JOURNEY_TEXT_KEY, JSON.stringify(savedJourneyEdits));
+          }
+          applySettingsToDOM();
+          renderJourney();
+          settingsBackdrop.classList.add('hidden');
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-reset-settings').addEventListener('click', () => {
+      appSettings = { ...DEFAULT_SETTINGS };
+      savedJourneyEdits = {};
+      try {
+        localStorage.removeItem(SETTINGS_KEY);
+        localStorage.removeItem(JOURNEY_TEXT_KEY);
+      } catch (e) {}
+      applySettingsToDOM();
+      renderJourney();
+      settingsBackdrop.classList.add('hidden');
+    });
+
+    /* =========================================================================
+       INITIALIZE ON LOAD (INCLUDES AUTOMATIC POST-MIDNIGHT REVEAL)
        ========================================================================= */
     window.onload = () => {
+      applySettingsToDOM();
       renderJourney();
       renderCard();
+
+      // If opened AFTER Jan 1, 2027 00:00:00, automatically start song & grand reveal after 0.8s
+      if (TARGET_2027 - Date.now() <= 0) {
+        setTimeout(() => {
+          triggerMidnightGrandReveal();
+        }, 800);
+      } else {
+        updateCountdown();
+        setInterval(updateCountdown, 100);
+      }
     };
   </script>
 </body>
