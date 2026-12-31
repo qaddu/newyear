@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Flight 2027 — Seat 14K for Mauli</title>
+  <title>Flight 2027 — Seat 14U for Mauli</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -208,6 +208,8 @@
     body.is-journey-fullpage {
       overflow-y: auto;
       overflow-x: hidden;
+      height: auto;
+      min-height: 100%;
     }
     .journey-fullpage-bg {
       background: linear-gradient(180deg, rgba(5, 8, 20, 0.78) 0%, rgba(11, 18, 38, 0.88) 45%, rgba(5, 8, 20, 0.94) 100%);
@@ -299,9 +301,138 @@
 
     /* Dotted Golden Flight Path */
     .flight-route-line {
-      background-image: linear-gradient(to bottom, rgba(229, 193, 123, 0.65) 45%, transparent 45%);
+      background-image: linear-gradient(to bottom, rgba(229, 193, 123, 0.55) 45%, transparent 45%);
       background-size: 2px 12px;
       background-repeat: repeat-y;
+    }
+
+    /* =========================================================
+       OUR JOURNEY — LUXURY EDITORIAL SCROLL & HOVER ANIMATIONS
+       ========================================================= */
+    .journey-reveal {
+      opacity: 0;
+      transform: translateY(38px) scale(0.97);
+      filter: blur(4px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.85s ease;
+      will-change: opacity, transform;
+    }
+    .journey-reveal-left {
+      opacity: 0;
+      transform: translate3d(-44px, 24px, 0) rotate(-2.2deg) scale(0.96);
+      filter: blur(3px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.85s ease;
+      will-change: opacity, transform;
+    }
+    .journey-reveal-right {
+      opacity: 0;
+      transform: translate3d(44px, 24px, 0) rotate(2.2deg) scale(0.96);
+      filter: blur(3px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.85s ease;
+      will-change: opacity, transform;
+    }
+    .journey-reveal.is-inview,
+    .journey-reveal-left.is-inview,
+    .journey-reveal-right.is-inview {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      filter: blur(0);
+    }
+
+    /* Tactile Aviation Stamp Land Animation */
+    .stamp-pop {
+      opacity: 0;
+      transform: scale(1.65) rotate(-14deg);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s,
+                  opacity 0.45s ease 0.25s;
+    }
+    .is-inview .stamp-pop {
+      opacity: 1;
+      transform: scale(1) rotate(-4deg);
+    }
+
+    /* Slow Editorial Ken Burns Zoom on Hero Frame */
+    @keyframes heroKenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.065) translate3d(-1%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .hero-kenburns img.loaded-photo {
+      animation: heroKenBurns 18s ease-in-out infinite;
+    }
+    .hero-kenburns:hover img.loaded-photo {
+      animation-play-state: paused;
+    }
+
+    /* Champagne-Gold Light Sheen Sweep on Photo Card Hover */
+    .polaroid-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .polaroid-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 244, 214, 0.32) 48%, transparent 72%);
+      transform: translateX(-140%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .polaroid-sheen:hover::after {
+      transform: translateX(140%);
+    }
+
+    /* Glowing Waypoint Node along the Vertical Golden Flight Path */
+    .waypoint-dot {
+      position: absolute;
+      left: -24px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0b1124;
+      border: 2px solid rgba(229, 193, 123, 0.45);
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 15;
+    }
+    @media (min-width: 768px) {
+      .waypoint-dot {
+        left: 50%;
+      }
+    }
+    .waypoint-dot.is-reached {
+      background: #e5c17b;
+      border-color: #fff5db;
+      transform: translate(-50%, -50%) scale(1.18);
+      box-shadow: 0 0 0 6px rgba(229, 193, 123, 0.18), 0 0 22px rgba(229, 193, 123, 0.85);
+    }
+
+    /* Subtle Ambient Floating Gold Brackets */
+    @keyframes bracketGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .gold-bracket {
+      animation: bracketGlow 4s ease-in-out infinite;
+    }
+
+    /* Subtle Float Animation for Keepsake Polaroids */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .polaroid-float {
+      animation: gentleFloat 6.5s ease-in-out infinite;
+    }
+    .polaroid-float:hover {
+      animation-play-state: paused;
     }
 
     /* Mobile Boarding Pass Stacking */
@@ -340,7 +471,7 @@
       ✈ Replay 10s Flight
     </button>
 
-    <!-- Sound Toggle (Defaults to Unmuted — controls song.mp3 + firecracker SFX) -->
+    <!-- Sound Toggle (Defaults to Unmuted — controls song.mp3 + single reveal firecracker SFX) -->
     <button id="btn-music-toggle" title="Toggle Sound"
       class="px-3.5 py-2 rounded-full bg-slate-950/55 hover:bg-slate-900/80 border border-gold/35 backdrop-blur-md text-[11px] font-mono tracking-wider text-gold transition-all shadow-lg cursor-pointer flex items-center gap-1.5">
       <span id="music-toggle-label">🔊 Sound</span>
@@ -351,7 +482,7 @@
       class="w-9 h-9 rounded-full bg-slate-950/55 hover:bg-slate-900/80 border border-white/15 hover:border-gold/40 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-gold transition-all shadow-lg cursor-pointer">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 14K3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     </button>
   </div>
@@ -368,13 +499,13 @@
       <div id="dramatic-num" class="absolute font-serif text-8xl sm:text-9xl font-semibold text-gold drop-shadow-[0_0_35px_rgba(229,193,123,0.65)]">10</div>
     </div>
     <div class="mt-4 font-mono text-[11px] uppercase tracking-[0.28em] text-gold/80">
-      BOARDING FLIGHT 2027 · SEAT 14K
+      BOARDING FLIGHT 2027 · <span data-bind="seatHer">SEAT 14U</span>
     </div>
   </div>
 
   <!-- Toast Notification -->
   <div id="cabin-toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-950/88 border border-gold/40 backdrop-blur-xl text-xs sm:text-sm font-medium text-gold shadow-2xl opacity-0 pointer-events-none transition-all duration-500 translate-y-[-10px]">
-    Hug received at Seat 14K 🤍
+    Hug received at Seat 12A 🤍
   </div>
 
   <!-- ========================================================= -->
@@ -391,7 +522,7 @@
       <div id="timer-header" class="mb-5 sm:mb-7 text-center min-h-[84px] flex flex-col items-center justify-end">
         <div id="live-timer-block" class="transition-opacity duration-500">
           <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-gold/80 mb-1.5">
-            ONE-WAY TICKET TO 2027 · BOARDING FOR <span data-bind="passengerNameUpper">MAULI</span> (<span data-bind="seatHer">SEAT 14K</span>)
+            ONE-WAY TICKET TO 2027 · BOARDING FOR <span data-bind="passengerNameUpper">MAULI</span> (<span data-bind="seatHer">SEAT 14U</span>)
           </div>
           <div id="countdown-timer" class="font-mono text-2xl sm:text-4xl font-medium tracking-[0.08em] text-gold drop-shadow-[0_2px_20px_rgba(229,193,123,0.3)] tabular-nums">
             00D : 00H : 00M : 00S
@@ -446,7 +577,7 @@
                         <div class="w-full h-full rounded-full overflow-hidden bg-[#0f172e] flex items-center justify-center relative">
                           <img id="ticket-avatar-img" src="12.jpeg" alt="Mauli"
                             class="w-full h-full object-cover"
-                            onload="this.dataset.loaded='1'; this.nextElementSibling.style.display='none';"
+                            onload="this.style.display='block'; this.dataset.loaded='1'; this.nextElementSibling.style.display='none';"
                             onerror="this.style.display='none'; this.dataset.loaded='0'; this.nextElementSibling.style.display='flex';" />
                           <span class="hidden w-full h-full items-center justify-center font-serif font-bold text-lg text-gold">M</span>
                         </div>
@@ -456,6 +587,7 @@
                         <div data-bind="passengerName" class="mt-0.5 text-lg sm:text-[22px] font-bold text-ink leading-tight truncate">Mauli</div>
                       </div>
                     </div>
+
                     <!-- Flying With + Small Circular Gold-Rimmed Portrait (14.jpeg) -->
                     <div class="flex items-center gap-2.5 sm:gap-3">
                       <div id="companion-avatar-slot" title="View or upload 14.jpeg"
@@ -463,7 +595,7 @@
                         <div class="w-full h-full rounded-full overflow-hidden bg-[#0f172e] flex items-center justify-center relative">
                           <img id="companion-avatar-img" src="14.jpeg" alt="Flying With"
                             class="w-full h-full object-cover"
-                            onload="this.dataset.loaded='1'; this.nextElementSibling.style.display='none';"
+                            onload="this.style.display='block'; this.dataset.loaded='1'; this.nextElementSibling.style.display='none';"
                             onerror="this.style.display='none'; this.dataset.loaded='0'; this.nextElementSibling.style.display='flex';" />
                           <span class="hidden w-full h-full items-center justify-center font-serif font-bold text-base text-gold">♥</span>
                         </div>
@@ -473,9 +605,11 @@
                         <div data-bind="companionName" class="mt-0.5 text-sm sm:text-[17px] font-bold text-ink leading-tight truncate">Yours Forever</div>
                       </div>
                     </div>
+
+                    <!-- Your Seat (14U) -->
                     <div class="text-right">
                       <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-inkMuted">YOUR SEAT</div>
-                      <div data-bind="seatHerShort" class="mt-0.5 text-xl sm:text-[24px] font-bold text-[#b8892c] font-mono leading-none">14K</div>
+                      <div data-bind="seatHerShort" class="mt-0.5 text-xl sm:text-[24px] font-bold text-[#b8892c] font-mono leading-none">14U</div>
                     </div>
                   </div>
 
@@ -496,7 +630,7 @@
                         <span class="w-3.5 h-4 rounded-[4px] bg-[#d4af37] inline-block shadow-[0_0_8px_rgba(212,175,55,0.5)]"></span>
                         <span class="w-3.5 h-4 rounded-[4px] bg-ink/15 inline-block"></span>
                       </div>
-                      <div class="font-mono text-[9px] text-inkMuted whitespace-nowrap">next to 14K</div>
+                      <div class="font-mono text-[9px] text-inkMuted whitespace-nowrap">next to 12A</div>
                     </div>
                   </div>
                 </div>
@@ -519,7 +653,7 @@
                     </div>
                     <div>
                       <div class="font-mono text-[9px] uppercase tracking-[0.12em] text-inkMuted">SEAT</div>
-                      <div data-bind="seatHerShort" class="text-base sm:text-lg font-bold text-[#b8892c] font-mono leading-none">14K</div>
+                      <div data-bind="seatHerShort" class="text-base sm:text-lg font-bold text-[#b8892c] font-mono leading-none">14U</div>
                     </div>
                   </div>
 
@@ -550,12 +684,12 @@
                   WELCOME TO 2027 · <span data-bind="passengerNameUpper">MAULI</span>
                 </div>
                 <p data-bind="ticketBackNote" class="font-hand text-3xl sm:text-[35px] leading-[1.25] text-[#1e232c]">
-                  Wherever 2027 takes us, Mauli, I am right here in Seat 14K — holding your hand through every single mile. 🤍
+                  Wherever 2027 takes us, Mauli, I am right here in Seat 12A — holding your hand through every single mile. 🤍
                 </p>
               </div>
               <div class="mt-6 flex items-end justify-between border-t border-ink/10 pt-3">
                 <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-inkMuted">TAP TICKET TO FLIP</span>
-                <span class="font-hand text-2xl sm:text-3xl text-[#1e232c]">Always yours · <span data-bind="seatMine">Seat 14K</span></span>
+                <span class="font-hand text-2xl sm:text-3xl text-[#1e232c]">Always yours · <span data-bind="seatMine">Seat 12A</span></span>
               </div>
             </div>
 
@@ -600,7 +734,7 @@
         <div class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.24em] text-gold/90">
           OUR FLIGHT LOG · 2026 → 2027 · ARCHIVAL TRAVEL FOLIO
         </div>
-        <div class="flex items-center gap-2.5 pr-24 sm:pr-36">
+        <div class="flex items-center gap-2.5 pr-24 sm:pr-40">
           <button id="btn-reset-photos" class="px-3.5 py-1.5 rounded-full bg-white/6 hover:bg-white/15 border border-white/15 text-[11px] font-mono text-white/75 transition-all cursor-pointer">
             ↺ Reset Photos
           </button>
@@ -615,35 +749,35 @@
 
         <!-- Full-Width Editorial Hero Banner (1.jpeg) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-5 space-y-5 text-center lg:text-left">
+          <div class="journey-reveal lg:col-span-5 space-y-5 text-center lg:text-left">
             <div class="font-mono text-[11px] uppercase tracking-[0.26em] text-gold/85">
-              PASSENGERS · <span data-bind="passengerNameUpper">MAULI</span> &amp; <span data-bind="companionNameUpper">YOU</span>
+              PASSENGERS · <span data-bind="passengerNameUpper">MAULI</span> &amp; <span data-bind="companionNameUpper">YOURS FOREVER</span>
             </div>
             <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.08] tracking-wide">
               <span data-bind="passengerName">Mauli</span> &amp; Me —<br/>Every Mile Together
             </h2>
             <p class="text-sm sm:text-base text-white/75 leading-relaxed max-w-md mx-auto lg:mx-0">
-              365 days of laughter, quiet comfort, and growing closer — every memory boarded together on Seat 14K &amp; Seat 14K.
+              365 days of laughter, quiet comfort, and growing closer — every memory boarded together on Seat 12A &amp; <span data-bind="seatHerTitle">Seat 14U</span>.
             </p>
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/70 border-y border-gold/25 py-3">
               <span><strong class="text-gold">365</strong> DAYS</span>
               <span class="text-gold/35">·</span>
-              <span>SEATS <strong class="text-gold">14K &amp; 14K</strong></span>
+              <span>SEATS <strong class="text-gold">12A &amp; <span data-bind="seatHerShort">14U</span></strong></span>
               <span class="text-gold/35">·</span>
               <span><strong class="text-gold">INFINITE</strong> MEMORIES</span>
             </div>
           </div>
 
           <!-- Oversized Gold-Bracketed Cinema Frame (1.jpeg) -->
-          <div class="lg:col-span-7">
-            <div class="relative p-3 sm:p-4 linen-paper rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
-              <div class="absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-gold pointer-events-none"></div>
-              <div class="absolute -top-2 -right-2 w-7 h-7 border-t-2 border-r-2 border-gold pointer-events-none"></div>
-              <div class="absolute -bottom-2 -left-2 w-7 h-7 border-b-2 border-l-2 border-gold pointer-events-none"></div>
-              <div class="absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-gold pointer-events-none"></div>
+          <div class="journey-reveal-right lg:col-span-7" style="transition-delay: 0.14s;">
+            <div class="relative p-3 sm:p-4 linen-paper rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.75)] polaroid-sheen journey-tilt-card transition-transform duration-300">
+              <div class="gold-bracket absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-gold pointer-events-none"></div>
+              <div class="gold-bracket absolute -top-2 -right-2 w-7 h-7 border-t-2 border-r-2 border-gold pointer-events-none"></div>
+              <div class="gold-bracket absolute -bottom-2 -left-2 w-7 h-7 border-b-2 border-l-2 border-gold pointer-events-none"></div>
+              <div class="gold-bracket absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-gold pointer-events-none"></div>
 
-              <div id="hero-photo-slot" class="relative w-full h-64 sm:h-80 lg:h-[420px] rounded-xl overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
-                <!-- Populated by JS -->
+              <div id="hero-photo-slot" class="hero-kenburns relative w-full h-64 sm:h-80 lg:h-[420px] rounded-xl overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
+                <!-- Populated dynamically by JS -->
               </div>
               <div class="mt-3 flex items-center justify-between px-1">
                 <span class="font-hand text-2xl text-ink">Captain &amp; Co-Pilot · 2026 → 2027</span>
@@ -657,6 +791,8 @@
         <div id="timeline-wrapper" class="relative pt-6 pb-8">
           <!-- Vertical Golden Dotted Line -->
           <div class="flight-route-line absolute left-4 md:left-1/2 top-0 bottom-0 md:-translate-x-1/2 w-[2px] pointer-events-none"></div>
+          <!-- Glowing Solid Golden Flight Progress Beam -->
+          <div id="timeline-progress-line" class="absolute left-4 md:left-1/2 top-0 md:-translate-x-1/2 w-[2px] bg-gradient-to-b from-gold via-[#f6dfa2] to-gold shadow-[0_0_16px_rgba(229,193,123,0.9)] pointer-events-none transition-[height] duration-150" style="height: 16px;"></div>
 
           <!-- Scroll-Linked Gliding Miniature Golden Airplane Marker -->
           <div id="timeline-plane" class="absolute left-4 md:left-1/2 -translate-x-1/2 top-4 z-20 w-9 h-9 rounded-full bg-obsidian border border-gold/80 shadow-[0_0_22px_rgba(229,193,123,0.75)] flex items-center justify-center text-gold pointer-events-none transition-transform duration-100">
@@ -673,9 +809,9 @@
 
         <!-- Full-Width "Cabin Snapshots" 3-Polaroid Strip (10.jpeg, 11.jpeg, 13.jpeg) -->
         <div class="pt-10 border-t border-gold/20">
-          <div class="text-center mb-10">
+          <div class="journey-reveal text-center mb-10">
             <div class="font-mono text-[11px] uppercase tracking-[0.26em] text-gold/85">CABIN SNAPSHOTS</div>
-            <h3 class="font-serif text-3xl sm:text-4xl text-ivory mt-1">Keepsake Prints from Seat 14K</h3>
+            <h3 class="font-serif text-3xl sm:text-4xl text-ivory mt-1">Keepsake Prints from <span data-bind="seatHerTitle">Seat 14U</span></h3>
           </div>
           <div id="polaroid-strip-container" class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
             <!-- Populated dynamically by JS -->
@@ -700,7 +836,7 @@
               <!-- Top Airmail Engraving -->
               <div class="flex items-start justify-between">
                 <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-gold/85 leading-relaxed">
-                  AIR MAIL · SEAT 14K → 14K<br/>
+                  AIR MAIL · SEAT 12A → <span data-bind="seatHerShort">14U</span><br/>
                   FIRST CLASS KEEPSAKE
                 </div>
                 <div class="w-11 h-12 rounded border border-gold/40 bg-gold/5 flex flex-col items-center justify-center font-mono text-[8px] text-gold/80">
@@ -719,7 +855,7 @@
               <!-- Bottom Address -->
               <div class="relative z-10 text-center pb-1">
                 <div class="font-serif italic text-xl sm:text-2xl text-ivory/95">For My Dearest Maku</div>
-                <div class="font-mono text-[9px] uppercase tracking-[0.22em] text-gold/65 mt-0.5">FROM SEAT 14K · WITH ALL MY HEART</div>
+                <div class="font-mono text-[9px] uppercase tracking-[0.22em] text-gold/65 mt-0.5">FROM SEAT 12A · WITH ALL MY HEART</div>
               </div>
             </div>
           </div>
@@ -752,7 +888,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-ink/12 pb-5 mb-7">
             <div>
               <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#a87c24] font-semibold">
-                AIR MAIL · SEAT 14K → 14K
+                AIR MAIL · SEAT 12A → <span data-bind="seatHerShort">14U</span>
               </div>
               <h2 id="letter-salutation" class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1">
                 My Dearest Maku, my sweet Puchuu,
@@ -763,7 +899,7 @@
             </div>
           </div>
 
-          <!-- Heartfelt Simple-English + Respectful "Aap" Hinglish Letter -->
+          <!-- Heartfelt Love-First + Apology Simple-English & Respectful "Aap" Hinglish Letter -->
           <div id="letter-body-container" class="space-y-5 text-[15px] sm:text-[16.5px] leading-[1.82] text-[#222834] font-normal">
             <!-- Rendered dynamically so Personalize Drawer edits stay in sync -->
           </div>
@@ -774,7 +910,7 @@
               Happy New Year 2027, my Puchuu. I love you so much.
             </div>
             <div class="font-mono text-xs uppercase tracking-[0.18em] text-[#9b7220] mt-1">
-              Always yours, <span data-bind="seatMine">Seat 14K</span> 🤍
+              Always yours, <span data-bind="seatMine">Seat 12A</span> 🤍
             </div>
           </div>
 
@@ -805,7 +941,7 @@
               Flight to 2027
             </button>
             <button id="tab-copilot-cards" class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-white/70 hover:text-white cursor-pointer">
-              Seat 14K &amp; 14K Cards
+              Seat 12A &amp; <span data-bind="seatHerShort">14U</span> Cards
             </button>
           </div>
 
@@ -828,7 +964,7 @@
             <div class="font-mono text-[10px] uppercase tracking-[0.24em] text-gold mb-2">IN-FLIGHT MINI-GAME</div>
             <h3 class="font-serif text-3xl sm:text-4xl text-ivory font-semibold mb-3">Pilot Our 2027 Flight</h3>
             <p class="max-w-md text-xs sm:text-sm text-white/75 leading-relaxed mb-6">
-              Guide our golden silhouette plane with your mouse, touch, or arrow keys. Collect all 12 glowing golden month stars (Jan–Dec) to unlock a secret note for <span data-bind="passengerName">Mauli</span>.
+              Guide our golden plane with your mouse, touch, or arrow keys. Collect all 12 glowing golden month stars (Jan–Dec) to unlock a secret note for <span data-bind="passengerName">Mauli</span>.
             </p>
             <button id="btn-start-game" class="px-7 py-3 rounded-full bg-gold hover:bg-[#efd092] text-obsidian font-bold text-sm shadow-[0_8px_24px_rgba(229,193,123,0.4)] transition-all cursor-pointer">
               Take Off ✈
@@ -858,7 +994,7 @@
           </div>
         </div>
 
-        <!-- MODE 2: 8 SEAT 14K & 14K CO-PILOT CARDS -->
+        <!-- MODE 2: 8 SEAT 12A & 14U CO-PILOT CARDS -->
         <div id="mode-copilot-cards" class="hidden flex-1 w-full flex flex-col items-center justify-center p-5 sm:p-8 overflow-y-auto luxury-scroll">
           <div id="deck-pips" class="flex items-center gap-2 mb-5"></div>
 
@@ -868,7 +1004,7 @@
               <div class="copilot-face rounded-2xl bg-gradient-to-br from-[#101a30] to-[#080e1c] border border-gold/35 p-7 shadow-2xl flex flex-col justify-between">
                 <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em]">
                   <span id="deck-num" class="text-gold">CARD 01 / 08</span>
-                  <span class="text-white/45">SEAT 14K &amp; 14K</span>
+                  <span class="text-white/45">SEAT 12A &amp; <span data-bind="seatHerShort">14U</span></span>
                 </div>
                 <p id="deck-q" class="font-serif text-2xl sm:text-[26px] font-semibold text-ivory leading-snug text-center my-auto px-2"></p>
                 <div class="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-gold/70">
@@ -1099,7 +1235,7 @@
           photo: "9.jpeg",
           legCode: "LEG 08",
           date: "JAN 1, 2027",
-          place: "SEAT 14K & 14K",
+          place: "SEAT 12A & 14U",
           title: "Ready for 2027, Side by Side",
           caption: "Naya saal, wahi pyaar — aur iss baar pehle se bhi zyada khushiyan aapke saath."
         }
@@ -1107,7 +1243,7 @@
       polaroids: [
         { id: "pol-1", photo: "10.jpeg", note: "Always my favorite view 🤍" },
         { id: "pol-2", photo: "11.jpeg", note: "Best moments together" },
-        { id: "pol-3", photo: "13.jpeg", note: "Forever Seat 14K ✈" }
+        { id: "pol-3", photo: "13.jpeg", note: "Forever Seat 14U ✈" }
       ]
     };
 
@@ -1116,78 +1252,104 @@
        ========================================================================= */
     const DEFAULT_LETTER_PARAS = [
       "Sabse pehle toh Happy New Year 2027, Maku. Aap mere liye kitni special hain, ye words mein batana bahut mushkil hai. Aapki ek pyaari si smile mera poora din bana deti hai, aur jab aap saath hoti hain toh har cheez bilkul perfect lagti hai.",
-      "Meri Puchuu, 2026 ka sabse best part sirf aap thi. Aapke saath bitaya hua har chhota sa moment, aapki sweet baatein, aur aapki care mere dil ke bahut kareeb hai. Main khud ko sach mein bahut lucky maanta hoon ki aap meri life mein hain, aur is naye saal 2027 mein Seat 14K par aapke bilkul paas baith kar aage badhne se zyada acchi feeling koi nahi ho sakti.",
+      "Meri Puchuu, 2026 ka sabse best part sirf aap thi. Aapke saath bitaya hua har chhota sa moment, aapki sweet baatein, aur aapki care mere dil ke bahut kareeb hai. Main khud ko sach mein bahut lucky maanta hoon ki aap meri life mein hain, aur is naye saal 2027 mein Seat 12A par aapke bilkul paas baith kar aage badhne se zyada acchi feeling koi nahi ho sakti.",
       "Aur aaj is naye saal ki shuruwat mein, main dil se aapse ek baat kehna chahta hoon... I am really, truly sorry, Maku. Har us baar ke liye jab meri wajah se aapko bura laga, aap sad hui, ya meri kisi baat par aapko gussa aaya.",
       "Sorry us har time ke liye jab aapko meri zaroorat thi aur main available nahi tha, ya jab main aapko woh time aur understanding nahi de paya jo aap deserve karti hain. Meri Puchuu, aapko hurt karna mera intention kabhi nahi hota, aur jab aap udaas hoti hain toh mujhe khud bilkul accha nahi lagta.",
-      "Is naye saal 2027 mein main aapse ek chhota sa cute promise karta hoon — main apni galtiyon par definitely work karunga. Main aapke liye aur zyada patient aur present rahunga, aapki har chhoti badi baat dhyan se sununga, aur poori koshish karunga ki meri Maku ki aankhon mein kabhi aansu na aaye, sirf cute si smile rahe. Aap bas aise hi mera haath pakde rakhna, kyunki Seat 14K hamesha sirf aapke Seat 14K ke paas hi rahegi."
+      "Is naye saal 2027 mein main aapse ek chhota sa cute promise karta hoon — main apni galtiyon par definitely work karunga. Main aapke liye aur zyada patient aur present rahunga, aapki har chhoti badi baat dhyan se sununga, aur poori koshish karunga ki meri Maku ki aankhon mein kabhi aansu na aaye, sirf cute si smile rahe. Aap bas aise hi mera haath pakde rakhna, kyunki Seat 12A hamesha sirf aapke Seat 14U ke paas hi rahegi."
     ];
 
     const DEFAULT_SETTINGS = {
       passengerName: "Mauli",
       companionName: "Yours Forever",
-      seatHer: "14K",
-      seatMine: "Seat 14K",
+      seatHer: "14U",
+      seatMine: "Seat 12A",
       leavingIn2026: "Every moment I made you wait or feel alone",
-      ticketBackNote: "Wherever 2027 takes us, Mauli, I am right here in Seat 14K — holding your hand through every single mile. 🤍",
+      ticketBackNote: "Wherever 2027 takes us, Mauli, I am right here in Seat 12A — holding your hand through every single mile. 🤍",
       letterParagraphs: DEFAULT_LETTER_PARAS,
-      secretGameNote: "You collected all 12 months of 2027, Mauli! Har ek mahina aapke saath aur bhi khubsurat hoga. Seat 14K hamesha aapke paas hai. 🤍"
+      secretGameNote: "You collected all 12 months of 2027, Mauli! Har ek mahina aapke saath aur bhi khubsurat hoga. Seat 12A hamesha aapke paas hai. 🤍"
     };
 
-    const SETTINGS_KEY = 'flight_2027_mauli_settings_v4';
-    const JOURNEY_TEXT_KEY = 'flight_2027_mauli_journey_text_v3';
-    const PHOTO_STORAGE_KEY = 'flight_2027_mauli_uploads_v3';
+    const SETTINGS_KEY = 'flight_2027_mauli_settings_v6';
+    const JOURNEY_TEXT_KEY = 'flight_2027_mauli_journey_text_v4';
+    const PHOTO_STORAGE_KEY = 'flight_2027_mauli_uploads_v4';
 
-    function loadJSON(key, fallback) {
+    function safeLoadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
+        if (!raw) return fallback;
+        return JSON.parse(raw);
       } catch (e) {
         return fallback;
       }
     }
 
-    let appSettings = { ...DEFAULT_SETTINGS, ...loadJSON(SETTINGS_KEY, {}) };
-    let savedJourneyEdits = loadJSON(JOURNEY_TEXT_KEY, {});
-    let savedUploads = loadJSON(PHOTO_STORAGE_KEY, {});
+    let appSettings = Object.assign({}, DEFAULT_SETTINGS, safeLoadJSON(SETTINGS_KEY, {}));
+    let savedJourneyEdits = safeLoadJSON(JOURNEY_TEXT_KEY, {});
+    let savedUploads = safeLoadJSON(PHOTO_STORAGE_KEY, {});
 
+    /* 8 Co-Pilot Romantic Cards (Strictly Respectful "Aap" Only) */
     const COPILOT_CARDS = [
       {
-        q: "2026 ka mera sabse favorite moment kaunsa tha?",
-        a: "Har woh moment jab aap mere saath khul kar hasi thi — aapki smile mere liye sabse best memory hai."
-      },
-      {
-        q: "Aapke baare mein kaunsi baat mujhe sabse zyada pasand hai?",
-        a: "Aapka clean aur caring dil, aur jis pyaar se aap sabka khayal rakhti hain."
-      },
-      {
-        q: "2027 ke liye mera sabse pakka promise kya hai?",
-        a: "Main zyada patient rahunga, aapki har baat dhyaan se sununga, aur hamesha aapke saath khada rahunga."
+        q: "2026 mein aapke saath mera sabse favorite moment kaunsa tha?",
+        a: "Har woh chhota sa pal jab aap bina kisi wajah ke dil se hass deti hain, Maku."
       },
       {
         q: "Mera sabse favorite place kahan hai?",
-        a: "Koi bhi jagah — bas mere bilkul paas wali Seat 14K mein aap honi chahiye."
+        a: "Koi bhi jagah — bas mere bilkul paas wali Seat 14U mein aap honi chahiye."
       },
       {
-        q: "Aapki sabse cute aadat kaunsi lagti hai mujhe?",
-        a: "Aapki chhoti-chhoti baatein aur har cheez itne pure dil se feel karna."
+        q: "Aapki kaunsi aadat mujhe sabse zyada cute lagti hai?",
+        a: "Aapka woh thoda sa gussa hona aur phir ek second mein pyaar se maan jaana, Puchuu."
       },
       {
-        q: "Jab mera din bahut tiring hota hai, toh kya cheez sab theek kar deti hai?",
-        a: "Aapse ek chhoti si baat aur aapki pyaari si smile — sab kuch instantly better lagta hai."
+        q: "2027 ke liye mera sabse bada promise kya hai?",
+        a: "Har haal mein aapke liye present rehna, aapki har baat sunna, aur aapko hamesha special feel karwana."
       },
       {
-        q: "2027 mein hum saath mein kya karne wale hain?",
-        a: "Aur zyada memories, aur zyada smiles, aur har ek mahine ko pehle se bhi zyada special banana."
+        q: "Jab din bahut tiring hota hai, toh kya cheez sab theek kar deti hai?",
+        a: "Sirf aapki aawaz sun lena aur aapki ek pyaari si smile dekh lena."
+      },
+      {
+        q: "Aap mere liye kya hain, ek line mein?",
+        a: "Mera sukoon, meri sabse acchi dost, aur meri poori duniya — meri Maku."
+      },
+      {
+        q: "2027 mein hum saath mein kya-kya karenge?",
+        a: "Dher saari nayi memories, long talks, cute dates, aur bina ruke saath mein hasna."
       },
       {
         q: "Life ki har flight ki permanent Co-Pilot kaun hain?",
-        a: "Sirf aap, Mauli. Always & forever Seat 14K 🤍"
+        a: "Sirf aap, Mauli. Always & forever Seat 14U 🤍"
       }
     ];
 
     /* =========================================================================
-       AUDIO CONTROLLER ("song.mp3" + REALISTIC WEB AUDIO FIRECRACKER SFX)
-       Unmuted by default; gracefully unlocks on first interaction if blocked
+       UTILITY: HTML ESCAPING & TOAST NOTIFICATIONS
+       ========================================================================= */
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('cabin-toast');
+      el.textContent = message;
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, 0)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translate(-50%, -10px)';
+      }, 3200);
+    }
+
+    /* =========================================================================
+       AUDIO CONTROLLER ("song.mp3" + SINGLE REVEAL FIRECRACKER SFX)
        ========================================================================= */
     const AudioEngine = (() => {
       const audio = document.getElementById('bgMusic');
@@ -1195,38 +1357,59 @@
       const toggleLabel = document.getElementById('music-toggle-label');
       const unlockPill = document.getElementById('autoplay-unlock-pill');
 
-      let isMuted = false;
+      let isMuted = false; // Unmuted by default
       let shouldBePlaying = false;
-      let actx = null;
-      let noiseBuffer = null;
-
-      audio.muted = false;
-      audio.volume = 0.82;
+      let audioCtx = null;
 
       function ensureContext() {
-        if (!actx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return null;
-          actx = new AudioCtx();
-          // Pre-build 2-second white noise buffer for firecracker booms & crackles
-          const len = actx.sampleRate * 2;
-          noiseBuffer = actx.createBuffer(1, len, actx.sampleRate);
-          const data = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-        }
-        if (actx.state === 'suspended') actx.resume().catch(() => {});
-        return actx;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch (e) {}
       }
 
       function updateButtonUI() {
         toggleLabel.textContent = isMuted ? '🔇 Muted' : '🔊 Sound';
+        toggleBtn.classList.toggle('opacity-65', isMuted);
       }
 
       function showUnlockPill() {
         if (!isMuted) unlockPill.classList.remove('hidden');
       }
+
       function hideUnlockPill() {
         unlockPill.classList.add('hidden');
+      }
+
+      // Silently prime audio on click so delayed start at countdown "7" is never blocked
+      function primeAndResetForCountdown() {
+        shouldBePlaying = false;
+        ensureContext();
+        audio.pause();
+        try { audio.currentTime = 0; } catch (e) {}
+        if (!isMuted) {
+          audio.muted = true;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              audio.pause();
+              try { audio.currentTime = 0; } catch (e) {}
+              audio.muted = false;
+              hideUnlockPill();
+            }).catch(() => {
+              audio.muted = false;
+            });
+          } else {
+            audio.pause();
+            try { audio.currentTime = 0; } catch (e) {}
+            audio.muted = false;
+          }
+        }
       }
 
       function playSongNow() {
@@ -1234,7 +1417,7 @@
         if (isMuted) return;
         ensureContext();
         audio.muted = false;
-        audio.volume = 0.82;
+        audio.volume = 0.85;
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           p.then(hideUnlockPill).catch(() => {
@@ -1243,29 +1426,108 @@
         }
       }
 
-      function unlockAudioOnce() {
+      // Single realistic Web Audio API firecracker launch whistle + boom + crackle
+      function playFirecrackerLaunchAndBurst() {
         if (isMuted) return;
         ensureContext();
-        if (shouldBePlaying && audio.paused) {
+        if (!audioCtx) return;
+
+        try {
+          const now = audioCtx.currentTime;
+
+          // 1. Rising whistle
+          const whistleOsc = audioCtx.createOscillator();
+          const whistleGain = audioCtx.createGain();
+          whistleOsc.type = 'sine';
+          whistleOsc.frequency.setValueAtTime(520, now);
+          whistleOsc.frequency.exponentialRampToValueAtTime(1680, now + 0.34);
+          whistleGain.gain.setValueAtTime(0.001, now);
+          whistleGain.gain.linearRampToValueAtTime(0.075, now + 0.08);
+          whistleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          whistleOsc.connect(whistleGain).connect(audioCtx.destination);
+          whistleOsc.start(now);
+          whistleOsc.stop(now + 0.38);
+
+          // 2. Deep celebratory boom at +0.34s
+          const boomTime = now + 0.34;
+          const boomOsc = audioCtx.createOscillator();
+          const boomGain = audioCtx.createGain();
+          boomOsc.type = 'triangle';
+          boomOsc.frequency.setValueAtTime(145, boomTime);
+          boomOsc.frequency.exponentialRampToValueAtTime(34, boomTime + 0.42);
+          boomGain.gain.setValueAtTime(0.45, boomTime);
+          boomGain.gain.exponentialRampToValueAtTime(0.001, boomTime + 0.48);
+          boomOsc.connect(boomGain).connect(audioCtx.destination);
+          boomOsc.start(boomTime);
+          boomOsc.stop(boomTime + 0.5);
+
+          // 3. Burst noise + multi-stage crackle pops
+          const sampleRate = audioCtx.sampleRate;
+          const burstLen = Math.floor(sampleRate * 0.55);
+          const noiseBuf = audioCtx.createBuffer(1, burstLen, sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < burstLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleRate * 0.14));
+          }
+
+          const noiseSrc = audioCtx.createBufferSource();
+          noiseSrc.buffer = noiseBuf;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(980, boomTime);
+          filter.Q.setValueAtTime(0.7, boomTime);
+
+          const noiseGain = audioCtx.createGain();
+          noiseGain.gain.setValueAtTime(0.38, boomTime);
+          noiseGain.gain.exponentialRampToValueAtTime(0.001, boomTime + 0.55);
+
+          noiseSrc.connect(filter).connect(noiseGain).connect(audioCtx.destination);
+          noiseSrc.start(boomTime);
+
+          // Sparkle crackle pops
+          for (let k = 0; k < 10; k++) {
+            const popT = boomTime + 0.08 + Math.random() * 0.52;
+            const popBuf = audioCtx.createBuffer(1, Math.floor(sampleRate * 0.025), sampleRate);
+            const pData = popBuf.getChannelData(0);
+            for (let j = 0; j < pData.length; j++) {
+              pData[j] = (Math.random() * 2 - 1) * Math.exp(-j / (sampleRate * 0.006));
+            }
+            const popSrc = audioCtx.createBufferSource();
+            popSrc.buffer = popBuf;
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.setValueAtTime(2200 + Math.random() * 1600, popT);
+            const popGain = audioCtx.createGain();
+            popGain.gain.setValueAtTime(0.18 + Math.random() * 0.14, popT);
+            popGain.gain.exponentialRampToValueAtTime(0.001, popT + 0.025);
+            popSrc.connect(hp).connect(popGain).connect(audioCtx.destination);
+            popSrc.start(popT);
+          }
+        } catch (e) {}
+      }
+
+      // Global gesture unlock if browser blocked autoplay
+      function handleFirstGesture() {
+        ensureContext();
+        if (shouldBePlaying && !isMuted && audio.paused) {
           audio.muted = false;
+          audio.volume = 0.85;
           audio.play().then(hideUnlockPill).catch(() => {});
         } else {
           hideUnlockPill();
         }
       }
 
-      window.addEventListener('pointerdown', unlockAudioOnce);
-      window.addEventListener('keydown', unlockAudioOnce);
-      unlockPill.addEventListener('click', (e) => {
-        e.stopPropagation();
-        unlockAudioOnce();
-      });
+      window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+      window.addEventListener('keydown', handleFirstGesture, { passive: true });
+      unlockPill.addEventListener('click', handleFirstGesture);
 
       toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         isMuted = !isMuted;
         audio.muted = isMuted;
         if (isMuted) {
+          audio.pause();
           hideUnlockPill();
         } else if (shouldBePlaying) {
           playSongNow();
@@ -1273,184 +1535,142 @@
         updateButtonUI();
       });
 
-      // Synthesize realistic launch whistle + deep boom + multi-stage crackle pops
-      function playFirecrackerLaunchAndBurst() {
-        if (isMuted) return;
-        const ctx = ensureContext();
-        if (!ctx || ctx.state !== 'running' || !noiseBuffer) return;
-
-        const now = ctx.currentTime;
-
-        // 1. Subtle Launch Whistle / Whoosh (0.0s -> 0.28s)
-        const whistleOsc = ctx.createOscillator();
-        const whistleGain = ctx.createGain();
-        whistleOsc.type = 'sine';
-        whistleOsc.frequency.setValueAtTime(620 + Math.random() * 240, now);
-        whistleOsc.frequency.exponentialRampToValueAtTime(1450 + Math.random() * 400, now + 0.24);
-        whistleGain.gain.setValueAtTime(0.001, now);
-        whistleGain.gain.linearRampToValueAtTime(0.035, now + 0.06);
-        whistleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-        whistleOsc.connect(whistleGain).connect(ctx.destination);
-        whistleOsc.start(now);
-        whistleOsc.stop(now + 0.27);
-
-        const burstTime = now + 0.24;
-
-        // 2. Deep Explosive Boom / Thump (sub-bass pitch-drop + bandpassed noise)
-        const subOsc = ctx.createOscillator();
-        const subGain = ctx.createGain();
-        subOsc.type = 'triangle';
-        subOsc.frequency.setValueAtTime(135 + Math.random() * 35, burstTime);
-        subOsc.frequency.exponentialRampToValueAtTime(34, burstTime + 0.34);
-        subGain.gain.setValueAtTime(0.28, burstTime);
-        subGain.gain.exponentialRampToValueAtTime(0.001, burstTime + 0.38);
-        subOsc.connect(subGain).connect(ctx.destination);
-        subOsc.start(burstTime);
-        subOsc.stop(burstTime + 0.4);
-
-        const boomNoise = ctx.createBufferSource();
-        boomNoise.buffer = noiseBuffer;
-        const boomFilter = ctx.createBiquadFilter();
-        boomFilter.type = 'bandpass';
-        boomFilter.frequency.setValueAtTime(320, burstTime);
-        boomFilter.Q.value = 0.7;
-        const boomGain = ctx.createGain();
-        boomGain.gain.setValueAtTime(0.24, burstTime);
-        boomGain.gain.exponentialRampToValueAtTime(0.001, burstTime + 0.32);
-        boomNoise.connect(boomFilter).connect(boomGain).connect(ctx.destination);
-        boomNoise.start(burstTime, Math.random() * 0.5, 0.35);
-
-        // 3. Multi-Stage Crisp Firecracker Crackle & Sparkle Pops (400ms–900ms)
-        const crackleCount = 10 + Math.floor(Math.random() * 8);
-        for (let i = 0; i < crackleCount; i++) {
-          const offset = burstTime + 0.1 + Math.random() * 0.75;
-          const popSrc = ctx.createBufferSource();
-          popSrc.buffer = noiseBuffer;
-          const hp = ctx.createBiquadFilter();
-          hp.type = 'highpass';
-          hp.frequency.setValueAtTime(2200 + Math.random() * 2400, offset);
-          const popGain = ctx.createGain();
-          const peak = 0.045 + Math.random() * 0.075;
-          popGain.gain.setValueAtTime(peak, offset);
-          popGain.gain.exponentialRampToValueAtTime(0.001, offset + 0.028 + Math.random() * 0.03);
-          popSrc.connect(hp).connect(popGain).connect(ctx.destination);
-          popSrc.start(offset, Math.random() * 1.2, 0.07);
-        }
-      }
-
       updateButtonUI();
-      return { playSongNow, playFirecrackerLaunchAndBurst };
+      return { playSongNow, primeAndResetForCountdown, playFirecrackerLaunchAndBurst };
     })();
 
     /* =========================================================================
-       LIVING 35,000FT SKY + MIDNIGHT FLIGHT-ACROSS-THE-SKY ENGINE
+       LIVING 35,000 FT SKY, AIRPLANE WING, MIDNIGHT FLIGHT & FIREWORKS ENGINE
        ========================================================================= */
     const SkyEngine = (() => {
       const canvas = document.getElementById('sky-canvas');
       const ctx = canvas.getContext('2d');
       let W = window.innerWidth;
       let H = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      let dawn = 0;
-      let targetDawn = 0;
-      let fireworksActive = false;
-      let showSky2027 = false;
+      let sunriseProgress = 0;
+      let targetSunrise = 0;
+      let show2027Glow = false;
+      let glowAlpha = 0;
 
       const stars = [];
+      const shootingStars = [];
       const clouds = [];
       const fireworks = [];
-      const hugHearts = [];
       const sealParticles = [];
-      let shootingStar = null;
+      const hugHearts = [];
 
-      let flightAnim = {
+      // Midnight Airplane Gliding Across Sky
+      const midnightPlane = {
         active: false,
-        t: 0,
+        progress: 0,
         trail: []
       };
 
       function resize() {
         W = window.innerWidth;
         H = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initAtmosphere();
+      }
 
+      function initAtmosphere() {
         stars.length = 0;
-        const count = Math.floor((W * H) / 7200);
+        const count = Math.min(200, Math.floor((W * H) / 7200));
         for (let i = 0; i < count; i++) {
           stars.push({
             x: Math.random() * W,
-            y: Math.random() * (H * 0.7),
-            r: Math.random() * 1.4 + 0.35,
+            y: Math.random() * H * 0.78,
+            r: 0.4 + Math.random() * 1.45,
+            baseAlpha: 0.25 + Math.random() * 0.7,
             phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.015 + 0.005
+            speed: 0.008 + Math.random() * 0.022
           });
         }
 
         clouds.length = 0;
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 8; i++) {
           clouds.push({
             x: Math.random() * (W + 400) - 200,
-            y: H * (0.65 + Math.random() * 0.34),
-            rx: 130 + Math.random() * 210,
-            ry: 38 + Math.random() * 55,
-            speed: 0.12 + Math.random() * 0.2,
-            alpha: 0.12 + Math.random() * 0.15
+            y: H * (0.68 + Math.random() * 0.26),
+            rx: 180 + Math.random() * 240,
+            ry: 45 + Math.random() * 55,
+            speed: 0.12 + Math.random() * 0.22,
+            alpha: 0.08 + Math.random() * 0.11
           });
         }
       }
 
-      function lerp(a, b, t) { return a + (b - a) * t; }
-      function lerpRGB(c1, c2, t) {
-        return `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
       }
 
-      function spawnFirework(cx, cy) {
-        const x = cx ?? W * (0.16 + Math.random() * 0.68);
-        const y = cy ?? H * (0.14 + Math.random() * 0.32);
-        const count = 48 + Math.floor(Math.random() * 22);
-        // Gold, rose-gold, ivory, and sapphire hues
-        const palette = [38, 16, 46, 215];
-        const hue = palette[Math.floor(Math.random() * palette.length)] + (Math.random() - 0.5) * 8;
-        const pts = [];
+      function lerpColor(c1, c2, t) {
+        const r = Math.round(lerp(c1[0], c2[0], t));
+        const g = Math.round(lerp(c1[1], c2[1], t));
+        const b = Math.round(lerp(c1[2], c2[2], t));
+        return `rgb(${r},${g},${b})`;
+      }
+
+      function spawnFirework(x, y, withSound = false) {
+        const cx = x ?? W * (0.18 + Math.random() * 0.64);
+        const cy = y ?? H * (0.14 + Math.random() * 0.34);
+        const palette = ['#f5d996', '#e5c17b', '#fff4d8', '#e6b29a', '#ffd584', '#ffffff'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const particles = [];
+        const count = 46;
         for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-          const spd = 1.1 + Math.random() * 3.1;
-          pts.push({
-            x, y,
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+          const spd = 1.4 + Math.random() * 4.4;
+          particles.push({
+            x: cx,
+            y: cy,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
+            r: 1.2 + Math.random() * 1.9,
             life: 1,
-            decay: 0.011 + Math.random() * 0.008,
-            hue
+            decay: 0.011 + Math.random() * 0.012,
+            color
           });
         }
-        fireworks.push(pts);
-        AudioEngine.playFirecrackerLaunchAndBurst();
+        fireworks.push({ particles });
+        if (withSound) {
+          AudioEngine.playFirecrackerLaunchAndBurst();
+        }
       }
 
-      function spawnHugHearts() {
-        for (let i = 0; i < 24; i++) {
-          hugHearts.push({
-            x: W * (0.2 + Math.random() * 0.6),
-            y: H * (0.65 + Math.random() * 0.25),
-            vy: -(1.2 + Math.random() * 1.8),
-            vx: (Math.random() - 0.5) * 0.8,
-            size: 13 + Math.random() * 11,
-            life: 1,
-            decay: 0.007 + Math.random() * 0.006
-          });
-        }
+      function launchMidnightFlight() {
+        targetSunrise = 1;
+        show2027Glow = true;
+        midnightPlane.active = true;
+        midnightPlane.progress = 0;
+        midnightPlane.trail = [];
+
+        // Play firecracker sound ONLY ONCE right at the New Year reveal
+        spawnFirework(W * 0.28, H * 0.22, true);
+        setTimeout(() => spawnFirework(W * 0.72, H * 0.19, false), 420);
+        setTimeout(() => spawnFirework(W * 0.5, H * 0.15, false), 900);
+        setTimeout(() => spawnFirework(W * 0.35, H * 0.26, false), 1450);
+        setTimeout(() => spawnFirework(W * 0.66, H * 0.25, false), 1950);
+      }
+
+      function resetToNight() {
+        targetSunrise = 0;
+        show2027Glow = false;
+        midnightPlane.active = false;
+        midnightPlane.trail = [];
       }
 
       function spawnSealShimmer() {
         const cx = W * 0.5;
         const cy = H * 0.5;
-        for (let i = 0; i < 36; i++) {
+        for (let i = 0; i < 38; i++) {
           const ang = Math.random() * Math.PI * 2;
-          const spd = 1.2 + Math.random() * 3.5;
+          const spd = 1.2 + Math.random() * 3.8;
           sealParticles.push({
             x: cx, y: cy,
             vx: Math.cos(ang) * spd,
@@ -1461,345 +1681,452 @@
         }
       }
 
-      function drawFlightAcrossSky(time) {
-        if (!flightAnim.active) return;
-
-        flightAnim.t += 0.0062;
-        const t = flightAnim.t;
-
-        const p0 = { x: -80, y: H * 0.72 };
-        const p1 = { x: W * 0.48, y: H * 0.24 };
-        const p2 = { x: W + 110, y: H * 0.14 };
-
-        const inv = 1 - t;
-        const x = inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x;
-        const y = inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y;
-
-        const dx = 2 * inv * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-        const dy = 2 * inv * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
-        const angle = Math.atan2(dy, dx);
-
-        for (let k = 0; k < 2; k++) {
-          flightAnim.trail.push({
-            x: x - Math.cos(angle) * 24 + (Math.random() - 0.5) * 4,
-            y: y - Math.sin(angle) * 24 + (Math.random() - 0.5) * 4,
-            r: 1.5 + Math.random() * 2.2,
-            life: 1
+      function spawnHugHearts() {
+        for (let i = 0; i < 26; i++) {
+          hugHearts.push({
+            x: W * (0.2 + Math.random() * 0.6),
+            y: H * (0.68 + Math.random() * 0.25),
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: -(1.4 + Math.random() * 2.3),
+            size: 16 + Math.random() * 14,
+            life: 1,
+            decay: 0.008 + Math.random() * 0.007
           });
-        }
-
-        for (let i = flightAnim.trail.length - 1; i >= 0; i--) {
-          const pt = flightAnim.trail[i];
-          pt.life -= 0.012;
-          if (pt.life <= 0) {
-            flightAnim.trail.splice(i, 1);
-            continue;
-          }
-          ctx.fillStyle = `rgba(255, 238, 198, ${(pt.life * 0.78).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r * pt.life, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (t <= 1.05) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(angle);
-
-          const pg = ctx.createRadialGradient(0, 0, 2, 0, 0, 48);
-          pg.addColorStop(0, 'rgba(229, 193, 123, 0.28)');
-          pg.addColorStop(1, 'rgba(229, 193, 123, 0)');
-          ctx.fillStyle = pg;
-          ctx.beginPath();
-          ctx.arc(0, 0, 48, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Fuselage
-          ctx.fillStyle = '#ece6d9';
-          ctx.beginPath();
-          ctx.moveTo(28, 0);
-          ctx.quadraticCurveTo(18, -4.5, -24, -3.5);
-          ctx.lineTo(-30, -11);
-          ctx.lineTo(-24, -11);
-          ctx.lineTo(-17, -3.5);
-          ctx.lineTo(-25, 3.5);
-          ctx.quadraticCurveTo(18, 4.5, 28, 0);
-          ctx.closePath();
-          ctx.fill();
-
-          // Swept Wings
-          ctx.fillStyle = '#cfc6b4';
-          ctx.beginPath();
-          ctx.moveTo(6, -1); ctx.lineTo(-12, -22); ctx.lineTo(-16, -21); ctx.lineTo(-4, -1);
-          ctx.closePath(); ctx.fill();
-          ctx.beginPath();
-          ctx.moveTo(6, 1); ctx.lineTo(-12, 22); ctx.lineTo(-16, 21); ctx.lineTo(-4, 1);
-          ctx.closePath(); ctx.fill();
-
-          // Warm Illuminated Cabin Windows
-          ctx.fillStyle = '#ffdf9a';
-          for (let wx = -12; wx <= 14; wx += 4.2) {
-            ctx.fillRect(wx, -1.2, 2, 1.4);
-          }
-
-          // Subtle Red / Green / White Wingtip Strobes
-          const strobe = Math.sin(time * 0.025) > 0.35;
-          if (strobe) {
-            ctx.fillStyle = 'rgba(255, 95, 85, 0.95)';
-            ctx.beginPath(); ctx.arc(-14, -21.5, 2.2, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = 'rgba(110, 255, 160, 0.95)';
-            ctx.beginPath(); ctx.arc(-14, 21.5, 2.2, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-            ctx.beginPath(); ctx.arc(-26, -10.5, 1.8, 0, Math.PI * 2); ctx.fill();
-          }
-
-          ctx.restore();
-        }
-
-        if (t > 1.35 && flightAnim.trail.length === 0) {
-          flightAnim.active = false;
         }
       }
 
-      function drawSky(time) {
-        dawn += (targetDawn - dawn) * 0.015;
+      function drawFlightAcrossSky(time) {
+        if (!midnightPlane.active) return;
 
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, lerpRGB([5, 8, 20], [18, 26, 46], dawn));
-        grad.addColorStop(0.54, lerpRGB([15, 23, 46], [86, 63, 72], dawn));
-        grad.addColorStop(0.84, lerpRGB([22, 34, 62], [202, 134, 84], dawn));
-        grad.addColorStop(1, lerpRGB([15, 24, 44], [238, 193, 132], dawn));
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+        midnightPlane.progress += 0.0034;
+        const t = midnightPlane.progress;
 
-        // Twinkling Stars
-        const starFade = Math.max(0.14, 1 - dawn * 0.82);
-        for (const s of stars) {
-          s.phase += s.speed;
-          const a = (0.35 + 0.65 * Math.sin(s.phase)) * starFade;
-          ctx.fillStyle = `rgba(255, 248, 234, ${a.toFixed(3)})`;
+        // Smooth curved climbing trajectory from lower-left to upper-right
+        const px = lerp(-120, W + 160, t);
+        const py = lerp(H * 0.68, H * 0.16, t) - Math.sin(t * Math.PI) * (H * 0.11);
+        const nextT = t + 0.005;
+        const nx = lerp(-120, W + 160, nextT);
+        const ny = lerp(H * 0.68, H * 0.16, nextT) - Math.sin(nextT * Math.PI) * (H * 0.11);
+        const angle = Math.atan2(ny - py, nx - px);
+
+        // Golden Stardust Contrail
+        for (let i = 0; i < 3; i++) {
+          midnightPlane.trail.push({
+            x: px - Math.cos(angle) * 24 + (Math.random() - 0.5) * 5,
+            y: py - Math.sin(angle) * 24 + (Math.random() - 0.5) * 5,
+            r: 1.2 + Math.random() * 2.4,
+            life: 1,
+            decay: 0.009 + Math.random() * 0.008
+          });
+        }
+
+        for (let i = midnightPlane.trail.length - 1; i >= 0; i--) {
+          const p = midnightPlane.trail[i];
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            midnightPlane.trail.splice(i, 1);
+            continue;
+          }
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(242, 212, 146, ${p.life * 0.65})`;
           ctx.fill();
         }
 
-        // Delicate Shooting Star
-        if (!shootingStar && dawn < 0.35 && Math.random() < 0.002) {
-          shootingStar = {
-            x: W * (0.25 + Math.random() * 0.6),
-            y: H * (0.06 + Math.random() * 0.25),
-            vx: -7.5, vy: 3.1, life: 1
-          };
-        }
-        if (shootingStar) {
-          ctx.strokeStyle = `rgba(255, 246, 224, ${shootingStar.life * 0.7})`;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.moveTo(shootingStar.x, shootingStar.y);
-          ctx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
-          ctx.stroke();
-          shootingStar.x += shootingStar.vx;
-          shootingStar.y += shootingStar.vy;
-          shootingStar.life -= 0.024;
-          if (shootingStar.life <= 0) shootingStar = null;
-        }
-
-        // Soft Luminous Moon
-        const moonAlpha = Math.max(0.12, 1 - dawn * 0.9);
-        const mx = W * 0.84, my = H * 0.16, mr = Math.min(W, H) * 0.032;
-        const mg = ctx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 4.2);
-        mg.addColorStop(0, `rgba(255, 245, 220, ${0.3 * moonAlpha})`);
-        mg.addColorStop(1, 'rgba(255, 245, 220, 0)');
-        ctx.fillStyle = mg;
-        ctx.beginPath(); ctx.arc(mx, my, mr * 4.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(252, 246, 232, ${0.95 * moonAlpha})`;
-        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
-
-        // Luminous Glowing "2027" in Sky after Midnight
-        if (showSky2027) {
-          ctx.save();
-          ctx.textAlign = 'center';
-          ctx.font = `600 ${Math.min(48, W * 0.065)}px "Cormorant Garamond", serif`;
-          ctx.fillStyle = `rgba(229, 193, 123, ${(Math.min(0.32, dawn * 0.38)).toFixed(3)})`;
-          ctx.fillText('2027', W * 0.5, H * 0.11);
-          ctx.restore();
-        }
-
-        // Champagne-Gold, Rose-Gold, Ivory & Sapphire Fireworks
-        if (fireworksActive && Math.random() < 0.022) spawnFirework();
-        for (let i = fireworks.length - 1; i >= 0; i--) {
-          const pts = fireworks[i];
-          let alive = false;
-          for (const p of pts) {
-            p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.985; p.life -= p.decay;
-            if (p.life > 0) {
-              alive = true;
-              ctx.fillStyle = `hsla(${p.hue}, 86%, 76%, ${p.life.toFixed(3)})`;
-              ctx.beginPath(); ctx.arc(p.x, p.y, 1.7 * p.life + 0.5, 0, Math.PI * 2); ctx.fill();
-            }
-          }
-          if (!alive) fireworks.splice(i, 1);
-        }
-
-        // Midnight Flight Across Sky
-        drawFlightAcrossSky(time);
-
-        // Wax Seal Shimmer Particles
-        for (let i = sealParticles.length - 1; i >= 0; i--) {
-          const sp = sealParticles[i];
-          sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.022;
-          if (sp.life <= 0) { sealParticles.splice(i, 1); continue; }
-          ctx.fillStyle = `rgba(229, 193, 123, ${sp.life.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2); ctx.fill();
-        }
-
-        // Floating Golden/Pearl Hearts
-        for (let i = hugHearts.length - 1; i >= 0; i--) {
-          const h = hugHearts[i];
-          h.y += h.vy; h.x += h.vx; h.life -= h.decay;
-          if (h.life <= 0) { hugHearts.splice(i, 1); continue; }
-          ctx.save();
-          ctx.globalAlpha = h.life;
-          ctx.font = `${h.size}px serif`;
-          ctx.fillText('🤍', h.x, h.y);
-          ctx.restore();
-        }
-
-        // Slow-Drifting Layered Clouds
-        for (const c of clouds) {
-          c.x -= c.speed;
-          if (c.x + c.rx < -80) c.x = W + c.rx + 60;
-          const cg = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, c.rx);
-          const cRGB = dawn > 0.15
-            ? lerpRGB([34, 48, 72], [232, 174, 126], dawn)
-            : 'rgb(34, 48, 72)';
-          cg.addColorStop(0, cRGB.replace('rgb', 'rgba').replace(')', `, ${c.alpha})`));
-          cg.addColorStop(1, 'rgba(15, 23, 46, 0)');
-          ctx.fillStyle = cg;
-          ctx.beginPath(); ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); ctx.fill();
-        }
-
-        // Silhouetted Airplane Wing (lower-right)
+        // Draw Sleek Luxury Airplane Silhouette with Cabin Windows & Blinking Strobe
         ctx.save();
-        ctx.fillStyle = '#060a14';
+        ctx.translate(px, py);
+        ctx.rotate(angle);
+
+        // Soft Engine Glow
+        const glow = ctx.createRadialGradient(-20, 0, 1, -20, 0, 26);
+        glow.addColorStop(0, 'rgba(245, 217, 150, 0.7)');
+        glow.addColorStop(1, 'rgba(245, 217, 150, 0)');
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.moveTo(W, H * 0.9);
-        ctx.lineTo(W * 0.72, H * 0.78);
-        ctx.lineTo(W * 0.695, H * 0.68);
-        ctx.lineTo(W * 0.71, H * 0.678);
-        ctx.lineTo(W * 0.742, H * 0.768);
-        ctx.lineTo(W, H * 0.835);
+        ctx.arc(-20, 0, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fuselage
+        ctx.fillStyle = '#f7efe0';
+        ctx.beginPath();
+        ctx.moveTo(28, 0);
+        ctx.quadraticCurveTo(18, -5.5, -24, -4);
+        ctx.lineTo(-30, -11);
+        ctx.lineTo(-24, -11);
+        ctx.lineTo(-17, -3.5);
+        ctx.lineTo(-26, 0);
+        ctx.lineTo(-17, 3.5);
+        ctx.lineTo(-24, 11);
+        ctx.lineTo(-30, 11);
+        ctx.lineTo(-24, 4);
+        ctx.quadraticCurveTo(18, 5.5, 28, 0);
         ctx.closePath();
         ctx.fill();
 
-        const beacon = Math.pow(Math.max(0, Math.sin(time * 0.004)), 14);
-        if (beacon > 0.05) {
-          const bx = W * 0.702, by = H * 0.682;
-          const bg = ctx.createRadialGradient(bx, by, 1, bx, by, 18);
-          bg.addColorStop(0, `rgba(255, 118, 92, ${beacon * 0.95})`);
-          bg.addColorStop(1, 'rgba(255, 118, 92, 0)');
-          ctx.fillStyle = bg;
-          ctx.beginPath(); ctx.arc(bx, by, 18, 0, Math.PI * 2); ctx.fill();
+        // Swept Wings
+        ctx.fillStyle = '#e5c17b';
+        ctx.beginPath();
+        ctx.moveTo(6, -3);
+        ctx.lineTo(-11, -24);
+        ctx.lineTo(-16, -23);
+        ctx.lineTo(-4, -3);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(6, 3);
+        ctx.lineTo(-11, 24);
+        ctx.lineTo(-16, 23);
+        ctx.lineTo(-4, 3);
+        ctx.closePath();
+        ctx.fill();
+
+        // Glowing Micro Cabin Windows
+        ctx.fillStyle = '#fff5d1';
+        for (let wx = -8; wx <= 14; wx += 4.5) {
+          ctx.beginPath();
+          ctx.arc(wx, 0, 1.05, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Wingtip Strobe
+        const strobe = Math.sin(time * 0.014) > 0.45 ? 1 : 0.2;
+        ctx.fillStyle = `rgba(255, 92, 92, ${strobe})`;
+        ctx.beginPath();
+        ctx.arc(-13, -23.5, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        if (midnightPlane.progress >= 1.15) {
+          midnightPlane.active = false;
+        }
+      }
+
+      function drawAirplaneWing(time) {
+        // Silhouetted Aircraft Wing in Bottom-Right Window Frame
+        ctx.save();
+        const wingStartX = W * 0.62;
+        const wingStartY = H * 1.02;
+        const tipX = W * 0.87;
+        const tipY = H * 0.83;
+
+        const wingGrad = ctx.createLinearGradient(wingStartX, wingStartY, tipX, tipY);
+        wingGrad.addColorStop(0, 'rgba(6, 10, 22, 0.96)');
+        wingGrad.addColorStop(1, 'rgba(18, 25, 44, 0.92)');
+
+        ctx.fillStyle = wingGrad;
+        ctx.beginPath();
+        ctx.moveTo(W + 30, H + 20);
+        ctx.lineTo(W * 0.54, H + 20);
+        ctx.lineTo(tipX - 8, tipY + 6);
+        ctx.lineTo(tipX + 6, tipY - 38); // Sharklet wingtip
+        ctx.lineTo(tipX + 14, tipY - 36);
+        ctx.lineTo(tipX + 12, tipY + 4);
+        ctx.lineTo(W + 30, H * 0.92);
+        ctx.closePath();
+        ctx.fill();
+
+        // Champagne Rim Light on Wing Edge
+        ctx.strokeStyle = `rgba(229, 193, 123, ${0.15 + sunriseProgress * 0.28})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.54, H + 10);
+        ctx.lineTo(tipX - 7, tipY + 5);
+        ctx.lineTo(tipX + 6, tipY - 37);
+        ctx.stroke();
+
+        // Rhythmic Blinking Navigation Strobe on Sharklet Tip
+        const pulse = Math.pow(Math.max(0, Math.sin(time * 0.004)), 8);
+        if (pulse > 0.05) {
+          const sg = ctx.createRadialGradient(tipX + 10, tipY - 37, 1, tipX + 10, tipY - 37, 26);
+          sg.addColorStop(0, `rgba(255, 220, 165, ${pulse * 0.95})`);
+          sg.addColorStop(0.35, `rgba(255, 92, 92, ${pulse * 0.55})`);
+          sg.addColorStop(1, 'rgba(255, 92, 92, 0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(tipX + 10, tipY - 37, 26, 0, Math.PI * 2);
+          ctx.fill();
         }
         ctx.restore();
       }
 
-      function loop(time) {
-        drawSky(time);
-        requestAnimationFrame(loop);
+      function render(time) {
+        sunriseProgress += (targetSunrise - sunriseProgress) * 0.012;
+        glowAlpha += ((show2027Glow ? 1 : 0) - glowAlpha) * 0.025;
+
+        // 1. Sky Gradient (Midnight Obsidian -> Golden Sunrise)
+        const topCol = lerpColor([5, 8, 20], [18, 26, 54], sunriseProgress);
+        const midCol = lerpColor([10, 17, 38], [58, 46, 74], sunriseProgress);
+        const botCol = lerpColor([18, 29, 56], [198, 128, 92], sunriseProgress);
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        skyGrad.addColorStop(0, topCol);
+        skyGrad.addColorStop(0.62, midCol);
+        skyGrad.addColorStop(1, botCol);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Twinkling Stars
+        const starDim = 1 - sunriseProgress * 0.45;
+        for (const s of stars) {
+          const tw = 0.55 + 0.45 * Math.sin(time * s.speed + s.phase);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(247, 243, 235, ${s.baseAlpha * tw * starDim})`;
+          ctx.fill();
+        }
+
+        // Occasional Shooting Star
+        if (Math.random() < 0.004 && shootingStars.length < 2) {
+          shootingStars.push({
+            x: Math.random() * W * 0.75,
+            y: Math.random() * H * 0.35,
+            vx: 7 + Math.random() * 5,
+            vy: 2.2 + Math.random() * 2.5,
+            life: 1
+          });
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.025;
+          if (st.life <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          grad.addColorStop(0, `rgba(255, 245, 220, ${st.life * 0.9})`);
+          grad.addColorStop(1, 'rgba(255, 245, 220, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+        }
+
+        // 3. Glowing Full Moon (Upper Right)
+        const moonX = W * 0.82;
+        const moonY = H * 0.16;
+        const moonR = Math.min(W, H) * 0.032 + 12;
+        const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.3, moonX, moonY, moonR * 3.8);
+        moonHalo.addColorStop(0, `rgba(255, 244, 214, ${0.32 * (1 - sunriseProgress * 0.35)})`);
+        moonHalo.addColorStop(0.5, `rgba(229, 193, 123, ${0.1 * (1 - sunriseProgress * 0.3)})`);
+        moonHalo.addColorStop(1, 'rgba(229, 193, 123, 0)');
+        ctx.fillStyle = moonHalo;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 3.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(252, 246, 232, ${0.92 - sunriseProgress * 0.2})`;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 4. Shimmering "2027" Horizon Constellation Watermark After Midnight
+        if (glowAlpha > 0.02) {
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const fontSize = Math.min(W * 0.14, 118);
+          ctx.font = `600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+          ctx.shadowColor = `rgba(229, 193, 123, ${glowAlpha * 0.55})`;
+          ctx.shadowBlur = 28;
+          ctx.fillStyle = `rgba(247, 236, 206, ${glowAlpha * 0.13})`;
+          ctx.fillText('2027', W * 0.5, H * 0.16);
+          ctx.restore();
+        }
+
+        // 5. Drifting 35,000ft Clouds Below
+        for (const c of clouds) {
+          c.x += c.speed;
+          if (c.x - c.rx > W + 80) c.x = -c.rx - 80;
+          const cg = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, c.rx);
+          const col = sunriseProgress > 0.4 ? '248, 210, 178' : '160, 185, 225';
+          cg.addColorStop(0, `rgba(${col}, ${c.alpha * (1 + sunriseProgress * 0.45)})`);
+          cg.addColorStop(1, `rgba(${col}, 0)`);
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 6. Midnight Flight Gliding Across Sky
+        drawFlightAcrossSky(time);
+
+        // 7. Ambient Silent Celebration Fireworks After Midnight
+        if (show2027Glow && Math.random() < 0.011 && fireworks.length < 4) {
+          spawnFirework(null, null, false);
+        }
+
+        for (let f = fireworks.length - 1; f >= 0; f--) {
+          const fw = fireworks[f];
+          let alive = 0;
+          for (const p of fw.particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.032;
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.life -= p.decay;
+            if (p.life > 0) {
+              alive++;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = p.color;
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+          if (alive === 0) fireworks.splice(f, 1);
+        }
+
+        // 8. Wax Seal Golden Shimmer Particles
+        for (let i = sealParticles.length - 1; i >= 0; i--) {
+          const p = sealParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.life -= 0.022;
+          if (p.life <= 0) {
+            sealParticles.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 217, 150, ${p.life})`;
+          ctx.fill();
+        }
+
+        // 9. Floating Hug Hearts
+        for (let i = hugHearts.length - 1; i >= 0; i--) {
+          const h = hugHearts[i];
+          h.x += h.vx;
+          h.y += h.vy;
+          h.life -= h.decay;
+          if (h.life <= 0) {
+            hugHearts.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, h.life);
+          ctx.font = `${h.size}px serif`;
+          ctx.fillStyle = '#f5d996';
+          ctx.fillText('🤍', h.x, h.y);
+          ctx.restore();
+        }
+
+        // 10. Foreground Aircraft Wing Silhouette
+        drawAirplaneWing(time);
+
+        requestAnimationFrame(render);
       }
 
       window.addEventListener('resize', resize);
-      resize();
-      requestAnimationFrame(loop);
+      function start() {
+        resize();
+        requestAnimationFrame(render);
+      }
 
-      return {
-        launchMidnightFlight() {
-          flightAnim.active = true;
-          flightAnim.t = 0;
-          flightAnim.trail = [];
-          targetDawn = 1;
-          fireworksActive = true;
-          showSky2027 = true;
-          setTimeout(() => spawnFirework(W * 0.3, H * 0.26), 600);
-          setTimeout(() => spawnFirework(W * 0.68, H * 0.22), 1150);
-          setTimeout(() => spawnFirework(W * 0.5, H * 0.18), 1650);
-        },
-        spawnHugHearts,
-        spawnSealShimmer
-      };
+      return { start, launchMidnightFlight, resetToNight, spawnSealShimmer, spawnHugHearts };
     })();
 
     /* =========================================================================
-       APPLY SETTINGS BINDINGS ACROSS THE APP
+       APPLY PERSONALIZABLE SETTINGS TO DOM & SYNC LETTER / TICKET / PORTRAITS
        ========================================================================= */
+    function getResolvedPhoto(slotId, fallbackFilename) {
+      return savedUploads[slotId] || fallbackFilename;
+    }
+
     function applySettingsToDOM() {
-      document.title = `Flight 2027 — Seat ${appSettings.seatHer} for ${appSettings.passengerName}`;
-      document.querySelectorAll('[data-bind="passengerName"]').forEach(el => el.textContent = appSettings.passengerName);
-      document.querySelectorAll('[data-bind="passengerNameUpper"]').forEach(el => el.textContent = appSettings.passengerName.toUpperCase());
-      document.querySelectorAll('[data-bind="companionName"]').forEach(el => el.textContent = appSettings.companionName || 'Yours Forever');
-      document.querySelectorAll('[data-bind="companionNameUpper"]').forEach(el => el.textContent = (appSettings.companionName || 'YOURS FOREVER').toUpperCase());
-      document.querySelectorAll('[data-bind="seatHerShort"]').forEach(el => el.textContent = appSettings.seatHer);
-      document.querySelectorAll('[data-bind="seatHer"]').forEach(el => el.textContent = `SEAT ${appSettings.seatHer}`);
-      document.querySelectorAll('[data-bind="seatMine"]').forEach(el => el.textContent = appSettings.seatMine);
-      document.querySelectorAll('[data-bind="leavingIn2026"]').forEach(el => el.textContent = appSettings.leavingIn2026);
-      document.querySelectorAll('[data-bind="ticketBackNote"]').forEach(el => el.textContent = appSettings.ticketBackNote);
-      document.getElementById('secret-game-note-display').textContent = `"${appSettings.secretGameNote}"`;
+      const seatRaw = (appSettings.seatHer || '14U').trim();
+      const seatShort = seatRaw.replace(/^seat\s*/i, '') || '14U';
+      const seatTitle = `Seat ${seatShort}`;
+      const seatUpper = `SEAT ${seatShort.toUpperCase()}`;
 
-      // Update boarding pass circular avatars (12.jpeg & 14.jpeg)
-      const avatarSrc = getResolvedPhoto('ticketAvatar', PHOTOS_CONFIG.ticketAvatar);
-      const avatarImg = document.getElementById('ticket-avatar-img');
-      if (avatarImg) {
-        avatarImg.style.display = 'block';
-        avatarImg.src = avatarSrc;
-      }
+      document.title = `Flight 2027 — ${seatTitle} for ${appSettings.passengerName}`;
 
-      const compSrc = getResolvedPhoto('companionAvatar', PHOTOS_CONFIG.companionAvatar);
-      const compImg = document.getElementById('companion-avatar-img');
-      if (compImg) {
-        compImg.style.display = 'block';
-        compImg.src = compSrc;
-      }
-
-      // Render Letter Paragraphs
-      const container = document.getElementById('letter-body-container');
-      container.innerHTML = '';
-      appSettings.letterParagraphs.forEach((text, i) => {
-        const p = document.createElement('p');
-        p.className = 'letter-para';
-        p.textContent = text;
-        container.appendChild(p);
-        if (i === 2) {
-          const div = document.createElement('div');
-          div.className = 'letter-para flex items-center gap-3 py-1 text-[#b8892c]/70';
-          div.innerHTML = `
-            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b8892c]/40 to-transparent"></div>
-            <span class="text-xs">✈</span>
-            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#b8892c]/40 to-transparent"></div>
-          `;
-          container.appendChild(div);
-        }
+      document.querySelectorAll('[data-bind="passengerName"]').forEach(el => {
+        el.textContent = appSettings.passengerName;
       });
+      document.querySelectorAll('[data-bind="passengerNameUpper"]').forEach(el => {
+        el.textContent = appSettings.passengerName.toUpperCase();
+      });
+      document.querySelectorAll('[data-bind="companionName"]').forEach(el => {
+        el.textContent = appSettings.companionName;
+      });
+      document.querySelectorAll('[data-bind="companionNameUpper"]').forEach(el => {
+        el.textContent = appSettings.companionName.toUpperCase();
+      });
+      document.querySelectorAll('[data-bind="seatHer"]').forEach(el => {
+        el.textContent = seatUpper;
+      });
+      document.querySelectorAll('[data-bind="seatHerTitle"]').forEach(el => {
+        el.textContent = seatTitle;
+      });
+      document.querySelectorAll('[data-bind="seatHerShort"]').forEach(el => {
+        el.textContent = seatShort;
+      });
+      document.querySelectorAll('[data-bind="seatMine"]').forEach(el => {
+        el.textContent = appSettings.seatMine;
+      });
+      document.querySelectorAll('[data-bind="leavingIn2026"]').forEach(el => {
+        el.textContent = appSettings.leavingIn2026;
+      });
+      document.querySelectorAll('[data-bind="ticketBackNote"]').forEach(el => {
+        el.textContent = appSettings.ticketBackNote;
+      });
+
+      // Secret game reward note
+      const secretEl = document.getElementById('secret-game-note-display');
+      if (secretEl) secretEl.textContent = appSettings.secretGameNote;
+
+      // Sync Ticket Circular Portraits (12.jpeg & 14.jpeg)
+      const herAvatarImg = document.getElementById('ticket-avatar-img');
+      if (herAvatarImg) {
+        const src = getResolvedPhoto('ticket-avatar', PHOTOS_CONFIG.ticketAvatar);
+        herAvatarImg.style.display = 'block';
+        herAvatarImg.src = src;
+      }
+      const compAvatarImg = document.getElementById('companion-avatar-img');
+      if (compAvatarImg) {
+        const src = getResolvedPhoto('companion-avatar', PHOTOS_CONFIG.companionAvatar);
+        compAvatarImg.style.display = 'block';
+        compAvatarImg.src = src;
+      }
+
+      // Render Letter Body Paragraphs
+      const letterContainer = document.getElementById('letter-body-container');
+      if (letterContainer) {
+        const wasOpen = !document.getElementById('letter-paper-wrapper').classList.contains('hidden');
+        letterContainer.innerHTML = '';
+        (appSettings.letterParagraphs || DEFAULT_LETTER_PARAS).forEach(text => {
+          const p = document.createElement('p');
+          p.className = 'letter-para' + (wasOpen ? ' is-visible' : '');
+          p.textContent = text;
+          letterContainer.appendChild(p);
+        });
+      }
     }
 
     /* =========================================================================
-       NAVIGATION & VIEW SWITCHING
+       NAVIGATION & VIEW SWITCHING (FULL-PAGE OUR JOURNEY SUPPORT)
        ========================================================================= */
     let currentView = 'pass';
-    let isExperienceUnlocked = false;
-
-    function unlockExperienceUI() {
-      isExperienceUnlocked = true;
-      document.getElementById('cabin-nav').classList.remove('hidden');
-      document.getElementById('btn-replay-flight').classList.remove('hidden');
-      document.getElementById('pre-midnight-controls').classList.add('hidden');
-      document.getElementById('post-midnight-controls').classList.remove('hidden');
-      document.getElementById('post-midnight-controls').classList.add('flex');
-      document.getElementById('live-timer-block').classList.add('hidden');
-      document.getElementById('post-midnight-banner').classList.remove('hidden');
-    }
+    const views = {
+      pass: document.getElementById('view-pass'),
+      journey: document.getElementById('view-journey'),
+      letter: document.getElementById('view-letter'),
+      game: document.getElementById('view-game')
+    };
 
     function switchView(view) {
+      if (!views[view]) return;
       currentView = view;
       const isJourney = view === 'journey';
       const mainStage = document.getElementById('main-stage');
@@ -1807,21 +2134,31 @@
       document.body.classList.toggle('is-journey-fullpage', isJourney);
       if (isJourney) {
         mainStage.className = 'relative z-10 w-full min-h-screen block p-0 overflow-visible';
-        window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
         mainStage.className = 'relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pt-12 pb-24 overflow-hidden';
       }
 
-      ['pass', 'journey', 'letter', 'game'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      Object.keys(views).forEach(key => {
+        views[key].classList.toggle('hidden', key !== view);
       });
+
       document.querySelectorAll('.nav-pill').forEach(btn => {
         const active = btn.dataset.nav === view;
         btn.classList.toggle('bg-gold/20', active);
         btn.classList.toggle('text-gold', active);
         btn.classList.toggle('text-white/65', !active);
       });
-      if (view === 'game') setTimeout(() => FlightGame.resize(), 40);
+
+      if (isJourney) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        setTimeout(() => {
+          initJourneyAnimations();
+          updateJourneyScrollProgress();
+        }, 60);
+      }
+      if (view === 'game') {
+        setTimeout(() => FlightGame.resize(), 40);
+      }
     }
 
     document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -1832,11 +2169,13 @@
     });
 
     /* =========================================================================
-       LIVE 2027 TIMER (100ms TICKER), AUTO 10s COUNTDOWN & POST-MIDNIGHT OPEN
+       BOARDING PASS INTERACTION, LIVE 2027 TIMER & AUTOMATIC 10s COUNTDOWN
        ========================================================================= */
     const TARGET_2027 = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+    let isRevealed = false;
     let isRunningSequence = false;
     let isLiveAutoCountdown = false;
+    let liveSongStartedAt7 = false;
     let lastShownLiveSec = -1;
     let nudgeTimer = null;
 
@@ -1845,58 +2184,102 @@
     const ticketStub = document.getElementById('ticket-stub');
     const earlyNudgeMsg = document.getElementById('early-nudge-msg');
 
-    window.addEventListener('mousemove', (e) => {
-      if (currentView !== 'pass') return;
-      const rx = ((e.clientY / window.innerHeight) - 0.5) * -6;
-      const ry = ((e.clientX / window.innerWidth) - 0.5) * 8;
-      ticketTilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    // Subtle 3D Hover Tilt on Boarding Pass
+    document.querySelector('.ticket-scene').addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 640) return;
+      const rect = ticketTilt.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      ticketTilt.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+    });
+    document.querySelector('.ticket-scene').addEventListener('mouseleave', () => {
+      ticketTilt.style.transform = '';
     });
 
-    function showEarlyNudge() {
+    function triggerEarlyNudge() {
       ticketTilt.classList.remove('animate-nudge');
       void ticketTilt.offsetWidth;
       ticketTilt.classList.add('animate-nudge');
-      earlyNudgeMsg.textContent = "It's still 2026, sit down.";
       earlyNudgeMsg.style.opacity = '1';
       clearTimeout(nudgeTimer);
-      nudgeTimer = setTimeout(() => { earlyNudgeMsg.style.opacity = '0'; }, 3000);
+      nudgeTimer = setTimeout(() => {
+        earlyNudgeMsg.style.opacity = '0';
+      }, 2400);
     }
+
+    function handleTicketTap() {
+      if (!isRevealed) {
+        triggerEarlyNudge();
+      } else {
+        ticketFlipper.classList.toggle('is-flipped');
+      }
+    }
+
+    document.getElementById('ticket-main-click').addEventListener('click', handleTicketTap);
+    document.getElementById('ticket-stub').addEventListener('click', handleTicketTap);
+    document.getElementById('ticket-back-click').addEventListener('click', handleTicketTap);
+    document.getElementById('btn-flip-ticket').addEventListener('click', () => {
+      ticketFlipper.classList.toggle('is-flipped');
+    });
 
     function triggerMidnightGrandReveal() {
-      isRunningSequence = true;
-      isLiveAutoCountdown = false;
       document.getElementById('dramatic-overlay').classList.add('hidden');
+      document.getElementById('view-pass').style.opacity = '1';
+
+      // Ensure song.mp3 is playing once the gift opens
       AudioEngine.playSongNow();
+
+      // Launch airplane across sky + sunrise + SINGLE firecracker sound
       SkyEngine.launchMidnightFlight();
 
+      // Tear off barcode stub
       setTimeout(() => {
-        document.getElementById('view-pass').style.opacity = '1';
         ticketStub.classList.add('is-torn');
-        unlockExperienceUI();
-        setTimeout(() => {
-          ticketFlipper.classList.add('is-flipped');
-          isRunningSequence = false;
-        }, 650);
-      }, 1850);
+      }, 350);
+
+      // 3D Flip Boarding Pass to reveal handwritten back note & unlock all 4 tabs
+      setTimeout(() => {
+        isRevealed = true;
+        isRunningSequence = false;
+        isLiveAutoCountdown = false;
+
+        ticketFlipper.classList.add('is-flipped');
+        document.getElementById('live-timer-block').classList.add('hidden');
+        document.getElementById('post-midnight-banner').classList.remove('hidden');
+        document.getElementById('pre-midnight-controls').classList.add('hidden');
+        document.getElementById('post-midnight-controls').classList.remove('hidden');
+        document.getElementById('post-midnight-controls').classList.add('flex');
+        document.getElementById('cabin-nav').classList.remove('hidden');
+        document.getElementById('btn-replay-flight').classList.remove('hidden');
+      }, 1450);
     }
 
-    function updateCountdown() {
-      if (isExperienceUnlocked || (isRunningSequence && !isLiveAutoCountdown)) return;
-      const remainingMs = TARGET_2027 - Date.now();
+    // Live 100ms Clock Ticker — Automatic 10s Countdown & Midnight Auto-Open
+    function tickCountdown() {
       const timerEl = document.getElementById('countdown-timer');
+      const remainingMs = TARGET_2027 - Date.now();
+
+      if (isRevealed) return;
 
       // 1. Live 10-second pre-New-Year automatic countdown (0 < remainingMs <= 10000)
       if (remainingMs > 0 && remainingMs <= 10000) {
         if (!isLiveAutoCountdown) {
           isLiveAutoCountdown = true;
           isRunningSequence = true;
+          liveSongStartedAt7 = false;
           switchView('pass');
-          AudioEngine.playSongNow();
           document.getElementById('view-pass').style.opacity = '0.2';
           document.getElementById('dramatic-overlay').classList.remove('hidden');
         }
         const sec = Math.ceil(remainingMs / 1000);
         timerEl.textContent = `00D : 00H : 00M : ${String(sec).padStart(2, '0')}S`;
+
+        // Start song.mp3 right when the countdown hits 7
+        if (sec <= 7 && !liveSongStartedAt7) {
+          liveSongStartedAt7 = true;
+          AudioEngine.playSongNow();
+        }
+
         if (sec !== lastShownLiveSec) {
           lastShownLiveSec = sec;
           const numEl = document.getElementById('dramatic-num');
@@ -1910,32 +2293,49 @@
         return;
       }
 
-      // 2. Midnight reached (remainingMs <= 0): auto-open gift!
+      // 2. Clock reached or passed Jan 1, 2027 00:00:00 -> Automatic Open!
       if (remainingMs <= 0) {
         timerEl.textContent = '00D : 00H : 00M : 00S';
-        triggerMidnightGrandReveal();
+        if (isLiveAutoCountdown) {
+          triggerMidnightGrandReveal();
+        } else if (!isRunningSequence) {
+          // Visitor arrived after midnight — automatically open after 0.8s
+          isRunningSequence = true;
+          setTimeout(() => {
+            triggerMidnightGrandReveal();
+          }, 800);
+        }
         return;
       }
 
-      // 3. Normal live countdown (> 10s remaining)
-      const days = Math.floor(remainingMs / 86400000);
-      const hrs = Math.floor((remainingMs % 86400000) / 3600000);
-      const mins = Math.floor((remainingMs % 3600000) / 60000);
-      const secs = Math.floor((remainingMs % 60000) / 1000);
-      timerEl.textContent = `${String(days).padStart(2, '0')}D : ${String(hrs).padStart(2, '0')}H : ${String(mins).padStart(2, '0')}M : ${String(secs).padStart(2, '0')}S`;
+      // 3. Normal live countdown (> 10s left)
+      const totalSec = Math.floor(remainingMs / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      timerEl.textContent =
+        `${String(d).padStart(2, '0')}D : ${String(h).padStart(2, '0')}H : ${String(m).padStart(2, '0')}M : ${String(s).padStart(2, '0')}S`;
     }
 
-    // Manual 10-second preview / replay sequence
+    // Manual 10-second Preview / Replay Sequence (song.mp3 starts at countdown 7)
     function run10SecondFlightSequence() {
       if (isRunningSequence) return;
       isRunningSequence = true;
       isLiveAutoCountdown = false;
+      isRevealed = false;
       switchView('pass');
 
-      AudioEngine.playSongNow();
+      // Reset sky to night for dramatic replay
+      SkyEngine.resetToNight();
+
+      // Silently prime song.mp3 during click gesture so start at "7" is never blocked
+      AudioEngine.primeAndResetForCountdown();
 
       ticketFlipper.classList.remove('is-flipped');
       ticketStub.classList.remove('is-torn');
+      document.getElementById('live-timer-block').classList.remove('hidden');
+      document.getElementById('post-midnight-banner').classList.add('hidden');
       document.getElementById('view-pass').style.opacity = '0.2';
 
       const overlay = document.getElementById('dramatic-overlay');
@@ -1954,6 +2354,11 @@
           void numEl.offsetWidth;
           numEl.classList.add('count-pulse');
           ringEl.style.strokeDashoffset = String(((i + 1) / 10) * circumference);
+
+          // Start song.mp3 right at countdown 7
+          if (val === 7) {
+            AudioEngine.playSongNow();
+          }
         }, i * 1000);
       }
 
@@ -1965,148 +2370,157 @@
     document.getElementById('btn-start-10s').addEventListener('click', run10SecondFlightSequence);
     document.getElementById('btn-replay-flight').addEventListener('click', run10SecondFlightSequence);
 
-    // Clicking the small circular 12.jpeg avatar on the boarding pass previews or uploads it
-    document.getElementById('ticket-avatar-slot').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const img = document.getElementById('ticket-avatar-img');
-      if (img && img.dataset.loaded === '1' && img.style.display !== 'none') {
-        openLightbox(img.src, `${appSettings.passengerName} · Seat ${appSettings.seatHer}`);
-      } else {
-        activeUploadSlotId = 'ticketAvatar';
-        photoUploadInput.click();
-      }
-    });
-
-    // Clicking the small circular 14.jpeg companion avatar on the boarding pass previews or uploads it
-    document.getElementById('companion-avatar-slot').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const img = document.getElementById('companion-avatar-img');
-      if (img && img.dataset.loaded === '1' && img.style.display !== 'none') {
-        openLightbox(img.src, `Flying With · ${appSettings.companionName}`);
-      } else {
-        activeUploadSlotId = 'companionAvatar';
-        photoUploadInput.click();
-      }
-    });
-
-    document.getElementById('ticket-main-click').addEventListener('click', () => {
-      if (!isExperienceUnlocked) return showEarlyNudge();
-      ticketFlipper.classList.toggle('is-flipped');
-    });
-    document.getElementById('ticket-back-click').addEventListener('click', () => {
-      ticketFlipper.classList.toggle('is-flipped');
-    });
-    ticketStub.addEventListener('click', () => {
-      if (!isExperienceUnlocked) showEarlyNudge();
-    });
-    document.getElementById('btn-flip-ticket').addEventListener('click', () => {
-      ticketFlipper.classList.toggle('is-flipped');
-    });
-
     /* =========================================================================
-       TAB 2: "OUR JOURNEY" FLIGHT LOG (1.jpg - 10.jpg + EDIT LOG TOGGLE)
+       DARKROOM LIGHTBOX & PHOTO UPLOAD SYSTEM (ALL 14 ".jpeg" IMAGES)
        ========================================================================= */
+    const lightboxModal = document.getElementById('modal-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
     const photoUploadInput = document.getElementById('photo-upload-input');
-    let activeUploadSlotId = null;
-    let isEditingLog = false;
-
-    function getResolvedPhoto(slotId, configFilename) {
-      return savedUploads[slotId] || configFilename;
-    }
+    let pendingUploadSlotId = null;
 
     function openLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption || '';
-      document.getElementById('modal-lightbox').classList.remove('hidden');
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightboxModal.classList.remove('hidden');
     }
-    document.getElementById('btn-close-lightbox').addEventListener('click', () => {
-      document.getElementById('modal-lightbox').classList.add('hidden');
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxImg.src = '';
+    }
+
+    document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
     });
 
-    function compressAndSavePhoto(file, slotId) {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 1100;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-          }
-          const c = document.createElement('canvas');
-          c.width = w; c.height = h;
-          c.getContext('2d').drawImage(img, 0, 0, w, h);
-          savedUploads[slotId] = c.toDataURL('image/jpeg', 0.82);
-          try { localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(savedUploads)); } catch (e) {}
-          applySettingsToDOM();
-          renderJourney();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+    function triggerPhotoUpload(slotId) {
+      pendingUploadSlotId = slotId;
+      photoUploadInput.value = '';
+      photoUploadInput.click();
     }
 
     photoUploadInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file && activeUploadSlotId) compressAndSavePhoto(file, activeUploadSlotId);
-      photoUploadInput.value = '';
+      const file = e.target.files && e.target.files[0];
+      if (!file || !pendingUploadSlotId) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          // Compress neatly so localStorage holds all photos reliably
+          const maxDim = 1200;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', 0.84);
+
+          savedUploads[pendingUploadSlotId] = dataUrl;
+          try {
+            localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(savedUploads));
+          } catch (err) {
+            showToast('Photo previewed (storage nearly full)');
+          }
+          applySettingsToDOM();
+          renderJourney();
+          showToast('Photo updated 🤍');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
     });
 
-    function buildPhotoFrameHTML(photoSrc, expectedFilename, caption) {
+    // Ticket Avatar Slots Click (12.jpeg & 14.jpeg) — Stop propagation so ticket doesn't flip
+    document.getElementById('ticket-avatar-slot').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const img = document.getElementById('ticket-avatar-img');
+      if (img.dataset.loaded === '1') {
+        openLightbox(img.src, `${appSettings.passengerName} · ${PHOTOS_CONFIG.ticketAvatar}`);
+      } else {
+        triggerPhotoUpload('ticket-avatar');
+      }
+    });
+
+    document.getElementById('companion-avatar-slot').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const img = document.getElementById('companion-avatar-img');
+      if (img.dataset.loaded === '1') {
+        openLightbox(img.src, `${appSettings.companionName} · ${PHOTOS_CONFIG.companionAvatar}`);
+      } else {
+        triggerPhotoUpload('companion-avatar');
+      }
+    });
+
+    /* =========================================================================
+       FULL-PAGE "OUR JOURNEY" RENDERER & RICH SCROLL / TILT ANIMATIONS
+       ========================================================================= */
+    let isEditingLog = false;
+
+    function saveJourneyEdit(stopId, field, value) {
+      if (!savedJourneyEdits[stopId]) savedJourneyEdits[stopId] = {};
+      savedJourneyEdits[stopId][field] = value;
+      try {
+        localStorage.setItem(JOURNEY_TEXT_KEY, JSON.stringify(savedJourneyEdits));
+      } catch (e) {}
+    }
+
+    function buildPhotoFrameHTML(src, filename, altText) {
       return `
-        <img src="${photoSrc}" alt="${caption}" class="loaded-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          onload="this.dataset.loaded='1';"
+        <img src="${escapeHTML(src)}" alt="${escapeHTML(altText)}"
+          class="loaded-photo w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          onload="this.style.display='block'; this.dataset.loaded='1'; this.nextElementSibling.style.display='none';"
           onerror="this.style.display='none'; this.dataset.loaded='0'; this.nextElementSibling.style.display='flex';" />
-        <div style="display:none" class="absolute inset-0 flex-col items-center justify-center text-center p-4 dark-velvet">
-          <div class="absolute inset-3 border border-gold/25 rounded-lg pointer-events-none"></div>
-          <svg class="w-6 h-6 text-gold/75 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Place "${expectedFilename}" in folder</span>
-          <span class="mt-1 text-[10px] text-white/50">or click to upload</span>
+        <div class="hidden flex-col items-center justify-center text-center p-6 w-full h-full">
+          <div class="w-12 h-12 rounded-full border border-gold/35 bg-gold/8 flex items-center justify-center text-gold mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+          </div>
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-gold">${escapeHTML(filename)}</div>
+          <div class="text-[11px] text-white/55 mt-1.5">Place <strong class="text-gold/90">${escapeHTML(filename)}</strong> beside index.html or tap to upload</div>
         </div>
-        <div class="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-          <button data-action="view" class="px-3 py-1.5 rounded-full bg-gold text-obsidian text-[11px] font-bold shadow cursor-pointer">Fullscreen</button>
-          <button data-action="upload" class="px-3 py-1.5 rounded-full bg-white/90 text-ink text-[11px] font-bold shadow cursor-pointer">Upload</button>
-        </div>
+        <button type="button" class="photo-replace-btn opacity-0 group-hover:opacity-100 absolute bottom-3 right-3 z-10 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-gold hover:text-obsidian border border-gold/40 text-[10px] font-mono uppercase tracking-wider text-gold transition-all cursor-pointer">
+          Change Photo
+        </button>
       `;
     }
 
-    function bindPhotoSlotClick(el, slotId, photoSrc, caption) {
-      el.onclick = (e) => {
-        const img = el.querySelector('.loaded-photo');
-        const isLoaded = img && img.dataset.loaded === '1' && img.style.display !== 'none';
-        const btn = e.target.closest('button');
-        if (btn && btn.dataset.action === 'upload') {
-          activeUploadSlotId = slotId;
-          photoUploadInput.click();
-          return;
-        }
-        if (isLoaded) {
-          openLightbox(photoSrc, caption);
+    function bindPhotoSlotClick(slotEl, slotId, src, caption) {
+      if (!slotEl) return;
+      const replaceBtn = slotEl.querySelector('.photo-replace-btn');
+      if (replaceBtn) {
+        replaceBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerPhotoUpload(slotId);
+        });
+      }
+      slotEl.addEventListener('click', () => {
+        const img = slotEl.querySelector('img');
+        if (img && img.dataset.loaded === '1') {
+          openLightbox(img.src, caption);
         } else {
-          activeUploadSlotId = slotId;
-          photoUploadInput.click();
+          triggerPhotoUpload(slotId);
         }
-      };
-    }
-
-    function saveJourneyEdit(id, field, value) {
-      if (!savedJourneyEdits[id]) savedJourneyEdits[id] = {};
-      savedJourneyEdits[id][field] = value;
-      try { localStorage.setItem(JOURNEY_TEXT_KEY, JSON.stringify(savedJourneyEdits)); } catch (e) {}
+      });
     }
 
     function renderJourney() {
-      // 1. Hero Portrait (1.jpg)
+      // 1. Hero Couple Portrait (1.jpeg)
+      const heroSlot = document.getElementById('hero-photo-slot');
       const heroSrc = getResolvedPhoto('hero', PHOTOS_CONFIG.hero);
-      const heroEl = document.getElementById('hero-photo-slot');
-      heroEl.innerHTML = buildPhotoFrameHTML(heroSrc, PHOTOS_CONFIG.hero, `${appSettings.passengerName} & Me — 2026 → 2027`);
-      bindPhotoSlotClick(heroEl, 'hero', heroSrc, `${appSettings.passengerName} & Me — 2026 → 2027`);
+      heroSlot.innerHTML = buildPhotoFrameHTML(heroSrc, PHOTOS_CONFIG.hero, `${appSettings.passengerName} & Me`);
+      bindPhotoSlotClick(heroSlot, 'hero', heroSrc, `Captain & Co-Pilot · ${appSettings.passengerName} & Me`);
 
-      // 2. 6 Alternating Journey Stops (2.jpg to 7.jpg)
+      // 2. 8 Alternating Journey Stops (2.jpeg to 9.jpeg)
       const stopsContainer = document.getElementById('journey-stops-container');
       stopsContainer.innerHTML = '';
 
@@ -2120,37 +2534,42 @@
         const isEven = idx % 2 === 0;
         const src = getResolvedPhoto(stop.id, stop.photo);
         const tiltClass = isEven ? 'md:-rotate-1 hover:rotate-0' : 'md:rotate-1 hover:rotate-0';
+        const photoRevealClass = isEven ? 'journey-reveal-left' : 'journey-reveal-right';
+        const textRevealClass = isEven ? 'journey-reveal-right' : 'journey-reveal-left';
 
         const row = document.createElement('div');
-        row.className = 'relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center';
+        row.className = 'journey-stop-row relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center';
         row.innerHTML = `
+          <!-- Glowing Route Waypoint Node -->
+          <div class="waypoint-dot" aria-hidden="true"></div>
+
           <!-- Photo Card -->
-          <div class="${isEven ? 'md:order-1' : 'md:order-2'} transition-transform duration-500 ${tiltClass}">
-            <div class="rounded-2xl p-3.5 pb-5 linen-paper text-ink shadow-2xl border border-gold/25">
+          <div class="${photoRevealClass} ${isEven ? 'md:order-1' : 'md:order-2'}">
+            <div class="journey-tilt-card polaroid-sheen rounded-2xl p-3.5 pb-5 linen-paper text-ink shadow-2xl border border-gold/25 transition-all duration-500 ${tiltClass} hover:shadow-[0_28px_70px_rgba(229,193,123,0.18)]">
               <div class="stop-photo-slot relative w-full h-64 sm:h-72 lg:h-80 rounded-xl overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
                 ${buildPhotoFrameHTML(src, stop.photo, `${titleVal} · ${dateVal}`)}
               </div>
               <div class="mt-3 px-1 flex items-center justify-between">
-                <span class="font-hand text-2xl text-ink truncate">${titleVal}</span>
-                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkMuted ml-2 shrink-0">${stop.photo.toUpperCase()}</span>
+                <span class="font-hand text-2xl text-ink truncate">${escapeHTML(titleVal)}</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkMuted ml-2 shrink-0">${escapeHTML(stop.photo.toUpperCase())}</span>
               </div>
             </div>
           </div>
 
           <!-- Editorial Story Card -->
-          <div class="${isEven ? 'md:order-2 md:pl-6' : 'md:order-1 md:pr-6 md:text-right'} space-y-3">
+          <div class="${textRevealClass} ${isEven ? 'md:order-2 md:pl-6' : 'md:order-1 md:pr-6 md:text-right'} space-y-3" style="transition-delay: 0.14s;">
             <div class="inline-flex items-center gap-2.5 ${isEven ? '' : 'md:flex-row-reverse'}">
-              <span class="aviation-stamp px-2.5 py-0.5 rounded font-mono text-[10px] uppercase tracking-[0.18em]">${stop.legCode} · BOARDED</span>
+              <span class="aviation-stamp stamp-pop px-2.5 py-0.5 rounded font-mono text-[10px] uppercase tracking-[0.18em]">${escapeHTML(stop.legCode)} · BOARDED</span>
               ${isEditingLog
-                ? `<input data-edit-id="${stop.id}" data-edit-field="date" value="${dateVal}" class="bg-white/10 border border-gold/30 rounded px-2 py-0.5 font-mono text-[10px] text-gold w-28" />`
-                : `<span class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">${dateVal} · ${placeVal}</span>`
+                ? `<input data-edit-id="${escapeHTML(stop.id)}" data-edit-field="date" value="${escapeHTML(dateVal)}" class="bg-white/10 border border-gold/30 rounded px-2 py-0.5 font-mono text-[10px] text-gold w-28" />`
+                : `<span class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">${escapeHTML(dateVal)} · ${escapeHTML(placeVal)}</span>`
               }
             </div>
             ${isEditingLog
-              ? `<input data-edit-id="${stop.id}" data-edit-field="title" value="${titleVal}" class="w-full bg-white/10 border border-gold/30 rounded-lg px-3 py-2 font-serif text-2xl text-ivory" />
-                 <textarea data-edit-id="${stop.id}" data-edit-field="caption" rows="3" class="w-full bg-white/10 border border-gold/30 rounded-lg px-3 py-2 text-sm text-white/90">${captionVal}</textarea>`
-              : `<h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">${titleVal}</h3>
-                 <p class="text-sm sm:text-base text-white/75 leading-relaxed">${captionVal}</p>`
+              ? `<input data-edit-id="${escapeHTML(stop.id)}" data-edit-field="title" value="${escapeHTML(titleVal)}" class="w-full bg-white/10 border border-gold/30 rounded-lg px-3 py-2 font-serif text-2xl text-ivory" />
+                 <textarea data-edit-id="${escapeHTML(stop.id)}" data-edit-field="caption" rows="3" class="w-full bg-white/10 border border-gold/30 rounded-lg px-3 py-2 text-sm text-white/90">${escapeHTML(captionVal)}</textarea>`
+              : `<h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">${escapeHTML(titleVal)}</h3>
+                 <p class="text-sm sm:text-base text-white/75 leading-relaxed">${escapeHTML(captionVal)}</p>`
             }
           </div>
         `;
@@ -2159,7 +2578,6 @@
         bindPhotoSlotClick(row.querySelector('.stop-photo-slot'), stop.id, src, `${titleVal} — ${captionVal}`);
       });
 
-      // Bind inline edit listeners
       if (isEditingLog) {
         stopsContainer.querySelectorAll('[data-edit-id]').forEach(input => {
           input.addEventListener('input', (e) => {
@@ -2176,18 +2594,62 @@
       PHOTOS_CONFIG.polaroids.forEach((pol, idx) => {
         const src = getResolvedPhoto(pol.id, pol.photo);
         const card = document.createElement('div');
-        card.className = `rounded-xl p-3.5 pb-5 linen-paper text-ink shadow-2xl transition-transform duration-300 ${tilts[idx]} hover:rotate-0 hover:-translate-y-1`;
+        card.className = 'journey-reveal';
+        card.style.transitionDelay = `${idx * 0.14}s`;
         card.innerHTML = `
-          <div class="pol-slot relative w-full h-56 sm:h-64 rounded-lg overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
-            ${buildPhotoFrameHTML(src, pol.photo, pol.note)}
-          </div>
-          <div class="mt-3 flex items-center justify-between px-1">
-            <span class="font-hand text-2xl text-ink">${pol.note}</span>
-            <span class="font-mono text-[10px] text-inkMuted">${pol.photo.toUpperCase()}</span>
+          <div class="polaroid-float" style="animation-delay: ${idx * 1.1}s;">
+            <div class="journey-tilt-card polaroid-sheen rounded-xl p-3.5 pb-5 linen-paper text-ink shadow-2xl transition-all duration-500 ${tilts[idx]} hover:rotate-0 hover:-translate-y-2 hover:shadow-[0_26px_65px_rgba(229,193,123,0.2)]">
+              <div class="pol-slot relative w-full h-56 sm:h-64 rounded-lg overflow-hidden dark-velvet group cursor-pointer flex items-center justify-center">
+                ${buildPhotoFrameHTML(src, pol.photo, pol.note)}
+              </div>
+              <div class="mt-3 flex items-center justify-between px-1">
+                <span class="font-hand text-2xl text-ink">${escapeHTML(pol.note)}</span>
+                <span class="font-mono text-[10px] text-inkMuted">${escapeHTML(pol.photo.toUpperCase())}</span>
+              </div>
+            </div>
           </div>
         `;
         strip.appendChild(card);
         bindPhotoSlotClick(card.querySelector('.pol-slot'), pol.id, src, pol.note);
+      });
+
+      initJourneyAnimations();
+      bindJourneyCardTilt();
+    }
+
+    // IntersectionObserver for smooth editorial scroll reveals in Our Journey
+    let journeyObserver = null;
+    function initJourneyAnimations() {
+      if (journeyObserver) journeyObserver.disconnect();
+      const targets = document.querySelectorAll('#view-journey .journey-reveal, #view-journey .journey-reveal-left, #view-journey .journey-reveal-right');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-inview'));
+        return;
+      }
+      journeyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-inview');
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
+
+      targets.forEach(el => journeyObserver.observe(el));
+    }
+
+    // Subtle tactile 3D tilt on Journey photo cards
+    function bindJourneyCardTilt() {
+      document.querySelectorAll('#view-journey .journey-tilt-card').forEach(card => {
+        card.onmousemove = (e) => {
+          if (window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = '';
+        };
       });
     }
 
@@ -2202,26 +2664,43 @@
       try { localStorage.removeItem(PHOTO_STORAGE_KEY); } catch (e) {}
       applySettingsToDOM();
       renderJourney();
+      showToast('Photos reset to 1.jpeg – 14.jpeg');
     });
 
-    // Window Scroll-Linked Gliding Airplane Marker along the Full-Page Golden Flight Route
-    window.addEventListener('scroll', () => {
+    // Window Scroll-Linked Gliding Airplane Marker, Golden Progress Beam & Glowing Waypoints
+    function updateJourneyScrollProgress() {
       if (currentView !== 'journey') return;
       const wrapper = document.getElementById('timeline-wrapper');
       const planeMarker = document.getElementById('timeline-plane');
+      const progressLine = document.getElementById('timeline-progress-line');
       if (!wrapper || !planeMarker) return;
+
       const rect = wrapper.getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.45 - rect.top) / Math.max(1, rect.height)));
       const travelHeight = Math.max(40, wrapper.offsetHeight - 52);
-      planeMarker.style.transform = `translate(-50%, ${Math.round(progress * travelHeight)}px)`;
-    });
+      const planeY = Math.round(progress * travelHeight);
+
+      planeMarker.style.transform = `translate(-50%, ${planeY}px)`;
+      if (progressLine) {
+        progressLine.style.height = `${planeY + 24}px`;
+      }
+
+      const planeScreenY = rect.top + planeY + 20;
+      wrapper.querySelectorAll('.waypoint-dot').forEach(dot => {
+        const dotRect = dot.getBoundingClientRect();
+        dot.classList.toggle('is-reached', dotRect.top <= planeScreenY + 12);
+      });
+    }
+
+    window.addEventListener('scroll', updateJourneyScrollProgress, { passive: true });
 
     /* =========================================================================
-       TAB 3: ANIMATED AIR-MAIL ENVELOPE & LETTER
+       ANIMATED AIR-MAIL LETTER ("FOR MAKU" TAB)
        ========================================================================= */
     const envelopeWrapper = document.getElementById('envelope-wrapper');
     const envelopeStage = document.getElementById('envelope-stage');
     const letterPaperWrapper = document.getElementById('letter-paper-wrapper');
+    let letterRevealTimers = [];
 
     function openAirMailLetter() {
       if (envelopeStage.classList.contains('is-open')) return;
@@ -2229,337 +2708,513 @@
       SkyEngine.spawnSealShimmer();
 
       setTimeout(() => {
+        envelopeWrapper.style.opacity = '0';
+        envelopeWrapper.style.transform = 'scale(0.92)';
+      }, 620);
+
+      setTimeout(() => {
         envelopeWrapper.classList.add('hidden');
         letterPaperWrapper.classList.remove('hidden');
         requestAnimationFrame(() => {
-          letterPaperWrapper.classList.remove('opacity-0', 'translate-y-6');
+          letterPaperWrapper.style.opacity = '1';
+          letterPaperWrapper.style.transform = 'translateY(0)';
         });
 
-        const paras = document.querySelectorAll('#view-letter .letter-para');
-        paras.forEach((p, idx) => {
-          setTimeout(() => p.classList.add('is-visible'), 250 + idx * 300);
+        // Sequential soft-ink paragraph reveal
+        letterRevealTimers.forEach(clearTimeout);
+        letterRevealTimers = [];
+        const paras = letterPaperWrapper.querySelectorAll('.letter-para');
+        paras.forEach((p, i) => {
+          p.classList.remove('is-visible');
+          const t = setTimeout(() => p.classList.add('is-visible'), 200 + i * 320);
+          letterRevealTimers.push(t);
         });
-      }, 850);
+      }, 1050);
     }
 
-    function foldBackEnvelope() {
-      letterPaperWrapper.classList.add('opacity-0', 'translate-y-6');
-      document.querySelectorAll('#view-letter .letter-para').forEach(p => p.classList.remove('is-visible'));
+    function foldLetterBack() {
+      letterRevealTimers.forEach(clearTimeout);
+      letterPaperWrapper.style.opacity = '0';
+      letterPaperWrapper.style.transform = 'translateY(24px)';
+
       setTimeout(() => {
         letterPaperWrapper.classList.add('hidden');
         envelopeWrapper.classList.remove('hidden');
         envelopeStage.classList.remove('is-open');
+        requestAnimationFrame(() => {
+          envelopeWrapper.style.opacity = '1';
+          envelopeWrapper.style.transform = 'scale(1)';
+        });
       }, 450);
     }
 
+    document.getElementById('btn-open-seal').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openAirMailLetter();
+    });
     envelopeStage.addEventListener('click', openAirMailLetter);
-    document.getElementById('btn-fold-envelope').addEventListener('click', foldBackEnvelope);
-
-    let toastTimeout = null;
+    document.getElementById('btn-fold-envelope').addEventListener('click', foldLetterBack);
     document.getElementById('btn-send-hug').addEventListener('click', () => {
       SkyEngine.spawnHugHearts();
-      const toast = document.getElementById('cabin-toast');
-      toast.textContent = `Warm hug received at ${appSettings.seatMine} 🤍`;
-      toast.style.opacity = '1';
-      toast.style.transform = 'translate(-50%, 0)';
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translate(-50%, -10px)';
-      }, 2800);
+      showToast(`Hug received at ${appSettings.seatMine} 🤍`);
     });
 
     /* =========================================================================
-       TAB 4A: IN-FLIGHT MINI-GAME ("FLIGHT TO 2027")
+       IN-FLIGHT ENTERTAINMENT: FLIGHT TO 2027 MINI-GAME + CO-PILOT DECK
        ========================================================================= */
+    const tabFlightGame = document.getElementById('tab-flight-game');
+    const tabCopilotCards = document.getElementById('tab-copilot-cards');
+    const modeFlightGame = document.getElementById('mode-flight-game');
+    const modeCopilotCards = document.getElementById('mode-copilot-cards');
+    const flightHud = document.getElementById('flight-hud');
+
+    function setInFlightMode(mode) {
+      const isGame = mode === 'game';
+      modeFlightGame.classList.toggle('hidden', !isGame);
+      modeCopilotCards.classList.toggle('hidden', isGame);
+      flightHud.classList.toggle('opacity-0', !isGame);
+      flightHud.classList.toggle('pointer-events-none', !isGame);
+
+      tabFlightGame.classList.toggle('bg-gold', isGame);
+      tabFlightGame.classList.toggle('text-obsidian', isGame);
+      tabFlightGame.classList.toggle('text-white/70', !isGame);
+
+      tabCopilotCards.classList.toggle('bg-gold', !isGame);
+      tabCopilotCards.classList.toggle('text-obsidian', !isGame);
+      tabCopilotCards.classList.toggle('text-white/70', isGame);
+
+      if (isGame) setTimeout(() => FlightGame.resize(), 40);
+    }
+
+    tabFlightGame.addEventListener('click', () => setInFlightMode('game'));
+    tabCopilotCards.addEventListener('click', () => setInFlightMode('cards'));
+
+    /* --- MODE 1: FLIGHT TO 2027 CANVAS GAME --- */
     const FlightGame = (() => {
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
-      let W = 600, H = 400, running = false, animId = null;
+      const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
-      const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      const STORMS = ['tears', 'distance', 'missed calls', 'bad days'];
+      let W = 600, H = 400;
+      let running = false;
+      let starsCollected = 0;
+      let hearts = 3;
+      let invulnFrames = 0;
+      let frameCount = 0;
 
-      let plane = { x: 110, y: 200, targetY: 200, trail: [] };
-      let stars = [], storms = [], collected = 0, hearts = 3, spawnTimer = 0, invuln = 0;
+      const plane = { x: 110, y: 200, targetY: 200, vy: 0 };
+      const keys = { up: false, down: false };
+      let monthStars = [];
+      let stormClouds = [];
+      let bursts = [];
+      let bgStars = [];
 
       function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        W = Math.max(300, rect.width);
-        H = Math.max(260, rect.height);
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
+        W = rect.width;
+        H = rect.height;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (!running) { plane.y = H / 2; plane.targetY = H / 2; }
+
+        plane.x = Math.max(66, Math.min(130, W * 0.16));
+        plane.y = Math.min(H - 36, Math.max(36, plane.y));
+        plane.targetY = plane.y;
+
+        bgStars = [];
+        for (let i = 0; i < 48; i++) {
+          bgStars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.6 + Math.random() * 1.4,
+            s: 0.8 + Math.random() * 1.8
+          });
+        }
       }
 
       function updateHUD() {
-        document.getElementById('hud-stars').textContent = `${collected}/12`;
-        document.getElementById('hud-hearts').textContent = '♥'.repeat(Math.max(0, hearts));
+        document.getElementById('hud-stars').textContent = `${starsCollected}/12`;
+        document.getElementById('hud-hearts').textContent = '♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(Math.max(0, 3 - hearts));
       }
 
-      function start() {
+      function resetState() {
+        starsCollected = 0;
+        hearts = 3;
+        invulnFrames = 0;
+        frameCount = 0;
+        monthStars = [];
+        stormClouds = [];
+        bursts = [];
+        plane.y = H * 0.5;
+        plane.targetY = H * 0.5;
+        updateHUD();
+      }
+
+      function startGame() {
         resize();
-        collected = 0; hearts = 3; stars = []; storms = []; spawnTimer = 0; invuln = 0;
-        plane = { x: Math.min(120, W * 0.2), y: H / 2, targetY: H / 2, trail: [] };
+        resetState();
         running = true;
         document.getElementById('game-start-overlay').classList.add('hidden');
         document.getElementById('game-win-overlay').classList.add('hidden');
         document.getElementById('game-over-overlay').classList.add('hidden');
-        updateHUD();
-        if (animId) cancelAnimationFrame(animId);
-        loop();
+      }
+
+      function spawnBurst(x, y, color) {
+        for (let i = 0; i < 16; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1 + Math.random() * 3.2;
+          bursts.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            color
+          });
+        }
+      }
+
+      function drawGoldenPlane(x, y, tilt) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(tilt);
+
+        if (invulnFrames > 0 && Math.floor(invulnFrames / 4) % 2 === 0) {
+          ctx.globalAlpha = 0.45;
+        }
+
+        const glow = ctx.createRadialGradient(-16, 0, 2, -16, 0, 24);
+        glow.addColorStop(0, 'rgba(229, 193, 123, 0.7)');
+        glow.addColorStop(1, 'rgba(229, 193, 123, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(-16, 0, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f7efe0';
+        ctx.beginPath();
+        ctx.moveTo(22, 0);
+        ctx.quadraticCurveTo(10, -5, -18, -4);
+        ctx.lineTo(-24, -10);
+        ctx.lineTo(-18, -10);
+        ctx.lineTo(-13, -3);
+        ctx.lineTo(-20, 0);
+        ctx.lineTo(-13, 3);
+        ctx.lineTo(-18, 10);
+        ctx.lineTo(-24, 10);
+        ctx.lineTo(-18, 4);
+        ctx.quadraticCurveTo(10, 5, 22, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#e5c17b';
+        ctx.beginPath();
+        ctx.moveTo(4, -3);
+        ctx.lineTo(-9, -18);
+        ctx.lineTo(-13, -17);
+        ctx.lineTo(-4, -3);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(4, 3);
+        ctx.lineTo(-9, 18);
+        ctx.lineTo(-13, 17);
+        ctx.lineTo(-4, 3);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
       }
 
       function loop() {
-        if (!running) return;
-        const p = collected / 12;
+        requestAnimationFrame(loop);
+        if (currentView !== 'game' || modeFlightGame.classList.contains('hidden')) return;
 
-        const g = ctx.createLinearGradient(0, 0, 0, H);
-        g.addColorStop(0, `rgb(${Math.round(8 + p * 24)},${Math.round(14 + p * 22)},${Math.round(30 + p * 22)})`);
-        g.addColorStop(1, `rgb(${Math.round(18 + p * 140)},${Math.round(28 + p * 85)},${Math.round(52 + p * 25)})`);
-        ctx.fillStyle = g;
+        ctx.clearRect(0, 0, W, H);
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#070d1f');
+        bg.addColorStop(1, '#101c38');
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
-        spawnTimer++;
-        if (spawnTimer % 70 === 0 && stars.length < 2 && collected + stars.length < 12) {
-          stars.push({
-            x: W + 30, y: 48 + Math.random() * (H - 96), r: 16,
-            label: MONTHS[collected + stars.length], speed: 2.6 + collected * 0.12
+        // Passing speed stars
+        for (const s of bgStars) {
+          s.x -= running ? s.s * 1.9 : s.s * 0.4;
+          if (s.x < 0) { s.x = W; s.y = Math.random() * H; }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(247, 243, 235, 0.5)';
+          ctx.fill();
+        }
+
+        if (!running) {
+          drawGoldenPlane(plane.x, H * 0.5 + Math.sin(Date.now() * 0.003) * 8, 0);
+          return;
+        }
+
+        frameCount++;
+        if (invulnFrames > 0) invulnFrames--;
+
+        // Keyboard controls
+        if (keys.up) plane.targetY -= 6;
+        if (keys.down) plane.targetY += 6;
+        plane.targetY = Math.max(28, Math.min(H - 28, plane.targetY));
+
+        const prevY = plane.y;
+        plane.y += (plane.targetY - plane.y) * 0.16;
+        const tilt = Math.max(-0.35, Math.min(0.35, (plane.y - prevY) * 0.045));
+
+        // Spawn next golden month star
+        if (frameCount % 88 === 20 && monthStars.length < 2 && starsCollected + monthStars.length < 12) {
+          const nextIndex = Math.min(11, starsCollected + monthStars.length);
+          monthStars.push({
+            x: W + 30,
+            y: 44 + Math.random() * (H - 88),
+            r: 17,
+            speed: 3.1 + starsCollected * 0.08,
+            label: MONTHS[nextIndex]
           });
         }
-        if (spawnTimer % 88 === 0) {
-          storms.push({
-            x: W + 60, y: 45 + Math.random() * (H - 90),
-            rx: 42 + Math.random() * 14, ry: 23 + Math.random() * 7,
-            label: STORMS[Math.floor(Math.random() * STORMS.length)], speed: 3.0 + collected * 0.13
+
+        // Spawn gentle storm clouds
+        if (frameCount % 72 === 0) {
+          stormClouds.push({
+            x: W + 45,
+            y: 40 + Math.random() * (H - 80),
+            r: 22 + Math.random() * 12,
+            speed: 3.4 + Math.random() * 1.4
           });
         }
 
-        plane.y += (plane.targetY - plane.y) * 0.14;
-        plane.y = Math.max(24, Math.min(H - 24, plane.y));
-        plane.trail.push({ x: plane.x - 14, y: plane.y, life: 1 });
-        if (plane.trail.length > 24) plane.trail.shift();
+        // Draw & update golden month stars
+        for (let i = monthStars.length - 1; i >= 0; i--) {
+          const st = monthStars[i];
+          st.x -= st.speed;
 
-        for (const t of plane.trail) {
-          t.x -= 3.2; t.life -= 0.04;
-          if (t.life > 0) {
-            ctx.fillStyle = `rgba(229, 193, 123, ${(t.life * 0.7).toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(t.x, t.y, 2.5 * t.life, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-
-        if (invuln > 0) invuln--;
-        ctx.save();
-        ctx.translate(plane.x, plane.y);
-        ctx.globalAlpha = invuln % 8 > 3 ? 0.4 : 1;
-        ctx.fillStyle = '#e5c17b';
-        ctx.shadowColor = 'rgba(229, 193, 123, 0.75)';
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        ctx.moveTo(18, 0); ctx.lineTo(-14, -10); ctx.lineTo(-8, 0); ctx.lineTo(-14, 10);
-        ctx.closePath(); ctx.fill();
-        ctx.restore();
-
-        for (let i = stars.length - 1; i >= 0; i--) {
-          const s = stars[i];
-          s.x -= s.speed;
-          const sg = ctx.createRadialGradient(s.x, s.y, 2, s.x, s.y, s.r * 2);
-          sg.addColorStop(0, 'rgba(229, 193, 123, 0.95)');
+          const sg = ctx.createRadialGradient(st.x, st.y, 2, st.x, st.y, st.r * 2);
+          sg.addColorStop(0, 'rgba(245, 217, 150, 0.95)');
+          sg.addColorStop(0.5, 'rgba(229, 193, 123, 0.32)');
           sg.addColorStop(1, 'rgba(229, 193, 123, 0)');
           ctx.fillStyle = sg;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 2, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fff8e6';
-          ctx.beginPath(); ctx.arc(s.x, s.y, 5.5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(255, 240, 200, 0.9)';
-          ctx.font = '600 10px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(s.label, s.x, s.y - 14);
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r * 2, 0, Math.PI * 2);
+          ctx.fill();
 
-          if (Math.hypot(plane.x - s.x, plane.y - s.y) < s.r + 14) {
-            stars.splice(i, 1);
-            collected++;
+          ctx.fillStyle = '#f8e3b0';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#171b24';
+          ctx.font = '700 9px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(st.label, st.x, st.y + 0.5);
+
+          // Collision
+          const dx = st.x - plane.x;
+          const dy = st.y - plane.y;
+          if (Math.hypot(dx, dy) < st.r + 22) {
+            starsCollected++;
+            spawnBurst(st.x, st.y, '#f5d996');
+            monthStars.splice(i, 1);
             updateHUD();
-            if (collected >= 12) {
+
+            if (starsCollected >= 12) {
               running = false;
+              SkyEngine.spawnHugHearts();
               document.getElementById('game-win-overlay').classList.remove('hidden');
-              return;
             }
             continue;
           }
-          if (s.x < -40) stars.splice(i, 1);
+
+          if (st.x < -40) monthStars.splice(i, 1);
         }
 
-        for (let i = storms.length - 1; i >= 0; i--) {
-          const st = storms[i];
-          st.x -= st.speed;
-          ctx.fillStyle = 'rgba(10, 15, 28, 0.85)';
-          ctx.beginPath(); ctx.ellipse(st.x, st.y, st.rx, st.ry, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)'; ctx.stroke();
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-          ctx.font = '500 10px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(st.label, st.x, st.y + 3);
+        // Draw & update storm clouds
+        for (let i = stormClouds.length - 1; i >= 0; i--) {
+          const cl = stormClouds[i];
+          cl.x -= cl.speed;
 
-          if (invuln === 0 && Math.abs(plane.x - st.x) < st.rx * 0.72 && Math.abs(plane.y - st.y) < st.ry * 0.78) {
-            storms.splice(i, 1);
-            hearts--; invuln = 55;
+          ctx.fillStyle = 'rgba(110, 128, 162, 0.42)';
+          ctx.beginPath();
+          ctx.arc(cl.x, cl.y, cl.r, 0, Math.PI * 2);
+          ctx.arc(cl.x - cl.r * 0.65, cl.y + 5, cl.r * 0.7, 0, Math.PI * 2);
+          ctx.arc(cl.x + cl.r * 0.65, cl.y + 4, cl.r * 0.68, 0, Math.PI * 2);
+          ctx.fill();
+
+          const dx = cl.x - plane.x;
+          const dy = cl.y - plane.y;
+          if (invulnFrames === 0 && Math.hypot(dx, dy) < cl.r + 14) {
+            hearts--;
+            invulnFrames = 65;
+            spawnBurst(plane.x, plane.y, '#e6b29a');
+            stormClouds.splice(i, 1);
             updateHUD();
+
             if (hearts <= 0) {
               running = false;
-              document.getElementById('game-over-stats').textContent = `Collected ${collected}/12 stars of 2027`;
+              document.getElementById('game-over-stats').textContent = `Collected ${starsCollected}/12 stars of 2027`;
               document.getElementById('game-over-overlay').classList.remove('hidden');
-              return;
             }
             continue;
           }
-          if (st.x < -90) storms.splice(i, 1);
+
+          if (cl.x < -60) stormClouds.splice(i, 1);
         }
 
-        animId = requestAnimationFrame(loop);
+        // Particles
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.life -= 0.035;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = b.color;
+          ctx.globalAlpha = b.life;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        drawGoldenPlane(plane.x, plane.y, tilt);
       }
 
-      canvas.addEventListener('mousemove', (e) => { plane.targetY = e.clientY - canvas.getBoundingClientRect().top; });
-      canvas.addEventListener('touchmove', (e) => {
-        e.preventDefault();
-        plane.targetY = e.touches[0].clientY - canvas.getBoundingClientRect().top;
+      // Mouse & Touch Controls
+      function setPointerY(clientY) {
+        const rect = canvas.getBoundingClientRect();
+        plane.targetY = clientY - rect.top;
+      }
+      canvas.addEventListener('mousemove', (e) => { if (running) setPointerY(e.clientY); });
+      canvas.addEventListener('touchstart', (e) => {
+        if (running && e.touches[0]) {
+          e.preventDefault();
+          setPointerY(e.touches[0].clientY);
+        }
       }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => {
+        if (running && e.touches[0]) {
+          e.preventDefault();
+          setPointerY(e.touches[0].clientY);
+        }
+      }, { passive: false });
+
       window.addEventListener('keydown', (e) => {
-        if (!running) return;
-        if (e.key === 'ArrowUp' || e.key === 'w') plane.targetY -= 38;
-        if (e.key === 'ArrowDown' || e.key === 's') plane.targetY += 38;
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = true;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = false;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false;
       });
 
-      document.getElementById('btn-start-game').addEventListener('click', start);
-      document.getElementById('btn-game-restart').addEventListener('click', start);
-      document.getElementById('btn-retry-game').addEventListener('click', start);
-      document.getElementById('btn-play-again-win').addEventListener('click', start);
+      document.getElementById('btn-start-game').addEventListener('click', startGame);
+      document.getElementById('btn-game-restart').addEventListener('click', startGame);
+      document.getElementById('btn-play-again-win').addEventListener('click', startGame);
+      document.getElementById('btn-retry-game').addEventListener('click', startGame);
+      window.addEventListener('resize', resize);
 
-      return { resize };
+      function startLoop() {
+        resize();
+        requestAnimationFrame(loop);
+      }
+
+      return { resize, startLoop };
     })();
 
-    /* =========================================================================
-       TAB 4B: 8 SEAT 14K & 14K CO-PILOT CARDS
-       ========================================================================= */
-    let cardIdx = 0;
-    function renderCard() {
-      const c = COPILOT_CARDS[cardIdx];
-      document.getElementById('copilot-inner').classList.remove('is-flipped');
-      document.getElementById('deck-num').textContent = `CARD 0${cardIdx + 1} / 0${COPILOT_CARDS.length}`;
-      document.getElementById('deck-q').textContent = c.q;
-      document.getElementById('deck-a').textContent = c.a;
-      document.getElementById('deck-pips').innerHTML = COPILOT_CARDS.map((_, i) =>
-        `<span class="h-1.5 rounded-full transition-all ${i === cardIdx ? 'w-6 bg-gold' : 'w-1.5 bg-white/25'}"></span>`
-      ).join('');
+    /* --- MODE 2: 8 SEAT 12A & 14U CO-PILOT CARDS --- */
+    let deckIdx = 0;
+    const copilotInner = document.getElementById('copilot-inner');
+
+    function renderDeck() {
+      const card = COPILOT_CARDS[deckIdx];
+      document.getElementById('deck-num').textContent = `CARD ${String(deckIdx + 1).padStart(2, '0')} / ${String(COPILOT_CARDS.length).padStart(2, '0')}`;
+      document.getElementById('deck-q').textContent = card.q;
+      document.getElementById('deck-a').textContent = card.a;
+      copilotInner.classList.remove('is-flipped');
+
+      const pips = document.getElementById('deck-pips');
+      pips.innerHTML = '';
+      COPILOT_CARDS.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${i === deckIdx ? 'w-6 bg-gold' : 'w-1.5 bg-white/25 hover:bg-white/50'}`;
+        dot.addEventListener('click', () => {
+          deckIdx = i;
+          renderDeck();
+        });
+        pips.appendChild(dot);
+      });
     }
 
     document.getElementById('copilot-card-trigger').addEventListener('click', () => {
-      document.getElementById('copilot-inner').classList.toggle('is-flipped');
+      copilotInner.classList.toggle('is-flipped');
     });
     document.getElementById('btn-deck-prev').addEventListener('click', () => {
-      cardIdx = (cardIdx - 1 + COPILOT_CARDS.length) % COPILOT_CARDS.length;
-      renderCard();
+      deckIdx = (deckIdx - 1 + COPILOT_CARDS.length) % COPILOT_CARDS.length;
+      renderDeck();
     });
     document.getElementById('btn-deck-next').addEventListener('click', () => {
-      cardIdx = (cardIdx + 1) % COPILOT_CARDS.length;
-      renderCard();
-    });
-
-    document.getElementById('tab-flight-game').addEventListener('click', () => {
-      document.getElementById('mode-flight-game').classList.remove('hidden');
-      document.getElementById('mode-copilot-cards').classList.add('hidden');
-      document.getElementById('flight-hud').classList.remove('hidden');
-      document.getElementById('tab-flight-game').className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold text-obsidian cursor-pointer';
-      document.getElementById('tab-copilot-cards').className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-white/70 hover:text-white cursor-pointer';
-      FlightGame.resize();
-    });
-    document.getElementById('tab-copilot-cards').addEventListener('click', () => {
-      document.getElementById('mode-flight-game').classList.add('hidden');
-      document.getElementById('mode-copilot-cards').classList.remove('hidden');
-      document.getElementById('flight-hud').classList.add('hidden');
-      document.getElementById('tab-copilot-cards').className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold text-obsidian cursor-pointer';
-      document.getElementById('tab-flight-game').className = 'px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-white/70 hover:text-white cursor-pointer';
-      renderCard();
+      deckIdx = (deckIdx + 1) % COPILOT_CARDS.length;
+      renderDeck();
     });
 
     /* =========================================================================
-       PERSONALIZE DRAWER LOGIC
+       PERSONALIZE SLIDE-OVER DRAWER (SETTINGS + JSON EXPORT / IMPORT)
        ========================================================================= */
     const settingsBackdrop = document.getElementById('settings-backdrop');
 
-    document.getElementById('btn-open-settings').addEventListener('click', () => {
+    function openSettingsDrawer() {
       document.getElementById('cfg-passenger').value = appSettings.passengerName;
-      document.getElementById('cfg-companion').value = appSettings.companionName || 'You';
+      document.getElementById('cfg-companion').value = appSettings.companionName;
       document.getElementById('cfg-seat-her').value = appSettings.seatHer;
       document.getElementById('cfg-seat-mine').value = appSettings.seatMine;
-      document.getElementById('cfg-leaving').value = appSettings.leavingIn2026 || '';
-      document.getElementById('cfg-ticket-back').value = appSettings.ticketBackNote || '';
-      document.getElementById('cfg-letter').value = appSettings.letterParagraphs.join('\n\n');
+      document.getElementById('cfg-leaving').value = appSettings.leavingIn2026;
+      document.getElementById('cfg-ticket-back').value = appSettings.ticketBackNote;
+      document.getElementById('cfg-letter').value = (appSettings.letterParagraphs || DEFAULT_LETTER_PARAS).join('\n\n');
       document.getElementById('cfg-secret-note').value = appSettings.secretGameNote;
       settingsBackdrop.classList.remove('hidden');
-    });
+    }
 
-    document.getElementById('btn-close-settings').addEventListener('click', () => {
+    function closeSettingsDrawer() {
       settingsBackdrop.classList.add('hidden');
+    }
+
+    document.getElementById('btn-open-settings').addEventListener('click', openSettingsDrawer);
+    document.getElementById('btn-close-settings').addEventListener('click', closeSettingsDrawer);
+    settingsBackdrop.addEventListener('click', (e) => {
+      if (e.target === settingsBackdrop) closeSettingsDrawer();
     });
 
     document.getElementById('btn-save-settings').addEventListener('click', () => {
       appSettings.passengerName = document.getElementById('cfg-passenger').value.trim() || 'Mauli';
-      appSettings.companionName = document.getElementById('cfg-companion').value.trim() || 'You';
-      appSettings.seatHer = document.getElementById('cfg-seat-her').value.trim() || '14K';
-      appSettings.seatMine = document.getElementById('cfg-seat-mine').value.trim() || 'Seat 14K';
+      appSettings.companionName = document.getElementById('cfg-companion').value.trim() || 'Yours Forever';
+      appSettings.seatHer = document.getElementById('cfg-seat-her').value.trim() || '14U';
+      appSettings.seatMine = document.getElementById('cfg-seat-mine').value.trim() || 'Seat 12A';
       appSettings.leavingIn2026 = document.getElementById('cfg-leaving').value.trim() || DEFAULT_SETTINGS.leavingIn2026;
       appSettings.ticketBackNote = document.getElementById('cfg-ticket-back').value.trim() || DEFAULT_SETTINGS.ticketBackNote;
-      const rawLetter = document.getElementById('cfg-letter').value.trim();
-      if (rawLetter) {
-        appSettings.letterParagraphs = rawLetter.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-      }
       appSettings.secretGameNote = document.getElementById('cfg-secret-note').value.trim() || DEFAULT_SETTINGS.secretGameNote;
-      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings)); } catch (e) {}
+
+      const rawLetter = document.getElementById('cfg-letter').value.trim();
+      const paras = rawLetter.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+      appSettings.letterParagraphs = paras.length > 0 ? paras : DEFAULT_LETTER_PARAS;
+
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+      } catch (e) {}
+
       applySettingsToDOM();
       renderJourney();
-      settingsBackdrop.classList.add('hidden');
-    });
-
-    // Export / Import JSON Backup
-    document.getElementById('btn-export-json').addEventListener('click', () => {
-      const payload = JSON.stringify({ appSettings, savedJourneyEdits }, null, 2);
-      const blob = new Blob([payload], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'flight-2027-mauli-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('input-import-json').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed.appSettings) {
-            appSettings = { ...DEFAULT_SETTINGS, ...parsed.appSettings };
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
-          }
-          if (parsed.savedJourneyEdits) {
-            savedJourneyEdits = parsed.savedJourneyEdits;
-            localStorage.setItem(JOURNEY_TEXT_KEY, JSON.stringify(savedJourneyEdits));
-          }
-          applySettingsToDOM();
-          renderJourney();
-          settingsBackdrop.classList.add('hidden');
-        } catch (err) {}
-      };
-      reader.readAsText(file);
-      e.target.value = '';
+      closeSettingsDrawer();
+      showToast('Keepsake saved 🤍');
     });
 
     document.getElementById('btn-reset-settings').addEventListener('click', () => {
-      appSettings = { ...DEFAULT_SETTINGS };
+      appSettings = Object.assign({}, DEFAULT_SETTINGS, { letterParagraphs: [...DEFAULT_LETTER_PARAS] });
       savedJourneyEdits = {};
       try {
         localStorage.removeItem(SETTINGS_KEY);
@@ -2567,26 +3222,67 @@
       } catch (e) {}
       applySettingsToDOM();
       renderJourney();
-      settingsBackdrop.classList.add('hidden');
+      openSettingsDrawer();
+      showToast('Defaults restored');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const payload = {
+        settings: appSettings,
+        journeyEdits: savedJourneyEdits,
+        uploads: savedUploads
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'flight-2027-mauli-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.settings) {
+            appSettings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+          }
+          if (parsed.journeyEdits) {
+            savedJourneyEdits = parsed.journeyEdits;
+            localStorage.setItem(JOURNEY_TEXT_KEY, JSON.stringify(savedJourneyEdits));
+          }
+          if (parsed.uploads) {
+            savedUploads = parsed.uploads;
+            localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(savedUploads));
+          }
+          applySettingsToDOM();
+          renderJourney();
+          closeSettingsDrawer();
+          showToast('Backup imported 🤍');
+        } catch (err) {
+          showToast('Could not read backup file');
+        }
+      };
+      reader.readAsText(file);
     });
 
     /* =========================================================================
-       INITIALIZE ON LOAD (INCLUDES AUTOMATIC POST-MIDNIGHT REVEAL)
+       BOOT APPLICATION ON WINDOW LOAD
        ========================================================================= */
-    window.onload = () => {
+    window.onload = function () {
       applySettingsToDOM();
       renderJourney();
-      renderCard();
-
-      // If opened AFTER Jan 1, 2027 00:00:00, automatically start song & grand reveal after 0.8s
-      if (TARGET_2027 - Date.now() <= 0) {
-        setTimeout(() => {
-          triggerMidnightGrandReveal();
-        }, 800);
-      } else {
-        updateCountdown();
-        setInterval(updateCountdown, 100);
-      }
+      renderDeck();
+      SkyEngine.start();
+      FlightGame.startLoop();
+      tickCountdown();
+      setInterval(tickCountdown, 100);
     };
   </script>
 </body>
